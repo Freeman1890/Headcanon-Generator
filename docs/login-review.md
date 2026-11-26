@@ -9,6 +9,6 @@
 
 后端的 OAuth challenge、PKCE、令牌验签和邮件链接片段模式来自 `website-template` 的 `template-v1.2.0`，提交 `a9b9b9f9e2b2f947c085b83a32d9ff99f4a8a807`。按 Headcanon 的账号 Durable Object 和同源 Pages 代理接入。原账号的用户 ID、积分及订单继续沿用。
 
-正式 Google 登录需要本站的 Google OAuth 客户端 ID 和 secret。回调路径为 `https://headcanongenerator.run/api/auth/google/callback`。发布时用受保护的 Cloudflare Builds 配置传入凭证，并分别验证真实 Google 授权回站及两种邮件的真实收件。
+正式 Google 登录需要本站的 Google OAuth 客户端 ID 和 secret。回调路径为 `https://headcanongenerator.run/api/auth/google/callback`。将两项凭证分别以 `GOOGLE_CLIENT_ID` 和 `GOOGLE_CLIENT_SECRET` 为 JSON 键，保存到 `headcanon-commerce` 的 Cloudflare Builds 加密变量 `HEADCANON_GOOGLE_BUILD_SECRETS`。正式构建读取该变量并绑定到 Worker。发布后验证真实 Google 授权回站及两种邮件的真实收件。
 
 审核分支将 Next.js 与配套 ESLint 配置更新到 `16.4.5`。依据为 [Next.js 11 月安全发布](https://github.com/vercel/next.js/releases/tag/v16.4.5)。正式发布流程还需执行 Cloudflare 构建检查。
