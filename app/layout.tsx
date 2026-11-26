@@ -4,7 +4,8 @@ import { AccountProvider } from "@/components/AccountProvider";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-const reviewName = process.env.DEEP_CONTENT_REVIEW === "1" ? "深度内容预览1" : process.env.GEO_REVIEW === "2" ? "内容质量优化预览2" : process.env.GEO_REVIEW === "1" ? "内容质量优化预览1" : process.env.CONTENT_REVIEW === "1" ? "关键词内页预览2" : process.env.KEYWORD_REVIEW === "1" ? "关键词内页预览1" : process.env.PAID_REVIEW === "1" ? "付费接入预览1" : null;
+const loginReview = process.env.NODE_ENV === "development" && process.env.LOGIN_REVIEW === "1";
+const reviewName = loginReview ? "登录意向版1" : process.env.DEEP_CONTENT_REVIEW === "1" ? "深度内容预览1" : process.env.GEO_REVIEW === "2" ? "内容质量优化预览2" : process.env.GEO_REVIEW === "1" ? "内容质量优化预览1" : process.env.CONTENT_REVIEW === "1" ? "关键词内页预览2" : process.env.KEYWORD_REVIEW === "1" ? "关键词内页预览1" : process.env.PAID_REVIEW === "1" ? "付费接入预览1" : null;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -44,9 +45,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="antialiased">
-        {reviewName && <div lang="zh-CN" className="border-b border-indigo-200 bg-indigo-50 px-4 py-2 text-center text-sm text-indigo-800">{reviewName} · 本地预览，尚未上线</div>}
+        {reviewName && <div lang="zh-CN" className="border-b border-indigo-200 bg-indigo-50 px-4 py-2 text-center text-sm text-indigo-800">
+          {reviewName} · 本地预览{loginReview && <> · <a className="underline" href="/api/review-inbox" target="_blank" rel="noreferrer">测试收件箱</a></>}
+        </div>}
         <AccountProvider>{children}</AccountProvider>
-        <Analytics />
+        {!loginReview && <Analytics />}
       </body>
     </html>
   );

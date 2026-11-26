@@ -4,7 +4,7 @@ import type { AcceptanceRunConfig } from './acceptance-access';
 export interface AccountExecution {
   accountId: string;
   scheduleJobs: () => Promise<void>;
-  capabilities?: { email: boolean; generation: boolean; payments: boolean };
+  capabilities?: { email: boolean; generation: boolean; payments: boolean; google?: boolean };
   acceptance?: AcceptanceRunConfig | null;
 }
 const execution = new AsyncLocalStorage<AccountExecution>();

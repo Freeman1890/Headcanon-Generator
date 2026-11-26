@@ -29,7 +29,7 @@ export default function PricingPage() {
         {
           title: "Buying credits",
           paragraphs: [
-            "Sign in with your email, then choose the $9.90 / 100 pack in the account menu or select Buy 100 credits in the generator. The pack is a one-time purchase, not a subscription.",
+            "Sign in, then choose the $9.90 / 100 pack in the account menu or select Buy 100 credits in the generator. The pack is a one-time purchase, not a subscription.",
             "Waffo hosts checkout and shows any applicable taxes before payment. Credits are added after payment is confirmed. We do not store your card details.",
             <span key="generator">Visit the <Link href="/#generator" className="text-indigo-600 underline dark:text-indigo-400">generator</Link> to sign in, buy credits, or use your existing balance.</span>,
           ],

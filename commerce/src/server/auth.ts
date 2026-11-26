@@ -198,18 +198,72 @@ function createSession(userId: string) {
   return { sessionId, csrfToken };
 }
 
+export function completeSignIn(userId: string, emailVerified = false) {
+  const session = createSession(userId);
+  if (emailVerified) getDb().prepare('INSERT INTO email_session_proofs VALUES(?,?)').run(session.sessionId, Date.now());
+  return withCookie(json(stateFor(userId, session.csrfToken)), sessionCookie(session.sessionId));
+}
+
+export function hasRecentEmailProof(request: Request, accountId: string) {
+  const session = getSession(request);
+  if (!session || session.userId !== accountId) return false;
+  const proof = getDb().prepare('SELECT verified_at FROM email_session_proofs WHERE session_id=?').get(session.id);
+  return Number(proof?.verified_at || 0) > Date.now() - 600_000;
+}
+
+export function ensureEmailAccount(email: string) {
+  const db = getDb();
+  const existing = db.prepare("SELECT id FROM users WHERE email=? AND mode='live'").get(email);
+  if (existing) return String(existing.id);
+  if (db.prepare("SELECT id FROM users WHERE email=?").get(email)) throw new HttpError(409, 'Use a different email address.');
+  const userId = currentExecution()?.accountId || id();
+  db.prepare('INSERT INTO users(id,email,name,mode,created_at) VALUES(?,?,?,?,?)').run(userId, email, email.split('@')[0].slice(0, 64), 'live', iso());
+  return userId;
+}
+
+export const emailAuthSchema = `
+  CREATE TABLE IF NOT EXISTS email_session_proofs (
+    session_id TEXT PRIMARY KEY REFERENCES sessions(id) ON DELETE CASCADE, verified_at INTEGER NOT NULL
+  );
+  CREATE TABLE IF NOT EXISTS email_signin_links (
+    token_hash TEXT PRIMARY KEY, created_at TEXT NOT NULL, expires_at TEXT NOT NULL, used_at TEXT, return_to TEXT NOT NULL
+  );
+  CREATE TABLE IF NOT EXISTS google_account_provision (subject_hash TEXT PRIMARY KEY);
+`;
+
+export function limitEmailRequests(email: string) {
+  const row = getDb().prepare(`SELECT
+    (SELECT COUNT(*) FROM email_codes WHERE email=? AND created_at>?) +
+    (SELECT COUNT(*) FROM email_signin_links WHERE created_at>?) AS count`)
+    .get(email, iso(new Date(Date.now() - 600_000)), iso(new Date(Date.now() - 600_000)));
+  if (Number(row?.count || 0) >= 5) throw new HttpError(429, 'Too many sign-in emails. Try again in 10 minutes.');
+}
+
+export async function sendSignInEmail(email: string, subject: string, html: string) {
+  if (!emailConfigured()) throw new HttpError(503, 'Email sign-in is temporarily unavailable.');
+  try {
+    const response = await fetch('https://api.resend.com/emails', {
+      method: 'POST', signal: AbortSignal.timeout(15_000), redirect: 'manual',
+      headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ from: process.env.EMAIL_FROM, to: [email], subject, html }),
+    });
+    if (response.ok) return;
+  } catch { /* Keep provider details out of the sign-in dialog. */ }
+  throw new HttpError(503, 'The email could not be sent. Try again.');
+}
+
+export function emailConfigured() {
+  return appMode() === 'live' && Boolean(process.env.RESEND_API_KEY && process.env.EMAIL_FROM);
+}
+
 async function requestEmailCode(request: Request) {
   requireMutation(request);
   const email = normalizeEmail((await bodyJson(request)).email);
-  if (appMode() !== 'live' || !process.env.RESEND_API_KEY || !process.env.EMAIL_FROM) {
-    throw new HttpError(503, 'Email sign-in is unavailable. Configure APP_MODE=live, RESEND_API_KEY, and EMAIL_FROM, or use preview demo sign-in.');
-  }
-  const recent = getDb().prepare(`SELECT COUNT(*) AS count FROM email_codes WHERE email=? AND created_at>?`).get(email, iso(new Date(Date.now() - 10 * 60 * 1000))) as Row;
-  if (Number(recent.count || 0) >= 5) throw new HttpError(429, 'Too many sign-in emails were requested. Wait 10 minutes and try again.');
+  if (!emailConfigured()) throw new HttpError(503, 'Email sign-in is temporarily unavailable.');
+  limitEmailRequests(email);
   const code = String(randomInt(100000, 1000000));
   transaction((db) => db.prepare('INSERT INTO email_codes(id,email,code_hash,expires_at,created_at) VALUES(?,?,?,?,?)').run(id(), email, hash(code), iso(new Date(Date.now() + 10 * 60_000)), iso()));
-  const response = await fetch('https://api.resend.com/emails', { method: 'POST', signal: AbortSignal.timeout(15_000), headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ from: process.env.EMAIL_FROM, to: [email], subject: `Your ${siteConfig.brand} sign-in code`, html: `<p>Your sign-in code is <strong>${code}</strong>. It expires in 10 minutes.</p>` }) });
-  if (!response.ok) throw new HttpError(503, 'The configured email provider rejected the sign-in email. Check Resend configuration.');
+  await sendSignInEmail(email, `Your ${siteConfig.brand} sign-in code`, `<p>Your sign-in code is <strong>${code}</strong>. It expires in 10 minutes.</p>`);
   return json({ ok: true });
 }
 
@@ -224,17 +278,12 @@ async function verifyEmailCode(request: Request) {
     if (row) transaction((db) => db.prepare('UPDATE email_codes SET attempts=attempts+1 WHERE id=?').run(String(row.id)));
     throw new HttpError(401, 'The sign-in code is invalid or expired.');
   }
-  transaction((db) => db.prepare('UPDATE email_codes SET used_at=? WHERE id=?').run(iso(), String(row.id)));
-  const existing = getDb().prepare("SELECT id FROM users WHERE email=? AND mode='live'").get(email) as Row | undefined;
-  const previewExisting = getDb().prepare("SELECT id FROM users WHERE email=? AND mode='preview'").get(email) as Row | undefined;
-  if (!existing && previewExisting) throw new HttpError(409, 'This email belongs to a preview account. Use a different email for live sign-in.');
-  const userId = existing ? String(existing.id) : currentExecution()?.accountId || id();
-  if (!existing) transaction((db) => {
-    db.prepare('INSERT INTO users(id,email,name,mode,created_at) VALUES(?,?,?,?,?)').run(userId, email, email.split('@')[0].slice(0, 64), 'live', iso());
+  return transaction((db) => {
+    db.prepare('UPDATE email_codes SET used_at=? WHERE id=?').run(iso(), String(row.id));
+    const userId = ensureEmailAccount(email);
+    updateUserAttribution(db,userId,body.analyticsAttribution);
+    return completeSignIn(userId, true);
   });
-  transaction((db) => updateUserAttribution(db,userId,body.analyticsAttribution));
-  const session = createSession(userId);
-  return withCookie(json(stateFor(userId, session.csrfToken)), sessionCookie(session.sessionId));
 }
 
 function logout(request: Request) {

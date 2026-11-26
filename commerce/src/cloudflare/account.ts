@@ -9,19 +9,56 @@ import { TEXT_SCHEMA, generateText, readGeneration, recoverInterruptedGeneration
 import { adminAccountInspection, type AdminAccountQueryOptions } from '../server/admin-account';
 import { sourceRevenueSummary } from '../server/order-attribution';
 import type { DirectorySnapshot } from '../lib/admin-types';
+import { completeSignIn, emailAuthSchema, ensureEmailAccount, hasRecentEmailProof, userRow } from '../server/auth';
+import { transaction } from '../server/db.cloud';
+import { requestEmailLink, verifyEmailLink } from '../server/email-link';
+import { googleAuthConfigured } from '../server/google-auth';
 
 export class AccountState extends DurableObject<Env> {
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
     this.ctx.blockConcurrencyWhile(async () => {
-      withCloudDatabase(this.ctx.storage, () => { ensureBillingTables(); initializeBillingRecovery(); getDb().exec(TEXT_SCHEMA); });
+      withCloudDatabase(this.ctx.storage, () => { ensureBillingTables(); initializeBillingRecovery(); getDb().exec(TEXT_SCHEMA + emailAuthSchema); });
       this.ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS directory_sync (id INTEGER PRIMARY KEY CHECK(id=1),revision INTEGER NOT NULL,dirty INTEGER NOT NULL); INSERT OR IGNORE INTO directory_sync VALUES(1,0,0);');
     });
+  }
+  private async rememberAccount(accountId: string) {
+    if (!/^[a-f0-9]{64}$/.test(accountId) || !this.env.ACCOUNTS.idFromName(accountId).equals(this.ctx.id)) return false;
+    const recorded = await this.ctx.storage.get<string>('accountId');
+    if (recorded && recorded !== accountId) return false;
+    if (!recorded) await this.ctx.storage.put('accountId', accountId);
+    return true;
+  }
+  checkEmailProof(request: Request, accountId: string) {
+    if (!this.env.ACCOUNTS.idFromName(accountId).equals(this.ctx.id)) return false;
+    return this.run(accountId, () => hasRecentEmailProof(request, accountId));
+  }
+  prepareGoogleAccount(accountId: string, email: string, subjectHash: string, mode: 'login' | 'link') {
+    if (!this.env.ACCOUNTS.idFromName(accountId).equals(this.ctx.id)) return false;
+    return this.run(accountId, () => transaction(db => {
+      const existing = userRow(accountId);
+      if (mode === 'link') return existing?.mode === 'live' && existing.email === email;
+      if (existing) return existing.mode === 'live' && Boolean(db.prepare('SELECT 1 FROM google_account_provision WHERE subject_hash=?').get(subjectHash));
+      if (ensureEmailAccount(email) !== accountId) throw new Error('Account identity mismatch.');
+      db.prepare('INSERT INTO google_account_provision VALUES(?)').run(subjectHash);
+      return true;
+    }));
+  }
+  async signInFromGoogle(accountId: string) {
+    if (!(await this.rememberAccount(accountId))) return null;
+    const response = this.run(accountId, () => {
+      if (userRow(accountId)?.mode !== 'live') return null;
+      const result = transaction(() => completeSignIn(accountId));
+      this.ctx.storage.sql.exec('UPDATE directory_sync SET dirty=1 WHERE id=1');
+      return result.headers.get('Set-Cookie');
+    });
+    if (response) await this.syncDirectory();
+    return response;
   }
   private run<T>(accountId: string, callback: () => T): T {
     return withCloudDatabase(this.ctx.storage, () => withAccountExecution({ accountId,
       scheduleJobs: () => this.scheduleSoon(), capabilities: {
-        email: this.env.AUTH_ENABLED === 'true', generation: this.env.GENERATION_ENABLED === 'true', payments: this.env.PAYMENTS_ENABLED === 'true',
+        email: this.env.AUTH_ENABLED === 'true', generation: this.env.GENERATION_ENABLED === 'true', payments: this.env.PAYMENTS_ENABLED === 'true', google: googleAuthConfigured(),
       } }, callback));
   }
   private async scheduleSoon() {
@@ -59,10 +96,7 @@ export class AccountState extends DurableObject<Env> {
     } catch { await this.scheduleSoon(); }
   }
   async handleRequest(request: Request, accountId: string): Promise<Response> {
-    if (!/^[a-f0-9]{64}$/.test(accountId) || !this.env.ACCOUNTS.idFromName(accountId).equals(this.ctx.id)) return json({ error: 'Invalid account route.' }, 403);
-    const recorded = await this.ctx.storage.get<string>('accountId');
-    if (recorded && recorded !== accountId) return json({ error: 'Invalid account route.' }, 403);
-    if (!recorded) await this.ctx.storage.put('accountId', accountId);
+    if (!(await this.rememberAccount(accountId))) return json({ error: 'Invalid account route.' }, 403);
     const path = new URL(request.url).pathname;
     const mutation = request.method === 'POST';
     if (mutation) {
@@ -76,6 +110,8 @@ export class AccountState extends DurableObject<Env> {
         if (request.method !== 'POST') return json({ error: 'Method not allowed.' }, 405);
         if (path === '/api/auth/request') return requestEmailCode(request);
         if (path === '/api/auth/verify') return verifyEmailCode(request);
+        if (path === '/api/auth/link/request') return requestEmailLink(request);
+        if (path === '/api/auth/link/verify') return verifyEmailLink(request);
         if (path === '/api/auth/logout') return logout(request);
         if (path === '/api/generate') return generateText(request, () => this.scheduleSoon());
         if (path === '/api/checkout') {

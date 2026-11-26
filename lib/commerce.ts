@@ -1,7 +1,7 @@
 export type AccountState = {
   user: { id: string; email: string; name: string } | null;
   balance: number; reserved: number; csrfToken?: string;
-  capabilities: { email: boolean; generation: boolean; payments: boolean };
+  capabilities: { email: boolean; generation: boolean; payments: boolean; google?: boolean };
 };
 export type { GenerationMode } from "../commerce/src/config/generation-options";
 export type HeadcanonResult = {

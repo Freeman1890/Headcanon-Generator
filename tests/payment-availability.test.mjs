@@ -24,6 +24,7 @@ function load(file) {
     require(name) {
       if (name === "react") return { ...React, useContext: context, useState: (value) => [value, () => {}], useEffect() {}, useCallback: (value) => value, useRef: (value) => ({ current: value }) };
       if (name === "@/components/AccountProvider") return { useAccount: context };
+      if (name === "@/components/SignInDialog") return { SignInDialog: () => null };
       if (name === "@/components/ui/button") return { Button: ({ children, variant, size, ...props }) => React.createElement("button", props, children) };
       if (name === "@/components/ui/input") return { Input: (props) => React.createElement("input", props) };
       if (name === "@/components/WritingActions") return { WritingActions: () => null };

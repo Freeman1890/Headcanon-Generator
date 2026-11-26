@@ -37,6 +37,22 @@ export class UserDirectory extends DurableObject<Env> {
     );`);
   }
 
+  async resolveGoogleAccount(subjectHash: string, accountId: string, email: string, mode: 'login' | 'link', gmail: boolean) {
+    // Serialize identity claims across accounts, including the eligibility check in the account object.
+    return this.ctx.blockConcurrencyWhile(async () => {
+      const sql = this.ctx.storage.sql;
+      sql.exec('CREATE TABLE IF NOT EXISTS google_identities (subject_hash TEXT PRIMARY KEY, account_id TEXT NOT NULL UNIQUE)');
+      const known = sql.exec<{ account_id: string }>('SELECT account_id FROM google_identities WHERE subject_hash=?', subjectHash).toArray()[0];
+      if (known) return mode === 'login' || known.account_id === accountId ? known.account_id : null;
+      if (mode === 'login' && !gmail) return null;
+      if (sql.exec('SELECT 1 FROM google_identities WHERE account_id=?', accountId).toArray().length) return null;
+      const eligible = await this.env.ACCOUNTS.getByName(accountId).prepareGoogleAccount(accountId, email, subjectHash, mode);
+      if (!eligible) return null;
+      sql.exec('INSERT INTO google_identities VALUES(?,?)', subjectHash, accountId);
+      return accountId;
+    });
+  }
+
   apply(snapshot: DirectorySnapshot) {
     if (!/^[a-f0-9]{64}$/.test(snapshot.accountId) || !Number.isSafeInteger(snapshot.revision) || snapshot.revision < 0) throw new Error('Invalid directory snapshot.');
     const u = snapshot.user;

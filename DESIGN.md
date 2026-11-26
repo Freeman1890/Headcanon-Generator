@@ -67,3 +67,18 @@ or purchases anything. Preserve all preceding preview directories.
 DEEP_CONTENT_REVIEW=1 supplies the title, version bar, noindex and isolated
 development cache. Production metadata remains unchanged unless the page's
 actual content has changed. No payment or model configuration is modified.
+
+## 登录意向版1
+
+Approved visual reference: `../headcanon-login-review/login-overview.png`
+and `login-states.png`. The existing site's system font, white dialog,
+indigo action, 384px desktop width, 44px controls, 8px radius, and current
+navigation define the implementation. The Notion reference
+(`VoltAgent/awesome-design-md/design-md/notion/DESIGN.md`, read 2026-11-26)
+informed visible labels and flat dividers. Its brand colors, fonts, and
+marketing layout were excluded. The Google logo is from Google's published
+brand asset pack and sits inside the approved outlined button.
+
+The dialog scrolls on short viewports. OTP feedback appears below the code
+input. The email-link confirmation page uses the same type, radius, and primary
+button. Chrome review covered desktop, 390px, and 320px widths.

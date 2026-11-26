@@ -17,12 +17,12 @@ export default function PrivacyPage() {
     <InfoPage
       title="Privacy policy"
       intro="This policy explains what Headcanon Generator handles when you visit the site or use the generator."
-      updated="October 29, 2026"
+      updated="November 26, 2026"
       sections={[
         {
           title: "What the site does",
           paragraphs: [
-            "Headcanon Generator is a creative writing tool. Public guides, examples, the worksheet, the curated OC question bank, and the trope randomizer can be used without an account. AI generation requires email sign-in and purchased credits.",
+            "Headcanon Generator is a creative writing tool. Public guides, examples, the worksheet, the curated OC question bank, and the trope randomizer can be used without an account. AI generation requires signing in and using purchased credits.",
           ],
         },
         {
@@ -78,7 +78,8 @@ export default function PrivacyPage() {
               </a>{" "}
               for its data practices. Model availability may change; prompts are processed by Kie and the provider used for that request.
             </span>,
-            <span key="payments">Waffo processes purchases and payment records. Card details are entered on its hosted checkout, not stored by this site. We also send submitted writing inputs and generated text to Waffo Prompt Sift for safety checks. We retain check identifiers, decisions, categories, and timestamps to handle failures and appeals; these records do not duplicate the text of your prompt. Resend delivers sign-in codes to your email address.</span>,
+            <span key="payments">Waffo processes purchases and payment records. Card details are entered on its hosted checkout, not stored by this site. We also send submitted writing inputs and generated text to Waffo Prompt Sift for safety checks. We retain check identifiers, decisions, categories, and timestamps to handle failures and appeals; these records do not duplicate the text of your prompt.</span>,
+            "Resend uses your email address to deliver the sign-in code or link you request. If you choose Google sign-in, Google shares your verified email and basic profile with us. We use a hashed Google account identifier to find your Headcanon account on future visits.",
           ],
         },
         {

@@ -29,7 +29,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "How does Headcanon Generator work?",
-    a: "Sign in with an email code, choose a character, relationship, or OC, and enter the names. Each generation uses one credit and returns five short ideas. A 100-credit pack costs $9.90 once; credits do not expire, and there is no subscription.",
+    a: "Sign in, choose a character, relationship, or OC, and enter the names. Each generation uses one credit and returns five short ideas. A 100-credit pack costs $9.90 once; credits do not expire, and there is no subscription.",
   },
   {
     q: "Can I use generated headcanons commercially?",
@@ -136,7 +136,7 @@ export function SeoSection() {
                 <li><strong>500 ideas:</strong> 100 batches multiplied by 5 ideas per batch, not a promise of 500 publish-ready passages.</li>
                 <li><strong>No expiry:</strong> use the credits when you need them. Failed generations do not consume a credit.</li>
               </ul>
-              <p className="mt-4">You can read the public examples without buying credits. To generate, <a href="#generator" className="text-indigo-600 underline dark:text-indigo-400">return to the generator</a>, sign in with an email code, and buy the pack if you need credits. Check each result against the source material and rewrite it before using it.</p>
+              <p className="mt-4">You can read the public examples without buying credits. To generate, <a href="#generator" className="text-indigo-600 underline dark:text-indigo-400">return to the generator</a>, sign in, and buy the pack if you need credits. Check each result against the source material and rewrite it before using it.</p>
             </section>
 
             {LONG_FORM_CONTENT.map((section) => (
