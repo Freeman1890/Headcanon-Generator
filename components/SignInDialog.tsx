@@ -171,7 +171,7 @@ export function SignInDialog({ mode, setMode, account, onSignedIn }: {
     if (sent && /^\d{6}$/.test(code)) void handle("verify");
   }
 
-  const googleButton = <button type="button" disabled={busy !== null} onClick={() => void handle("google")}
+  const googleButton = mode && <button type="button" disabled={busy !== null} onClick={() => void handle("google")}
     className="relative flex min-h-11 w-full items-center justify-center rounded-lg border border-[#747775] bg-white px-9 text-sm font-medium text-[#1f1f1f] hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:opacity-60">
     <span className="absolute left-3.5 grid size-[18px] place-content-center overflow-hidden">
       <Image className="max-w-none" src="/google-sign-in.png" width={36} height={36} alt="" />
