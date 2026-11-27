@@ -1,4 +1,5 @@
 import { ArrowRight, Sparkles } from "lucide-react";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
@@ -48,8 +49,10 @@ export interface KeywordLandingPageConfig {
 
 export function KeywordLandingPage({
   config,
+  generator,
 }: {
   config: KeywordLandingPageConfig;
+  generator?: ReactNode;
 }) {
   const generatorHref = config.path.includes('relationship') || config.path.includes('multiple-character') ? '/?mode=relationship#generator' : config.path.includes('oc-headcanon') ? '/?mode=oc#generator' : '/#generator';
   const faqSchema = {
@@ -84,7 +87,15 @@ export function KeywordLandingPage({
       <main className="min-h-screen bg-slate-50 dark:bg-slate-950">
         <JsonLd data={[faqSchema, breadcrumbSchema]} />
 
-        <section className="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
+        {generator ? (
+          <section className="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
+            <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+              <h1 className="max-w-4xl text-3xl font-bold text-slate-900 dark:text-slate-50 sm:text-4xl">{config.title}</h1>
+              <p className="mt-3 max-w-2xl leading-relaxed text-slate-600 dark:text-slate-400">{config.intro}</p>
+              {generator}
+            </div>
+          </section>
+        ) : <section className="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
           <div className="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:px-8 lg:py-24">
             <div className="flex flex-col justify-center">
               <div className="mb-5 flex items-center gap-2 text-sm font-medium text-indigo-600 dark:text-indigo-400">
@@ -131,7 +142,7 @@ export function KeywordLandingPage({
               </CardContent>
             </Card>
           </div>
-        </section>
+        </section>}
 
         <section className="border-b border-slate-200 py-16 dark:border-slate-800 lg:py-20">
           <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-[1fr_0.9fr] lg:px-8">

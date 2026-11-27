@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { WRITING_TOOLS } from '../../lib/writing-tools';
-import { QUESTIONS, TROPES, drawItems, restoreWorksheet, worksheetText } from '../../lib/writing-collections';
+import { QUESTIONS, QUESTION_OTHER_CATEGORIES, QUESTION_PRESETS, TROPES, drawItems, restoreWorksheet, worksheetText } from '../../lib/writing-collections';
 import { callKie, generationPrompt, normalizeInput } from '../src/server/text-generation';
 
 test('six distinct writing pages have complete original copy and valid related routes', () => {
@@ -19,7 +19,9 @@ test('six distinct writing pages have complete original copy and valid related r
 });
 
 test('free banks have unique original items and ten items per category', () => {
-  assert.equal(QUESTIONS.length, 40);
+  const questionCategories = [...QUESTION_PRESETS, ...QUESTION_OTHER_CATEGORIES].map(([category]) => category);
+  assert.equal(QUESTIONS.length, 60);
+  assert.deepEqual(new Set(QUESTIONS.map(item => item.category)), new Set(questionCategories));
   assert.equal(TROPES.length, 30);
   for (const bank of [QUESTIONS, TROPES]) {
     assert.equal(new Set(bank.map(item => item.text)).size, bank.length);

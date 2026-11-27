@@ -4,14 +4,14 @@ export type GeneratorDraft = GenerationOptions & {
   characterName: string; workName: string; secondCharacter: string; mode: GenerationMode;
 };
 
-export function readGeneratorDraft(search: string, saved: unknown): GeneratorDraft {
+export function readGeneratorDraft(search: string, saved: unknown, fixedMode?: GenerationMode): GeneratorDraft {
   const params = new URLSearchParams(search);
   const draft = saved && typeof saved === "object" ? saved as Record<string, unknown> : {};
   // An explicit entry link starts a fresh draft; old names must not leak into a new fandom.
   const explicit = ["character", "fandom", "mode", "secondCharacter", "relationshipKind", "tone", "scenario"].some(key => params.has(key));
   const field = (query: string, key: string, maximum = 80) => (params.get(query) ?? (!explicit && typeof draft[key] === "string" ? draft[key] as string : "")).slice(0, maximum);
   const modeValue = field("mode", "mode");
-  const mode: GenerationMode = ["character", "relationship", "oc"].includes(modeValue) ? modeValue as GenerationMode : "character";
+  const mode: GenerationMode = fixedMode ?? (["character", "relationship", "oc"].includes(modeValue) ? modeValue as GenerationMode : "character");
   const kind = field("relationshipKind", "relationshipKind");
   const tone = field("tone", "tone");
   return {

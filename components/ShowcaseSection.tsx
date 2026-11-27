@@ -2,7 +2,7 @@
 
 import { Copy, Share2 } from "lucide-react";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import {
   Card,
   CardContent,
@@ -52,10 +52,8 @@ export function ShowcaseSection({
     ? (result.headcanons || [result.content]).map((content, index) => ({ ...result, id: `${result.id}-${index}`, content, shareUrl: `/share/${encodeURIComponent(result.characterName)}#${new URLSearchParams({ headcanon: content, ...(result.workName ? { work: result.workName } : {}) })}` }))
     : staticExamples;
 
-  const handleCopyAsImage = async (cardRef: HTMLDivElement | null) => {
-    if (!cardRef) return;
+  const handleCopyText = async (text: string) => {
     try {
-      const text = cardRef.innerText;
       await navigator.clipboard.writeText(text);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
@@ -101,7 +99,7 @@ export function ShowcaseSection({
                 key={item.id}
                 item={item}
                 isFeatured={!!result}
-                onCopyAsImage={handleCopyAsImage}
+                onCopyText={handleCopyText}
                 onShareUrl={handleShareUrl}
                 copied={copied}
               />
@@ -140,17 +138,16 @@ export function ShowcaseSection({
 function ShowcaseCard({
   item,
   isFeatured,
-  onCopyAsImage,
+  onCopyText,
   onShareUrl,
   copied,
 }: {
   item: HeadcanonResult;
   isFeatured: boolean;
-  onCopyAsImage: (ref: HTMLDivElement | null) => void;
+  onCopyText: (text: string) => void;
   onShareUrl: (url: string) => void;
   copied: boolean;
 }) {
-  const cardRef = useRef<HTMLDivElement>(null);
   const staticExampleUrl = item.shareUrl?.startsWith("/fandom/")
     ? item.shareUrl
     : undefined;
@@ -170,7 +167,6 @@ function ShowcaseCard({
 
   return (
     <Card
-      ref={cardRef}
       className={
         isFeatured
           ? "border-2 border-indigo-200 shadow-lg dark:border-indigo-800"
@@ -198,10 +194,10 @@ function ShowcaseCard({
         <Button
           variant="secondary"
           size="sm"
-          onClick={() => onCopyAsImage(cardRef.current)}
+          onClick={() => onCopyText(item.content)}
         >
           <Copy className="h-4 w-4" />
-          {copied ? "Copied" : "Copy as Image"}
+          {copied ? "Copied" : "Copy text"}
         </Button>
         {item.shareUrl && (
           <Button

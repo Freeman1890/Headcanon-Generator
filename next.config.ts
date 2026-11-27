@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
     ? { distDir: ".next-random-preview", devIndicators: false }
     : process.env.DEEP_CONTENT_REVIEW === "1" ? { distDir: ".next-deep-preview" } : {}),
   agentRules: false,
+  ...(process.env.NODE_ENV === "development" && process.env.GSC_LONG_TAIL_REVIEW === "1" ? { devIndicators: false } : {}),
   images: { unoptimized: true },
   async redirects() {
     return [

@@ -1,4 +1,5 @@
-export const QUESTION_CATEGORIES = ['daily', 'motives', 'relationships', 'world'] as const;
+export const QUESTION_PRESETS = [['personality', 'Personality'], ['backstory', 'Backstory'], ['relationships', 'Relationships']] as const;
+export const QUESTION_OTHER_CATEGORIES = [['daily', 'Daily life'], ['motives', 'Motives'], ['world', 'World and setting']] as const;
 export type CollectionItem = { id: string; category: string; text: string; title?: string };
 export const QUESTIONS = [
   ['daily', 'What do they replace immediately, even when money is tight?'],
@@ -41,6 +42,26 @@ export const QUESTIONS = [
   ['world', 'Which errand takes much longer than it should?'],
   ['world', 'What do they miss about a place they were eager to leave?'],
   ['world', 'Which familiar landmark would they use to give directions?'],
+  ['personality', 'What habit makes them easy to recognize?'],
+  ['personality', 'What do they do when a plan falls apart?'],
+  ['personality', 'When do they find it hardest to apologize?'],
+  ['personality', 'What sort of joke do they tell when a room goes quiet?'],
+  ['personality', 'Which rule do they follow even when nobody checks?'],
+  ['personality', 'What do they notice first when they enter a room?'],
+  ['personality', 'What is the first sign they are losing patience?'],
+  ['personality', 'What do they insist on doing their own way?'],
+  ['personality', 'What unexpected thing makes them laugh?'],
+  ['personality', 'How do they react when someone corrects them in public?'],
+  ['backstory', 'Who taught them a skill they still use every day?'],
+  ['backstory', 'What was the first decision they made without asking permission?'],
+  ['backstory', 'Which familiar place do they remember differently from a sibling or friend?'],
+  ['backstory', 'What did they once want to become, and when did that change?'],
+  ['backstory', 'Who helped them at a moment they thought nobody noticed?'],
+  ['backstory', 'What belonging did they leave behind when they moved?'],
+  ['backstory', 'Which childhood rule have they stopped following?'],
+  ['backstory', 'What do they remember about their first day on the job?'],
+  ['backstory', 'What promise did they keep long after it mattered?'],
+  ['backstory', 'Which story about their past do they usually tell with one detail missing?'],
 ].map<CollectionItem>(([category, text], index) => ({ id: `question-${index + 1}`, category, text }));
 
 export const TROPES = [

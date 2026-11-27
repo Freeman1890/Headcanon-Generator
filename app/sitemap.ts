@@ -39,7 +39,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/oc-headcanon-generator",
   ].map((path) => ({
     url: `${SITE_URL}${path}`,
-    ...(path === "/relationship-headcanon-generator" ? { lastModified: "2026-10-30" } : {}),
+    ...(path === "/relationship-headcanon-generator" ? { lastModified: "2026-11-28" } : {}),
     changeFrequency: "monthly" as const,
     priority: 0.8,
   }));
@@ -80,7 +80,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...fandomHubs,
     ...fandomPages,
     ...guidePages,
-    ...WRITING_TOOLS.map(tool => ({ url: `${SITE_URL}${tool.path}`, changeFrequency: 'monthly' as const, priority: 0.7 })),
+    ...WRITING_TOOLS.map(tool => ({ url: `${SITE_URL}${tool.path}`, ...(tool.id === "questions" ? { lastModified: "2026-11-28" } : {}), changeFrequency: 'monthly' as const, priority: 0.7 })),
     ...trustPages,
   ];
 }
