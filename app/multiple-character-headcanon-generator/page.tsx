@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { KeywordLandingPage } from "@/components/KeywordLandingPage";
 import { SITE_URL } from "@/lib/site";
+import { RANDOM_HEADCANON_PATH } from "@/lib/random-headcanon";
 
 const PAGE_PATH = "/multiple-character-headcanon-generator";
 
@@ -33,7 +34,7 @@ export default function MultipleCharacterHeadcanonGeneratorPage() {
         intro:
           "Need a detail that belongs to two characters instead of one? Open Relationship and enter a name in each field. Add a scene to find a shared habit, private joke, or small disagreement that involves both of them.",
         note:
-          "The current generator supports two named characters at a time, not a whole cast. For a group scene, work through one pair at a time and check that the details still fit together.",
+          "AI generation takes two names at a time. For a group of three or four, try the free random tool linked below.",
         inputHint: "Use First character and Second character for the pair",
         purpose: [
           "A pair headcanon is easier to use when it gives the characters something specific to do together. It might be a ritual before a mission, a disagreement about a small object, or a habit that only one of them knows.",
@@ -51,8 +52,8 @@ export default function MultipleCharacterHeadcanonGeneratorPage() {
             body: "Give two characters a shared routine, private joke, or small problem before you plan the whole relationship.",
           },
           {
-            title: "A larger cast, pair by pair",
-            body: "Pick the two people whose interaction matters in this scene. You can write a group around them afterward; the generator does not currently accept three or more separate character names.",
+            title: "Three or four people in one scene",
+            body: "Use the free random tool for one short prompt that gives each person something to do. For a custom AI idea, start with the pair whose reaction matters most.",
           },
           {
             title: "Small conflicts",
@@ -77,10 +78,11 @@ export default function MultipleCharacterHeadcanonGeneratorPage() {
           },
           {
             q: "Can I generate three or more characters at once?",
-            a: "Not with the current form. It supports a pair, including two original characters. Work on the interaction between two people, then build the rest of the group scene yourself. A full ensemble mode is not included.",
+            a: "The free Random Headcanon Generator takes up to four names and uses fixed templates. The AI form takes two names and writes five ideas for that pair.",
           },
         ],
         relatedLinks: [
+          { href: RANDOM_HEADCANON_PATH, label: "Free Random Headcanon Generator for Groups" },
           { href: "/scenario-headcanon-generator", label: "Two-Character Scene Premises" },
           { href: "/incorrect-quotes-generator", label: "Two-Speaker Fictional Dialogue" },
           { href: "/relationship-headcanon-generator", label: "Relationship Headcanon Generator" },

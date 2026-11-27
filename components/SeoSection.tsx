@@ -9,6 +9,7 @@ import Link from "next/link";
 import { FANDOM_HUBS } from "@/lib/fandom-hubs";
 import { WRITING_GUIDES } from "@/lib/guides";
 import { WRITING_TOOLS } from "@/lib/writing-tools";
+import { RANDOM_HEADCANON_PATH } from "@/lib/random-headcanon";
 
 const FAQ_ITEMS = [
   {
@@ -17,7 +18,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "Is this a random headcanon generator or an AI writing tool?",
-    a: "It uses AI to write five new suggestions from the character and context you enter, rather than drawing a sentence from a fixed list. Results can be wrong or out of character. The public examples are free to read; new generations use purchased credits.",
+    a: "The homepage tool uses AI to write five ideas from your character and context for one purchased credit. The separate Random Headcanon Generator draws a free idea from templates for one to four characters, without signing in.",
   },
   {
     q: "Can I request friendship or fluff headcanons?",
@@ -97,7 +98,10 @@ export function SeoSection() {
 
         <section id="writing-tools" className="mb-16 scroll-mt-24 border-y border-slate-200 py-10 dark:border-slate-800">
           <h2 className="text-2xl font-semibold">Writing tools and templates</h2>
-          <ul className="mt-5 grid list-none gap-x-8 sm:grid-cols-2 lg:grid-cols-3">{WRITING_TOOLS.map(tool => <li key={tool.id} className="min-w-0 border-b border-slate-200 py-4 dark:border-slate-800"><Link href={tool.path} className="inline-flex min-h-11 items-center gap-2 font-medium text-indigo-600 hover:underline dark:text-indigo-400">{tool.title}<ArrowRight className="h-4 w-4 shrink-0" /></Link><p className="mt-1 text-sm text-slate-500">{tool.free ? 'Free, no account needed' : '1 credit for 5 results'}</p></li>)}</ul>
+          <ul className="mt-5 grid list-none gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
+            <li className="min-w-0 border-b border-slate-200 py-4 dark:border-slate-800"><Link href={RANDOM_HEADCANON_PATH} className="inline-flex min-h-11 items-center gap-2 font-medium text-indigo-600 hover:underline dark:text-indigo-400">Random Headcanon Generator<ArrowRight className="h-4 w-4 shrink-0" /></Link><p className="mt-1 text-sm text-slate-500">Free, one to four characters</p></li>
+            {WRITING_TOOLS.map(tool => <li key={tool.id} className="min-w-0 border-b border-slate-200 py-4 dark:border-slate-800"><Link href={tool.path} className="inline-flex min-h-11 items-center gap-2 font-medium text-indigo-600 hover:underline dark:text-indigo-400">{tool.title}<ArrowRight className="h-4 w-4 shrink-0" /></Link><p className="mt-1 text-sm text-slate-500">{tool.free ? 'Free, no account needed' : '1 credit for 5 results'}</p></li>)}
+          </ul>
         </section>
 
         <article id="headcanon-basics" aria-labelledby="headcanon-basics-title" className="prose prose-slate dark:prose-invert mx-auto mb-12 max-w-3xl scroll-mt-24">

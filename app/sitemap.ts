@@ -5,6 +5,7 @@ import { WRITING_GUIDES } from "@/lib/guides";
 import { STATIC_HEADCANON_EXAMPLES } from "@/lib/static-examples";
 import { WRITING_TOOLS } from "@/lib/writing-tools";
 import { GOJO_STUDY } from "@/lib/gojo-study";
+import { RANDOM_HEADCANON_PATH } from "@/lib/random-headcanon";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = [
@@ -30,6 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   const keywordPages: MetadataRoute.Sitemap = [
+    RANDOM_HEADCANON_PATH,
     "/random-character-generator",
     "/writing-prompt-generator",
     "/multiple-character-headcanon-generator",

@@ -8,6 +8,7 @@
     { "path": "/scenario-headcanon-generator", "indexable": true, "primary_keyword": "scenario headcanon generator" },
     { "path": "/incorrect-quotes-generator", "indexable": true, "primary_keyword": "incorrect quotes generator" },
     { "path": "/random-trope-generator", "indexable": true, "primary_keyword": "random trope generator" },
+    { "path": "/random-headcanon-generator", "indexable": true, "primary_keyword": "random headcanon generator" },
     { "path": "/fanfiction-plot-generator", "indexable": true, "primary_keyword": "fanfiction plot generator" },
     { "path": "/", "indexable": true, "primary_keyword": "headcanon generator" },
     { "path": "/relationship-headcanon-generator", "indexable": true, "primary_keyword": "relationship headcanon generator" },

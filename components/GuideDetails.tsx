@@ -32,6 +32,18 @@ export function GuideDetails({ section }: { section: GuideSection }) {
       <p className="mt-4 text-sm leading-relaxed text-slate-600 dark:text-slate-400"><strong>Look for: </strong>{recipe.lookFor}</p>
       <div className="mt-4 flex flex-wrap items-center gap-4"><Link href={recipeHref(recipe)} className="inline-flex min-h-11 items-center font-medium text-indigo-600 underline underline-offset-4 dark:text-indigo-400">Load input</Link><WritingActions text={recipeText(recipe)} /></div>
     </section>)}</div>}
+    {section.canonBoundary && <div className="mt-5 rounded-lg border border-slate-200 bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-slate-900">
+      <dl className="space-y-3 text-sm leading-relaxed">
+        {[["Version", section.canonBoundary.version], ["Known detail", section.canonBoundary.knownDetail], ["Avoid", section.canonBoundary.avoid]].map(([label, value]) => <div key={label} className="grid gap-1 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-3">
+          <dt className="font-semibold">{label}</dt>
+          <dd className="min-w-0 rounded-md border border-slate-200 px-3 py-2 [overflow-wrap:anywhere] dark:border-slate-700">{value}</dd>
+        </div>)}
+      </dl>
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-x-5 gap-y-2">
+        <p className="text-sm text-slate-600 dark:text-slate-400">Check the result for spoilers.</p>
+        <Link href={recipeHref(section.canonBoundary.recipe)} className="inline-flex min-h-11 items-center justify-center rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">Use this input</Link>
+      </div>
+    </div>}
     {section.links && <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3">{section.links.map(link => <Link key={link.href} href={link.href} className="inline-flex min-h-11 items-center text-sm font-medium text-indigo-600 underline underline-offset-4 dark:text-indigo-400">{link.label}</Link>)}</div>}
   </>;
 }

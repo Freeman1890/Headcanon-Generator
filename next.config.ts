@@ -1,7 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  ...(process.env.DEEP_CONTENT_REVIEW === "1" ? { distDir: ".next-deep-preview" } : {}),
+  ...(process.env.RANDOM_HEADCANON_REVIEW === "1" && process.env.NODE_ENV === "development"
+    ? { distDir: ".next-random-preview", devIndicators: false }
+    : process.env.DEEP_CONTENT_REVIEW === "1" ? { distDir: ".next-deep-preview" } : {}),
   agentRules: false,
   images: { unoptimized: true },
   async redirects() {

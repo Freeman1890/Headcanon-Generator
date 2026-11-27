@@ -165,12 +165,18 @@ const ocGuide: WritingGuide = {
   relatedLinks: [{ href: "/headcanon-template", label: "Fill your own OC worksheet" }, { href: "/guides/headcanon-generator-prompts", label: "Try a focused OC input" }, { href: "/oc-headcanon-generator", label: "OC Headcanon Generator" }, { href: "/oc-questions-generator", label: "Ask your OC a new question" }],
 };
 
+const canonBoundary = {
+  version: "SPY x FAMILY, anime season 1",
+  knownDetail: "Anya keeps her telepathy secret.",
+  avoid: "Events after season 1.",
+};
+
 const promptsGuide: WritingGuide = {
   slug: "headcanon-generator-prompts",
   title: "Headcanon Generator Prompts: 10 Ready-to-Fill Input Examples",
   description: "Try ten headcanon generator prompts for characters, friends, romance, rivals, and OCs. Copy a field-by-field recipe or load it into the generator form.",
   intro: "A useful headcanon generator prompt names the people, gives them a situation, and adds one point of friction. These ten input recipes fit the site's current Character, Relationship, and Original character modes.",
-  published: "2026-10-30", updated: "2026-10-30",
+  published: "2026-10-30", updated: "2026-11-27",
   sections: [
     { title: "What to put in each field", paragraphs: ["Put names in the character fields and the event in Scene under More options. Each Scene example below fits the 240-character limit. The examples are editorial recipes; the generated ideas will vary."], table: { caption: "Inputs available in the current generator", columns: ["Field", "Useful content"], rows: [
       ["Mode", "Character for one person, Relationship for a pair, Original character for an OC."],
@@ -187,13 +193,25 @@ const promptsGuide: WritingGuide = {
       ["An OC has a complicated personality", "A mechanic must hand off a repair to catch an interview ferry", "The goal and the habit compete for the same hour"],
       ["Rivals secretly care about each other", "A rival lends a missing part before a contest but refuses to explain why", "The gesture leaves a motive to explore"],
     ] } },
+    { title: "Set a canon boundary", paragraphs: ["Start with the version you know, one detail you want to keep, and what the scene should leave out."], canonBoundary: {
+      ...canonBoundary,
+      recipe: {
+        title: "Set a canon boundary",
+        purpose: "Keep a classroom idea within the first season.",
+        mode: "character",
+        character: "Anya Forger",
+        fandom: "SPY x FAMILY",
+        scenario: `${canonBoundary.version}. ${canonBoundary.knownDetail} At school, Anya tries to warn a friend without saying how she knows. Avoid events after season 1.`,
+        lookFor: "A small action that lets Anya keep her secret.",
+      },
+    } },
   ],
   faqs: [
     { q: "Can I paste instructions for a custom output format into Scene?", a: "Scene supplies story context. Use it for the situation and the people involved; the generator keeps its five-idea format. Edit or expand a chosen idea afterward." },
-    { q: "Can these recipes generate three or more people at once?", a: "The current form supports one character or a pair. For a larger cast, develop a pair first and use the worksheet to track how the other characters respond." },
+    { q: "Can these recipes generate three or more people at once?", a: "The AI form supports one character or a pair. The free Random Headcanon Generator draws template ideas for up to four characters." },
     { q: "How can I avoid spoilers for a fandom character?", a: "Describe a setting you already know, then review the result before sharing it. The form has no dedicated spoiler cutoff or source-verification control." },
   ],
-  relatedLinks: [{ href: "/guides/how-to-write-a-character-headcanon", label: "Revise the idea into a scene" }, { href: "/guides/relationship-headcanon-ideas", label: "Nine relationship examples" }, { href: "/guides/how-to-create-an-oc-headcanon", label: "A filled OC worksheet" }, { href: "/#generator", label: "Open a blank generator" }],
+  relatedLinks: [{ href: "/guides/how-to-write-a-character-headcanon", label: "Revise the idea into a scene" }, { href: "/guides/relationship-headcanon-ideas", label: "Nine relationship examples" }, { href: "/guides/how-to-create-an-oc-headcanon", label: "A filled OC worksheet" }, { href: "/random-headcanon-generator", label: "Draw a free cast prompt" }, { href: "/#generator", label: "Open a blank generator" }],
 };
 
 export const DEEP_WRITING_GUIDES: WritingGuide[] = [characterGuide, relationshipGuide, ocGuide, promptsGuide];

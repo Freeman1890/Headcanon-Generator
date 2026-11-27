@@ -17,19 +17,19 @@ export default function PrivacyPage() {
     <InfoPage
       title="Privacy policy"
       intro="This policy explains what Headcanon Generator handles when you visit the site or use the generator."
-      updated="November 26, 2026"
+      updated="November 27, 2026"
       sections={[
         {
           title: "What the site does",
           paragraphs: [
-            "Headcanon Generator is a creative writing tool. Public guides, examples, the worksheet, the curated OC question bank, and the trope randomizer can be used without an account. AI generation requires signing in and using purchased credits.",
+            "Headcanon Generator is a creative writing tool. Public guides, examples, the worksheet, the OC question bank, and both random prompt tools can be used without an account. AI generation requires signing in and using purchased credits.",
           ],
         },
         {
           title: "Information you provide",
           paragraphs: [
             "When AI generation is enabled, the character names, fandom or setting, brief, and selected writing options you submit are sent to Kie to produce the result. This applies to headcanons, scene premises, fictional dialogue, and plot outlines. Please do not enter your name, email address, private messages, or other personal information into these fields.",
-            "We store your email address, account sessions, orders, credit transactions, and generation requests and results so we can deliver purchases and recover interrupted requests. Results are private unless you choose to share a link. Please keep a copy of results you want to retain; this service does not include a personal results library.",
+            "We store your email address, account sessions, orders, credit transactions, and AI generation requests and results so we can deliver purchases and recover interrupted requests. AI results are private unless you choose to share a link. Keep a copy of the AI results you want to retain; your account does not include a results library.",
           ],
         },
         {
@@ -37,6 +37,7 @@ export default function PrivacyPage() {
           paragraphs: [
             "The free worksheet keeps separate existing-character and OC notes in local storage in this browser. These notes are not synced to your account or sent to an AI provider. They remain until you clear the worksheet or site data. If browser storage is blocked, you can still use the sheet for the current visit and download a text copy.",
             "The OC question bank and trope randomizer select from curated content in your browser without an AI request. Copy and download controls export the text you choose. Optional analytics and ordinary hosting request data remain subject to the practices described below.",
+            "The Random Headcanon Generator fills templates in your browser without sending the names or prompts you enter to our servers. When you save a random prompt, its text and names are kept in this browser only. They are not tied to your account. You can remove saved prompts, export a text copy, or clear them by deleting this site's browser data.",
           ],
         },
         {

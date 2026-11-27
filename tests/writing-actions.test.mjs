@@ -52,3 +52,9 @@ test("empty exports are disabled and copy-only recipes have no download control"
   assert.equal(recipe.buttons.length, 1);
   assert.equal(recipe.buttons[0].props["aria-label"], "Copy text");
 });
+
+test("the saved list can export text without rendering another copy button", () => {
+  const result = renderActions({ text: "One saved headcanon", filename: "saved-headcanons.txt", download: true, copyEnabled: false, showLabels: true });
+  assert.equal(result.buttons.length, 1);
+  assert.equal(result.buttons[0].props["aria-label"], "Export text");
+});

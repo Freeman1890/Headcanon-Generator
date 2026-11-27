@@ -4,7 +4,7 @@
 
 Headcanon Generator is an independent writing tool. Its examples and generated ideas are fan interpretations, not official canon or statements from a work's creators. AI-generated output can be inaccurate or out of character. Consult the original work when a source fact matters.
 
-New AI generations use purchased credits. The headcanon worksheet, OC question bank, and trope randomizer are free and do not use an AI model. Current purchase terms are shown on the homepage. There is no subscription.
+New AI generations use purchased credits. The headcanon worksheet, OC question bank, trope randomizer, and random headcanon generator are free and do not use an AI model. Current purchase terms are shown on the homepage. There is no subscription.
 
 ## Tools
 
@@ -14,6 +14,7 @@ New AI generations use purchased credits. The headcanon worksheet, OC question b
 - [Headcanon Template](https://headcanongenerator.run/headcanon-template): A free worksheet that separates source facts from invented details.
 - [OC Questions Generator](https://headcanongenerator.run/oc-questions-generator): Free questions drawn from a curated collection.
 - [Random Trope Generator](https://headcanongenerator.run/random-trope-generator): Free selections from an original trope collection.
+- [Random Headcanon Generator](https://headcanongenerator.run/random-headcanon-generator): Draw a free template idea for one to four characters and save favorites in your browser.
 - [Scenario Headcanon Generator](https://headcanongenerator.run/scenario-headcanon-generator): AI scene premises with a place, interruption, and unresolved choice.
 - [Incorrect Quotes Generator](https://headcanongenerator.run/incorrect-quotes-generator): Invented dialogue, not authentic quotations from a source.
 - [Fanfiction Plot Generator](https://headcanongenerator.run/fanfiction-plot-generator): AI plot ideas to develop in your own writing.

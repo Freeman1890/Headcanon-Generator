@@ -15,6 +15,7 @@ export interface WritingGuide {
     example?: { input: string; draft: string; problem: string; revised: string; scene: string[]; reason: string };
     table?: { caption: string; columns: string[]; rows: string[][]; downloadFilename?: string };
     recipes?: InputRecipe[];
+    canonBoundary?: { version: string; knownDetail: string; avoid: string; recipe: InputRecipe };
     links?: { href: string; label: string }[];
     comparison?: { term: string; meaning: string; example: string }[];
     reference?: { label: string; href: string; note: string };

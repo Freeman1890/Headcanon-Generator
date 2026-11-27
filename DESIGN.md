@@ -82,3 +82,20 @@ brand asset pack and sits inside the approved outlined button.
 The dialog scrolls on short viewports. OTP feedback appears below the code
 input. The email-link confirmation page uses the same type, radius, and primary
 button. Chrome review covered desktop, 390px, and 320px widths.
+
+## 随机 Headcanon 意向版2
+
+The local implementation follows `../headcanon-random-preview-2.png` for
+the four review states and `../headcanon-random-preview-1.png` for the
+desktop and mobile layout. It keeps the current navigation, pale grid,
+indigo action, 8px controls and one-column result flow. The cast selector
+switches between one to four names, with readable defaults for blank fields.
+
+Draws use local authored templates; rerolls skip the previous template.
+Saved random ideas stay in this browser and can be removed or exported.
+The existing guide's canon-boundary example only loads the AI form.
+No generation, payment, or account backend was changed.
+
+Run the review route with `RANDOM_HEADCANON_REVIEW=1` in development.
+It applies the review title and bar, disables analytics and indexing, and
+uses a separate build directory. This is not a production release.

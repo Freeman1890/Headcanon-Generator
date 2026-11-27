@@ -98,14 +98,17 @@ test("all guide pages align visible dates, Article data, social metadata, and by
 test("a guide edit updates dates in every consumer without changing publication history", async () => {
   const guide = WRITING_GUIDES[0];
   const previous = guide.updated;
+  const nextDate = new Date(WRITING_GUIDES.map(item => item.updated).sort().at(-1));
+  nextDate.setUTCDate(nextDate.getUTCDate() + 1);
+  const updated = nextDate.toISOString().slice(0, 10);
   try {
-    guide.updated = "2026-11-01";
+    guide.updated = updated;
     const html = await render(guide.slug);
-    assert.equal(articleSchema(html).dateModified, "2026-11-01");
+    assert.equal(articleSchema(html).dateModified, updated);
     assert.equal(articleSchema(html).datePublished, "2026-07-30");
-    assert.ok(html.includes('dateTime="2026-11-01"'));
-    assert.equal(sitemap().find((item) => item.url.endsWith(`/guides/${guide.slug}`)).lastModified, "2026-11-01");
-    assert.equal(sitemap().find((item) => item.url.endsWith("/guides")).lastModified, "2026-11-01");
+    assert.ok(html.includes(`dateTime="${updated}"`));
+    assert.equal(sitemap().find((item) => item.url.endsWith(`/guides/${guide.slug}`)).lastModified, updated);
+    assert.equal(sitemap().find((item) => item.url.endsWith("/guides")).lastModified, updated);
   } finally { guide.updated = previous; }
 });
 
@@ -220,6 +223,68 @@ test("Gojo study separates official sources, interpretation, and original fictio
   assert.equal(sitemap().find(item => item.url.endsWith(GOJO_EXAMPLE.shareUrl)).lastModified, GOJO_STUDY.updated);
   assert.equal(sitemap().find(item => item.url.endsWith("/relationship-headcanon-generator")).lastModified, "2026-10-30");
   assert.ok(!/afraid of being alone|blindfold helps him control|loneliness themes/.test(html));
+});
+
+test("the canon boundary example visibly explains and prefills the real Scene fields", async () => {
+  const { readGeneratorDraft } = load("lib/generator-draft.ts");
+  const html = await render("headcanon-generator-prompts");
+  const href = html.match(/<a[^>]+href="([^"]+)"[^>]*>Use this input<\/a>/)?.[1];
+  assert.ok(href);
+  const url = new URL(href.replaceAll("&amp;", "&"), "https://headcanongenerator.run");
+  const draft = readGeneratorDraft(url.search, { secondCharacter: "Do not carry this over" });
+  assert.equal(url.hash, "#generator");
+  assert.equal(draft.characterName, "Anya Forger");
+  assert.equal(draft.workName, "SPY x FAMILY");
+  assert.equal(draft.mode, "character");
+  assert.equal(draft.secondCharacter, "");
+  assert.match(draft.scenario, /keeps her telepathy secret.*Avoid events after season 1/);
+  assert.ok(draft.scenario.length <= 240);
+  for (const label of ["Set a canon boundary", "Known detail", "Check the result for spoilers."]) assert.ok(html.includes(label));
+});
+
+test("the free tool has its own canonical URL, visible free terms, and discovery links", () => {
+  const page = load("app/random-headcanon-generator/page.tsx");
+  const { SeoSection } = load("components/SeoSection.tsx");
+  const html = renderToStaticMarkup(React.createElement(page.default));
+  assert.equal(page.metadata.alternates.canonical, "https://headcanongenerator.run/random-headcanon-generator");
+  assert.ok(sitemap().some(item => item.url === page.metadata.alternates.canonical));
+  assert.ok(html.includes("Draw a headcanon"));
+  assert.ok(html.includes("No sign-in"));
+  assert.ok(html.includes('"isAccessibleForFree":true'));
+  assert.ok(html.includes('href="/#generator"'));
+  assert.ok(renderToStaticMarkup(React.createElement(SeoSection)).includes('href="/random-headcanon-generator"'));
+});
+
+test("each random template includes every cast member and rerolls avoid the previous template", () => {
+  const { CAST_SIZES, drawHeadcanon } = load("lib/random-headcanon.ts");
+  const names = ["Mara", "Ivo", "Lea", "Ari"];
+  for (const size of CAST_SIZES) {
+    const outputs = new Set();
+    for (let i = 0; i < 8; i++) {
+      const draw = drawHeadcanon(size, names, undefined, () => (i + 0.5) / 8);
+      outputs.add(draw.text);
+      assert.ok(names.slice(0, size).every(name => draw.text.includes(name)));
+      assert.ok(names.slice(size).every(name => !draw.text.includes(name)));
+      assert.doesNotMatch(draw.text, /\{[1-4]\}/);
+      for (const seed of [0, 0.2, 0.999]) {
+        assert.notEqual(drawHeadcanon(size, names, draw.patternIndex, () => seed).patternIndex, draw.patternIndex);
+      }
+    }
+    assert.equal(outputs.size, 8);
+  }
+  const draw = drawHeadcanon(4, ["  Mar  A  ", "", "$& {1}"], undefined, () => 0);
+  assert.equal(JSON.stringify(draw.names), JSON.stringify(["Mar A", "Character B", "$& {1}", "Character D"]));
+  for (const name of draw.names) assert.ok(draw.text.includes(name));
+});
+
+test("saved ideas are restored without duplicates and exported as plain text", () => {
+  const { readSavedHeadcanons, savedHeadcanonText, SAVED_LIMIT } = load("lib/random-headcanon.ts");
+  const saved = { names: ["Mara", "Ivo"], text: "They held the gate." };
+  const rows = readSavedHeadcanons(JSON.stringify([null, { names: [" "], text: "broken" }, saved, saved]));
+  assert.equal(rows.length, 1);
+  assert.equal(savedHeadcanonText(rows), "Mara, Ivo\nThey held the gate.");
+  assert.equal(readSavedHeadcanons("{bad").length, 0);
+  assert.equal(readSavedHeadcanons(JSON.stringify(Array.from({ length: 60 }, (_, i) => ({ names: ["Lea"], text: `Idea ${i}` })))).length, SAVED_LIMIT);
 });
 
 const renderHomeArticle = () => {

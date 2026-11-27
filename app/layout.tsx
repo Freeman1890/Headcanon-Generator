@@ -5,7 +5,8 @@ import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const loginReview = process.env.NODE_ENV === "development" && process.env.LOGIN_REVIEW === "1";
-const reviewName = loginReview ? "登录意向版1" : process.env.DEEP_CONTENT_REVIEW === "1" ? "深度内容预览1" : process.env.GEO_REVIEW === "2" ? "内容质量优化预览2" : process.env.GEO_REVIEW === "1" ? "内容质量优化预览1" : process.env.CONTENT_REVIEW === "1" ? "关键词内页预览2" : process.env.KEYWORD_REVIEW === "1" ? "关键词内页预览1" : process.env.PAID_REVIEW === "1" ? "付费接入预览1" : null;
+const randomReview = process.env.NODE_ENV === "development" && process.env.RANDOM_HEADCANON_REVIEW === "1";
+const reviewName = randomReview ? "随机 Headcanon 意向版2" : loginReview ? "登录意向版1" : process.env.DEEP_CONTENT_REVIEW === "1" ? "深度内容预览1" : process.env.GEO_REVIEW === "2" ? "内容质量优化预览2" : process.env.GEO_REVIEW === "1" ? "内容质量优化预览1" : process.env.CONTENT_REVIEW === "1" ? "关键词内页预览2" : process.env.KEYWORD_REVIEW === "1" ? "关键词内页预览1" : process.env.PAID_REVIEW === "1" ? "付费接入预览1" : null;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -49,7 +50,7 @@ export default function RootLayout({
           {reviewName} · 本地预览{loginReview && <> · <a className="underline" href="/api/review-inbox" target="_blank" rel="noreferrer">测试收件箱</a></>}
         </div>}
         <AccountProvider>{children}</AccountProvider>
-        {!loginReview && <Analytics />}
+        {!loginReview && !randomReview && <Analytics />}
       </body>
     </html>
   );
