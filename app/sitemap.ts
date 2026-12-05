@@ -26,6 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ].map((path) => ({
     url: `${SITE_URL}${path}`,
     ...(path === "/about" ? { lastModified: "2026-10-24" } : {}),
+    ...(path === "/privacy" ? { lastModified: "2026-12-06" } : {}),
     changeFrequency: "yearly" as const,
     priority: 0.3,
   }));

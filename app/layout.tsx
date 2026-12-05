@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Analytics } from "@/components/Analytics";
 import { AccountProvider } from "@/components/AccountProvider";
+import { CLARITY_BOOTSTRAP } from "@/lib/clarity";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -46,7 +47,15 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="antialiased">
+      <head>
+        {!reviewName && (
+          <script
+            id="headcanon-clarity-bootstrap"
+            dangerouslySetInnerHTML={{ __html: CLARITY_BOOTSTRAP }}
+          />
+        )}
+      </head>
+      <body className="antialiased" data-clarity-mask="true">
         {reviewName && <div lang="zh-CN" className="border-b border-indigo-200 bg-indigo-50 px-4 py-2 text-center text-sm text-indigo-800">
           {reviewName} · 本地预览{loginReview && <> · <a className="underline" href="/api/review-inbox" target="_blank" rel="noreferrer">测试收件箱</a></>}
         </div>}

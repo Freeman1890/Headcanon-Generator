@@ -4,11 +4,14 @@ import Script from "next/script";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import { CLARITY_ACTIVATE_EVENT } from "@/lib/clarity";
 
-const CONSENT_KEY = "headcanon-analytics-consent";
+const LEGACY_CONSENT_KEY = "headcanon-analytics-consent";
+const CONSENT_KEY = "headcanon-analytics-consent-v2";
 
 export function Analytics() {
   const pathname = usePathname();
+  const isSharePage = pathname === "/share" || pathname.startsWith("/share/");
   const [consent, setConsent] = useState<"accepted" | "declined" | null>(null);
 
   useEffect(() => {
@@ -18,6 +21,8 @@ export function Analytics() {
       const saved = window.localStorage.getItem(CONSENT_KEY);
       if (saved === "accepted" || saved === "declined") {
         savedConsent = saved;
+      } else if (window.localStorage.getItem(LEGACY_CONSENT_KEY) === "declined") {
+        savedConsent = "declined";
       }
     } catch {
       savedConsent = null;
@@ -27,7 +32,13 @@ export function Analytics() {
     return () => window.clearTimeout(timer);
   }, []);
 
-  if (pathname.startsWith("/share/")) {
+  useEffect(() => {
+    if (consent === "accepted" && !isSharePage) {
+      window.dispatchEvent(new Event(CLARITY_ACTIVATE_EVENT));
+    }
+  }, [consent, isSharePage]);
+
+  if (isSharePage) {
     return null;
   }
 
@@ -67,8 +78,8 @@ export function Analytics() {
           className="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-2xl rounded-xl border border-slate-200 bg-white p-4 shadow-lg dark:border-slate-700 dark:bg-slate-900 sm:flex sm:items-center sm:gap-5"
         >
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-            This site uses Google Analytics to understand which pages are useful.
-            Choose whether to allow analytics cookies. Read the{" "}
+            Allow Google Analytics and Microsoft Clarity to measure visits, clicks,
+            and scrolling. They stay off unless you agree. Read the{" "}
             <Link href="/privacy" className="text-indigo-600 underline dark:text-indigo-400">
               privacy policy
             </Link>

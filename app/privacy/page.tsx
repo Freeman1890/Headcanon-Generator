@@ -17,7 +17,7 @@ export default function PrivacyPage() {
     <InfoPage
       title="Privacy policy"
       intro="This policy explains what Headcanon Generator handles when you visit the site or use the generator."
-      updated="November 27, 2026"
+      updated="December 6, 2026"
       sections={[
         {
           title: "What the site does",
@@ -67,6 +67,22 @@ export default function PrivacyPage() {
               </a>
               .
             </span>,
+            <span key="clarity">
+              If you allow analytics, Microsoft Clarity may collect page visits, clicks,
+              scrolling, and device or browser details to produce heatmaps and session
+              recordings. The site tells Clarity to mask on-page text and form inputs
+              and does not start Clarity on share pages or URLs with a query string.
+              We do not use Clarity for advertising. See the{" "}
+              <a
+                href="https://www.microsoft.com/en-us/privacy/privacystatement"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-indigo-600 underline dark:text-indigo-400"
+              >
+                Microsoft Privacy Statement
+              </a>
+              .
+            </span>,
             <span key="generation">
               Kie receives the names, setting, and writing instructions you submit and routes requests to the configured text model, currently DeepSeek. See the model provider&apos;s{" "}
               <a
@@ -86,7 +102,7 @@ export default function PrivacyPage() {
         {
           title: "Cookies and advertising",
           paragraphs: [
-            "An essential session cookie keeps you signed in. Session storage remembers the names and setting you entered, including when you return from checkout, and an unfinished request so checking it does not create another charge. This data stays in the current browser session. These are separate from optional analytics. The site does not load Google Analytics until you choose Allow analytics. If you decline, the analytics scripts are not loaded in your browser. You can change this choice by clearing the site data for this domain.",
+            "An essential session cookie keeps you signed in. Session storage remembers the names and setting you entered, including when you return from checkout, and an unfinished request so checking it does not create another charge. This data stays in the current browser session. Google Analytics and Microsoft Clarity only load after you choose Allow analytics and may then use analytics cookies. If you decline, neither service loads. Clear this site's browser data to choose again.",
             <span key="ads">
               If Google AdSense is added, Google may use cookies, web beacons, IP addresses, and similar identifiers to deliver ads, measure performance, and prevent fraud. Before ads are served where consent is required, the site will use the required Google consent message and identify the relevant ad partners. Google also explains its advertising cookies in its{" "}
               <a
