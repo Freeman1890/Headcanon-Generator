@@ -85,7 +85,7 @@ export function PaidWritingTool({ kind }: { kind: Kind }) {
     finally { setBusy(false); void refresh().catch(() => {}); }
   };
   return <div id="writing-tool" className="grid items-start gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
-    <form onSubmit={event => void generate(event)} className="min-w-0 space-y-5">
+    <form action="?" onSubmit={event => void generate(event)} className="min-w-0 space-y-5">
       <fieldset disabled={busy || Boolean(pending)} className="min-w-0 space-y-4 disabled:opacity-70">
         {kind !== 'dialogue' && <label className="block text-sm font-medium"><span className="mb-2 block">Character setup</span><select value={mode} onChange={event => setMode(event.target.value as GenerationMode)} className={`${inputStyle} w-full border px-3`}><option value="character">Existing character</option><option value="oc">Original character</option><option value="relationship">Pair</option></select></label>}
         <label className="block text-sm font-medium"><span className="mb-2 block">{mode === 'relationship' ? 'First character' : 'Character name'}</span><Input value={name} onChange={event => setName(event.target.value)} required maxLength={80} className={inputStyle} /></label>

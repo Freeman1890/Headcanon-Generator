@@ -76,6 +76,7 @@ export function SpecialtyGeneratorTool({ config }: { config: SpecialtyGeneratorC
   return (
     <div id="writing-tool" className="space-y-6">
       <form
+        action="?"
         onSubmit={(event) => {
           event.preventDefault();
           roll();

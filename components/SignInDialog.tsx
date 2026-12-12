@@ -209,7 +209,7 @@ export function SignInDialog({ mode, setMode, account, onSignedIn }: {
           <span className="h-px flex-1 bg-slate-200 dark:bg-slate-800" />or<span className="h-px flex-1 bg-slate-200 dark:bg-slate-800" />
         </div>
       </>}
-      <form onSubmit={submit} className="space-y-3">
+      <form action="?" onSubmit={submit} className="space-y-3">
         <div>
           <label htmlFor="account-email" className="mb-2 block text-sm font-medium">Email</label>
           <Input ref={emailInput} id="account-email" type="email" autoComplete="email" required maxLength={320}

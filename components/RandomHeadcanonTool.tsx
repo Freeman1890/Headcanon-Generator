@@ -75,7 +75,7 @@ export function RandomHeadcanonTool() {
           <h1 className="text-3xl font-bold leading-tight text-slate-950 sm:text-4xl lg:text-5xl dark:text-slate-50">Random Headcanon Generator</h1>
           <p className="mt-3 text-base text-slate-600 dark:text-slate-400">Free <span aria-hidden>&middot;</span> No sign-in <span aria-hidden>&middot;</span> No AI</p>
         </header>
-        <form data-generator="true" className="mx-auto mt-7 max-w-[45rem] space-y-5 sm:mt-9 sm:space-y-6" onSubmit={submit}>
+        <form action="?" data-generator="true" className="mx-auto mt-7 max-w-[45rem] space-y-5 sm:mt-9 sm:space-y-6" onSubmit={submit}>
           <fieldset className="flex min-w-0 flex-wrap items-center gap-x-5 gap-y-2">
             <legend className="sr-only">Cast size</legend>
             <span aria-hidden className="shrink-0 text-sm font-semibold">Cast size</span>

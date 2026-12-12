@@ -26,6 +26,31 @@ function safePage() {
   };
 }
 
+// Only send campaign labels from our own published-link catalogue. Never
+// forward the query, arbitrary UTM values, names, or redirect parameters.
+const campaigns = [
+  ["/guides/how-to-write-a-character-headcanon", "tumblr", "social", ""],
+  ["/ship-headcanon-generator", "pinterest", "social", "shoebox"],
+  ["/oc-backstory-generator", "pinterest", "social", "badge"],
+  ["/texting-headcanon-generator", "pinterest", "social", "reply"],
+  ["/", "writing_resources", "referral", ""],
+] as const;
+
+function campaignLabels() {
+  const { pathname, searchParams } = new URL(location.href);
+  const matches = (key: string, value: string) =>
+    searchParams.getAll(key).length === 1 && searchParams.get(key) === value;
+  if (!matches("utm_campaign", "night_library")) return {};
+  const row = campaigns.find(([path, source, medium, content]) =>
+    pathname === path && matches("utm_source", source) && matches("utm_medium", medium)
+    && (content ? matches("utm_content", content) : !searchParams.has("utm_content")));
+  if (!row) return {};
+  return {
+    campaign_source: row[1], campaign_medium: row[2], campaign_name: "night_library",
+    ...(row[3] ? { campaign_content: row[3] } : {}),
+  };
+}
+
 // A visible form or a verified receipt may arrive before the lazy loader.
 export function initializeMeasurement() {
   if (!allowsMeasurement()) return false;
@@ -35,7 +60,7 @@ export function initializeMeasurement() {
       const page = safePage();
       push("js", new Date());
       push("config", "G-L1SQ5EQQ4Q", {
-        ...page, allow_google_signals: false, allow_ad_personalization_signals: false,
+        ...page, ...campaignLabels(), allow_google_signals: false, allow_ad_personalization_signals: false,
       });
       w.headcanonGaReady = true;
     }

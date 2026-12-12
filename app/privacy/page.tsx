@@ -65,7 +65,7 @@ export default function PrivacyPage() {
               .
             </span>,
             <span key="analytics">
-              After you allow analytics, Google Analytics 4 may process page views, browser or device information, and events such as using a generator, exporting a card, signing in, opening checkout and confirming a credit purchase. Purchase events use an order reference, currency and amount. These events exclude your email, prompts and generated text. See Google&apos;s{" "}
+              After you allow analytics, Google Analytics 4 may process page views, browser or device information, and events such as using a generator, exporting a card, signing in, opening checkout and confirming a credit purchase. For links we publish, we may also measure which campaign, channel and card led to a visit. We use predefined campaign labels and strip query parameters from reported page and form addresses. Purchase events use an order reference, currency and amount. These events exclude your email, prompts and generated text. See Google&apos;s{" "}
               <a
                 href="https://support.google.com/analytics/answer/6004245"
                 target="_blank"

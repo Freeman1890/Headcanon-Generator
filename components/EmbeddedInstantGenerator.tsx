@@ -111,7 +111,7 @@ export function EmbeddedInstantGenerator({
           </div>
         </div>
 
-        <form data-generator="true" onSubmit={roll} className="grid grid-cols-1 gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-950 sm:grid-cols-2 lg:grid-cols-4">
+        <form action="?" data-generator="true" onSubmit={roll} className="grid grid-cols-1 gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-950 sm:grid-cols-2 lg:grid-cols-4">
           <label className="block text-sm font-medium">
             <span className="mb-1.5 block text-slate-700 dark:text-slate-300">
               {mode === "relationship" ? "First character" : mode === "oc" ? "OC name" : "Character name"}

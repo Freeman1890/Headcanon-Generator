@@ -62,6 +62,7 @@ export function GeneratorForm({
     : "h-14 rounded-xl border-2 border-slate-200 bg-white/80 px-5 text-base backdrop-blur-sm dark:border-slate-700 dark:bg-slate-900/80 sm:flex-1";
   return (
           <form
+            action="?"
             id="generator"
             onSubmit={handleSubmit}
             className={`flex w-full min-w-0 scroll-mt-24 flex-col gap-4 ${relationshipPage ? "" : "sm:gap-6"}`}

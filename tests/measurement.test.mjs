@@ -64,3 +64,50 @@ test('first visible generator is configured before its event even when the tag l
   assert.equal(commands[1][2].page_location,'https://headcanongenerator.run/es');
   assert.ok(!JSON.stringify(commands).includes('PrivateName'));
 });
+
+test('campaign attribution only includes matching editorial labels and never raw query text', () => {
+  for (const [path, source, medium, content] of [
+    ['/ship-headcanon-generator','pinterest','social','shoebox'],
+    ['/oc-backstory-generator','pinterest','social','badge'],
+    ['/texting-headcanon-generator','pinterest','social','reply'],
+    ['/guides/how-to-write-a-character-headcanon','tumblr','social',''],
+    ['/','writing_resources','referral',''],
+  ]) {
+    const {api,location,commands,allow}=mount();
+    location.pathname=path;
+    location.search='?utm_source='+source+'&utm_campaign=night_library&utm_medium='+medium+
+      (content?'&utm_content='+content:'')+'&character=PrivateName&utm_term=PrivateName';
+    allow('accepted');
+    api.initializeMeasurement();
+    const config=commands[1][2];
+    assert.equal(config.campaign_source,source);
+    assert.equal(config.campaign_medium,medium);
+    assert.equal(config.campaign_name,'night_library');
+    assert.equal(config.campaign_content,content||undefined);
+    assert.equal(config.page_location,location.origin+path);
+    assert.ok(!JSON.stringify(commands).includes('PrivateName'));
+  }
+});
+
+test('unknown, duplicated or misplaced campaign information is discarded',()=>{
+  for(const tail of ['&utm_content=PrivateName','&utm_source=pinterest','&utm_campaign=PrivateName','&utm_content=badge','']) {
+    const {api,location,commands,allow}=mount();
+    location.pathname=tail?'/ship-headcanon-generator':'/privacy';
+    location.search='?utm_source=pinterest&utm_medium=social&utm_campaign=night_library&utm_content=shoebox'+tail;
+    allow('accepted');api.measure('generator_view');
+    assert.ok(!JSON.stringify(commands).includes('PrivateName'));
+    assert.equal(commands[1][2].campaign_source,undefined);
+  }
+});
+
+test('analytics form destinations drop the current query before any user interaction',()=>{
+  for (const name of ['EmbeddedInstantGenerator','HeroSection','LocaleGeneratorTool','PaidWritingTool','RandomHeadcanonTool','SignInDialog','SpecialtyGeneratorTool']){
+    const source=readFileSync(new URL('../components/'+name+'.tsx',import.meta.url),'utf8');
+    const action=source.match(/<form\s+action="([^"]+)"/)?.[1];
+    assert.ok(action,name);
+    const target=new URL(action,'https://headcanongenerator.run/es?character=PrivateName#generator');
+    assert.equal(target.pathname,'/es');
+    assert.equal(target.search,'');
+    assert.equal(target.hash,'');
+  }
+});

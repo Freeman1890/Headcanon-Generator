@@ -144,6 +144,7 @@ export function LocaleGeneratorTool({
         )}
 
         <form
+          action="?"
           onSubmit={handleRoll}
           className="grid grid-cols-1 gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-950 sm:grid-cols-2 lg:grid-cols-3"
         >
