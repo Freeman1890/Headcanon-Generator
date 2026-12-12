@@ -20,6 +20,7 @@ function enqueue(name: Action | "purchase" | "credits_granted", fields: Fields =
     // The Google tag consumes the arguments object, including while loading.
     function push(...args: unknown[]) {
       void args;
+      // eslint-disable-next-line prefer-rest-params -- gtag expects an Arguments object, not an Array.
       queue.push(arguments);
     }
     push("event", name, { ...fields, page_location: location.origin + location.pathname,
