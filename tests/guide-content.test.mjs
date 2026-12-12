@@ -325,7 +325,7 @@ test("homepage cost facts agree with visible product and successful batch rules"
   const pack = JSON.parse(fs.readFileSync(path.join(root, "commerce/src/config/plans.json"), "utf8")).products.pack;
   assert.equal(pack.price, 990);
   assert.equal(pack.credits, 100);
-  assert.ok(form.includes("1 credit for 5 ideas. 100 credits for $9.90, no subscription."));
+  assert.ok(form.includes("1 credit for 5 ideas in English. 100 credits for $9.90, no subscription."));
   assert.ok(generation.includes("items.length !== 5"));
   assert.ok(generation.includes("No credit was charged."));
   assert.match(article, /<ul[^>]*>.*?<li>.*?100 credits:.*?<\/li>.*?500 ideas:/s);
