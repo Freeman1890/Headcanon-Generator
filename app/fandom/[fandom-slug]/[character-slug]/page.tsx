@@ -1,8 +1,10 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { EmbeddedInstantGenerator } from "@/components/EmbeddedInstantGenerator";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
+import { EXTENDED_CHARACTER_EXAMPLES } from "@/lib/fandom-characters";
 import { STATIC_HEADCANON_EXAMPLES } from "@/lib/static-examples";
 import { SITE_URL } from "@/lib/site";
 import { GojoStudy } from "@/components/GojoStudy";
@@ -21,9 +23,14 @@ interface PageProps {
   params: Promise<{ "fandom-slug": string; "character-slug": string }>;
 }
 
+const ALL_CHARACTER_EXAMPLES = [
+  ...STATIC_HEADCANON_EXAMPLES,
+  ...EXTENDED_CHARACTER_EXAMPLES,
+];
+
 function findExample(fandomSlug: string, characterSlug: string) {
   const expectedPath = `/fandom/${fandomSlug}/${characterSlug}`;
-  return STATIC_HEADCANON_EXAMPLES.find((ex) => ex.shareUrl === expectedPath);
+  return ALL_CHARACTER_EXAMPLES.find((ex) => ex.shareUrl === expectedPath);
 }
 
 export async function generateMetadata({
@@ -53,6 +60,7 @@ export async function generateMetadata({
       url,
       siteName: "Headcanon Generator",
       type: "article",
+      images: [{ url: `${SITE_URL}/web-app-manifest-512x512.png`, width: 512, height: 512, alt: `${match.characterName} headcanons` }],
       ...(match.id === "gojo-jjk" ? { modifiedTime: GOJO_STUDY.updated } : {}),
     },
   };
@@ -86,8 +94,9 @@ export default async function FandomCharacterPage({ params }: PageProps) {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-        { "@type": "ListItem", position: 2, name: match.workName, item: fandomUrl },
-        { "@type": "ListItem", position: 3, name: match.characterName, item: pageUrl },
+        { "@type": "ListItem", position: 2, name: "Fandoms", item: `${SITE_URL}/fandoms` },
+        { "@type": "ListItem", position: 3, name: match.workName, item: fandomUrl },
+        { "@type": "ListItem", position: 4, name: match.characterName, item: pageUrl },
       ],
     },
     {
@@ -103,15 +112,29 @@ export default async function FandomCharacterPage({ params }: PageProps) {
 
   if (match.id === "gojo-jjk") return <GojoStudy schemas={schemas} />;
 
+  const isShip = "isShip" in match && Boolean(match.isShip);
+  const secondCharacter =
+    "secondCharacter" in match && typeof match.secondCharacter === "string"
+      ? match.secondCharacter
+      : undefined;
+  const firstCharacter = isShip
+    ? match.characterName.split("&")[0]?.trim() || match.characterName
+    : match.characterName;
+  const siblingExamples = ALL_CHARACTER_EXAMPLES.filter(
+    (ex) => ex.workName === match.workName && ex.shareUrl !== match.shareUrl
+  );
+
   return (
     <>
-      <div className="min-h-screen bg-slate-50 dark:bg-slate-950">
+      <main className="min-h-screen bg-slate-50 dark:bg-slate-950">
         <JsonLd data={schemas} />
-        <div className="mx-auto max-w-2xl px-4 py-16">
+        <div className="mx-auto max-w-3xl px-4 py-12">
           <nav className="mb-6 text-sm text-slate-500" aria-label="Breadcrumb">
             <Link href="/" className="hover:text-indigo-600 hover:underline">Home</Link>
             <span aria-hidden="true"> / </span>
-            <Link href={`/fandom/${fandomSlug}`} className="hover:text-indigo-600 hover:underline">{match.workName}</Link>
+            <Link href="/fandoms" className="hover:text-indigo-600 hover:underline">Fandoms</Link>
+            <span aria-hidden="true"> / </span>
+            <Link href={`/fandom/${fandomSlug}`} prefetch={false} className="hover:text-indigo-600 hover:underline">{match.workName}</Link>
             <span aria-hidden="true"> / </span>
             <span>{match.characterName}</span>
           </nav>
@@ -230,18 +253,55 @@ export default async function FandomCharacterPage({ params }: PageProps) {
         </Card>
 
           <div className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm">
-            <Link href={generatorHref} className="font-medium text-indigo-600 hover:underline dark:text-indigo-400">
+            <Link href={generatorHref} rel="nofollow" prefetch={false} className="font-medium text-indigo-600 hover:underline dark:text-indigo-400">
               Generate another idea for {match.characterName}
             </Link>
-            <Link href={`/fandom/${fandomSlug}`} className="font-medium text-indigo-600 hover:underline dark:text-indigo-400">
+            <Link href={`/fandom/${fandomSlug}`} prefetch={false} className="font-medium text-indigo-600 hover:underline dark:text-indigo-400">
               Browse {match.workName} ideas
             </Link>
-            <Link href="/guides/how-to-write-a-character-headcanon" className="font-medium text-indigo-600 hover:underline dark:text-indigo-400">
+            <Link href="/fandoms" className="font-medium text-indigo-600 hover:underline dark:text-indigo-400">
+              All fandom hubs
+            </Link>
+            <Link href="/guides/how-to-write-a-character-headcanon" prefetch={false} className="font-medium text-indigo-600 hover:underline dark:text-indigo-400">
               Read the character writing guide
             </Link>
           </div>
+
+          {siblingExamples.length > 0 && (
+            <Card className="mt-8">
+              <CardHeader>
+                <h2 className="font-semibold leading-none tracking-tight">
+                  More {match.workName} characters &amp; ships
+                </h2>
+              </CardHeader>
+              <CardContent>
+                <div className="flex flex-wrap gap-3 text-sm">
+                  {siblingExamples.map((sibling) => (
+                    <Link
+                      key={sibling.id}
+                      href={sibling.shareUrl}
+                      prefetch={false}
+                      className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 font-medium text-indigo-600 hover:border-indigo-300 hover:underline dark:border-slate-800 dark:bg-slate-900 dark:text-indigo-400"
+                    >
+                      {sibling.characterName} headcanons
+                    </Link>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          )}
         </div>
-      </div>
+
+        <EmbeddedInstantGenerator
+          mode={isShip ? "relationship" : "character"}
+          defaultFirst={firstCharacter}
+          defaultSecond={secondCharacter}
+          defaultFandom={match.workName}
+          defaultDynamic={isShip ? "romance" : "any"}
+          heading={`Generate more ${match.characterName} headcanons for free`}
+          subheading={`Roll instant ${match.workName} ideas and save 4:5 PNG share cards with zero login.`}
+        />
+      </main>
       <Footer />
     </>
   );

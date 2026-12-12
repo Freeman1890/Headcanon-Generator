@@ -32,6 +32,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       url,
       siteName: "Headcanon Generator",
       type: "article",
+      images: [{ url: `${SITE_URL}/web-app-manifest-512x512.png`, width: 512, height: 512, alt: guide.title }],
       publishedTime: guide.published,
       modifiedTime: guide.updated,
     },
@@ -182,7 +183,7 @@ export default async function GuidePage({ params }: PageProps) {
             <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-50">Keep writing</h2>
             <div className="mt-4 flex flex-wrap gap-x-6 gap-y-3 text-sm">
               {guide.relatedLinks.map((link) => (
-                <Link key={link.href} href={link.href} className="font-medium text-indigo-600 hover:underline dark:text-indigo-400">
+                <Link key={link.href} href={link.href} prefetch={false} {...(link.href.includes("?") ? { rel: "nofollow" } : {})} className="font-medium text-indigo-600 hover:underline dark:text-indigo-400">
                   {link.label}
                 </Link>
               ))}

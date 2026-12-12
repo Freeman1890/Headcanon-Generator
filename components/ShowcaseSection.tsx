@@ -1,6 +1,6 @@
 "use client";
 
-import { Copy, Share2 } from "lucide-react";
+import { Copy, Download, Lock, Share2, Shuffle, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import {
@@ -12,6 +12,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { downloadHeadcanonCardPng, type InstantPreviewResult } from "@/lib/instant-headcanon";
 
 const POPULAR_TAGS = [
   "Genshin Impact",
@@ -37,34 +38,46 @@ interface HeadcanonResult {
 
 interface ShowcaseSectionProps {
   result?: HeadcanonResult | null;
+  instantPreview?: InstantPreviewResult | null;
   staticExamples?: HeadcanonResult[];
   onFandomSelect?: (tag: string) => void;
+  onRollAgain?: () => void;
+  onUnlockAi?: () => void;
 }
 
 export function ShowcaseSection({
   result,
+  instantPreview,
   staticExamples = [],
   onFandomSelect,
+  onRollAgain,
+  onUnlockAi,
 }: ShowcaseSectionProps) {
-  const [copied, setCopied] = useState(false);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const displayResults = result
     ? (result.headcanons || [result.content]).map((content, index) => ({ ...result, id: `${result.id}-${index}`, content, shareUrl: `/share/${encodeURIComponent(result.characterName)}#${new URLSearchParams({ headcanon: content, ...(result.workName ? { work: result.workName } : {}) })}` }))
-    : staticExamples;
+    : instantPreview
+      ? instantPreview.unlocked.map((content, index) => ({
+          id: `${instantPreview.id}-${index}`,
+          characterName: instantPreview.characterName,
+          workName: instantPreview.workName,
+          content,
+          shareUrl: `/share/${encodeURIComponent(instantPreview.characterName)}#${new URLSearchParams({ headcanon: content, ...(instantPreview.workName ? { work: instantPreview.workName } : {}) })}`,
+        }))
+      : staticExamples;
 
-  const handleCopyAsImage = async (cardRef: HTMLDivElement | null) => {
-    if (!cardRef) return;
+  const handleCopyText = async (id: string, text: string) => {
     try {
-      const text = cardRef.innerText;
       await navigator.clipboard.writeText(text);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      setCopiedId(id);
+      setTimeout(() => setCopiedId(null), 2000);
     } catch {
       // Clipboard access can fail in some browser contexts.
     }
   };
 
-  const handleShareUrl = (shareUrl: string) => {
+  const handleShareUrl = (id: string, shareUrl: string) => {
     const fullUrl =
       typeof window !== "undefined"
         ? `${window.location.origin}${shareUrl}`
@@ -77,8 +90,8 @@ export function ShowcaseSection({
       });
     } else {
       navigator.clipboard.writeText(fullUrl);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      setCopiedId(id);
+      setTimeout(() => setCopiedId(null), 2000);
     }
   };
 
@@ -96,16 +109,58 @@ export function ShowcaseSection({
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {displayResults.length > 0 ? (
-            displayResults.map((item) => (
-              <ShowcaseCard
-                key={item.id}
-                item={item}
-                isFeatured={!!result}
-                onCopyAsImage={handleCopyAsImage}
-                onShareUrl={handleShareUrl}
-                copied={copied}
-              />
-            ))
+            <>
+              {displayResults.map((item) => (
+                <ShowcaseCard
+                  key={item.id}
+                  item={item}
+                  isFeatured={!!result || !!instantPreview}
+                  isInstant={!!instantPreview && !result}
+                  onCopyText={handleCopyText}
+                  onShareUrl={handleShareUrl}
+                  copied={copiedId === item.id}
+                />
+              ))}
+              {instantPreview && !result && (
+                <Card className="flex flex-col justify-between border-2 border-indigo-200 bg-gradient-to-br from-indigo-50/90 via-white to-slate-50 shadow-md dark:border-indigo-900/70 dark:from-indigo-950/50 dark:via-slate-950 dark:to-slate-900">
+                  <CardHeader>
+                    <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-indigo-700 dark:text-indigo-300">
+                      <Lock className="h-3.5 w-3.5" />
+                      3 More Custom AI Ideas
+                    </div>
+                    <CardTitle className="mt-1 text-lg">
+                      Unlock Canon-Aware AI Batch
+                    </CardTitle>
+                    <CardDescription>
+                      Free instant rolls use writing templates. AI mode writes 5 tailored headcanons using your exact character, fandom, and scene.
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <ul className="space-y-2 text-xs text-slate-600 dark:text-slate-400">
+                      {instantPreview.lockedHints.map((hint) => (
+                        <li key={hint} className="rounded-lg border border-indigo-100 bg-white/80 px-3 py-2 dark:border-indigo-900/50 dark:bg-slate-900/80">
+                          {hint}
+                        </li>
+                      ))}
+                    </ul>
+                  </CardContent>
+                  <CardFooter className="flex flex-col gap-2">
+                    {onUnlockAi && (
+                      <Button variant="primary" size="sm" className="w-full" onClick={onUnlockAi}>
+                        <Sparkles className="h-4 w-4" />
+                        Generate 5 Custom AI Ideas · 1 credit
+                      </Button>
+                    )}
+                    {onRollAgain && (
+                      <Button variant="secondary" size="sm" className="w-full" onClick={onRollAgain}>
+                        <Shuffle className="h-4 w-4" />
+                        Roll 2 More Free Ideas
+                      </Button>
+                    )}
+                  </CardFooter>
+                </Card>
+              )}
+            </>
           ) : (
             <div className="col-span-full rounded-xl border-2 border-dashed border-slate-200 py-16 text-center dark:border-slate-700">
               <p className="text-slate-500 dark:text-slate-400">
@@ -121,14 +176,17 @@ export function ShowcaseSection({
           </h3>
           <div className="flex flex-wrap justify-center gap-2">
             {POPULAR_TAGS.map((tag) => (
-              <Link
+              <button
                 key={tag}
-                href={`/?fandom=${encodeURIComponent(tag)}#generator`}
-                onClick={() => onFandomSelect?.(tag)}
-                className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm text-slate-600 transition-colors hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400 dark:hover:border-indigo-600 dark:hover:bg-indigo-950/50 dark:hover:text-indigo-300"
+                type="button"
+                onClick={() => {
+                  onFandomSelect?.(tag);
+                  document.getElementById("generator")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                }}
+                className="cursor-pointer rounded-full border border-slate-200 bg-white px-4 py-2 text-sm text-slate-600 transition-colors hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400 dark:hover:border-indigo-600 dark:hover:bg-indigo-950/50 dark:hover:text-indigo-300"
               >
                 {tag}
-              </Link>
+              </button>
             ))}
           </div>
         </div>
@@ -140,14 +198,16 @@ export function ShowcaseSection({
 function ShowcaseCard({
   item,
   isFeatured,
-  onCopyAsImage,
+  isInstant,
+  onCopyText,
   onShareUrl,
   copied,
 }: {
   item: HeadcanonResult;
   isFeatured: boolean;
-  onCopyAsImage: (ref: HTMLDivElement | null) => void;
-  onShareUrl: (url: string) => void;
+  isInstant?: boolean;
+  onCopyText: (id: string, text: string) => void;
+  onShareUrl: (id: string, url: string) => void;
   copied: boolean;
 }) {
   const cardRef = useRef<HTMLDivElement>(null);
@@ -180,37 +240,57 @@ function ShowcaseCard({
       <CardHeader>
         <CardTitle>
           {staticExampleUrl ? (
-            <Link href={staticExampleUrl} className="hover:underline">
+            <Link href={staticExampleUrl} prefetch={false} className="hover:underline">
               {titleContent}
             </Link>
           ) : (
             titleContent
           )}
         </CardTitle>
-        <CardDescription>{staticExampleUrl ? "Sample headcanon" : "AI-generated Headcanon"}</CardDescription>
+        <CardDescription>
+          {staticExampleUrl
+            ? "Sample headcanon"
+            : isInstant
+              ? "Free instant headcanon"
+              : "AI-generated headcanon"}
+        </CardDescription>
       </CardHeader>
       <CardContent>
         <p className="whitespace-pre-wrap text-sm leading-relaxed text-slate-700 dark:text-slate-300">
           {item.content}
         </p>
       </CardContent>
-      <CardFooter className="flex gap-2">
+      <CardFooter className="flex flex-wrap gap-2">
         <Button
           variant="secondary"
           size="sm"
-          onClick={() => onCopyAsImage(cardRef.current)}
+          onClick={() => onCopyText(item.id, item.content)}
         >
           <Copy className="h-4 w-4" />
-          {copied ? "Copied" : "Copy as Image"}
+          {copied ? "Copied" : "Copy"}
+        </Button>
+        <Button
+          variant="secondary"
+          size="sm"
+          onClick={() =>
+            downloadHeadcanonCardPng({
+              characterName: item.characterName,
+              workName: item.workName,
+              content: item.content,
+            })
+          }
+        >
+          <Download className="h-4 w-4" />
+          Save PNG Card
         </Button>
         {item.shareUrl && (
           <Button
             variant="secondary"
             size="sm"
-            onClick={() => onShareUrl(item.shareUrl!)}
+            onClick={() => onShareUrl(item.id, item.shareUrl!)}
           >
             <Share2 className="h-4 w-4" />
-            Share URL
+            Share
           </Button>
         )}
       </CardFooter>

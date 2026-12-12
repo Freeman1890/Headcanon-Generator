@@ -9,16 +9,17 @@ import Link from "next/link";
 import { FANDOM_HUBS } from "@/lib/fandom-hubs";
 import { WRITING_GUIDES } from "@/lib/guides";
 import { WRITING_TOOLS } from "@/lib/writing-tools";
+import { SPECIALTY_GENERATORS } from "@/lib/specialty-generators";
 import { RANDOM_HEADCANON_PATH } from "@/lib/random-headcanon";
 
-const FAQ_ITEMS = [
+export const FAQ_ITEMS = [
   {
     q: "Is a headcanon maker the same as a character generator?",
     a: "A headcanon maker adds an invented detail to a character or relationship. It does not necessarily create a whole person, appearance, name, or biography. This tool returns five short ideas; a complete profile is a different task.",
   },
   {
     q: "Is this a random headcanon generator or an AI writing tool?",
-    a: "The homepage tool uses AI to write five ideas from your character and context for one purchased credit. The separate Random Headcanon Generator draws a free idea from templates for one to four characters, without signing in.",
+    a: "Free instant ideas use writing templates. In AI mode, DeepSeek V4.1 Flash writes five ideas from your character and context for one credit. The separate Random Headcanon Generator draws a free idea from templates for one to four characters, without signing in.",
   },
   {
     q: "Can I request friendship or fluff headcanons?",
@@ -101,6 +102,7 @@ export function SeoSection() {
           <ul className="mt-5 grid list-none gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
             <li className="min-w-0 border-b border-slate-200 py-4 dark:border-slate-800"><Link href={RANDOM_HEADCANON_PATH} className="inline-flex min-h-11 items-center gap-2 font-medium text-indigo-600 hover:underline dark:text-indigo-400">Random Headcanon Generator<ArrowRight className="h-4 w-4 shrink-0" /></Link><p className="mt-1 text-sm text-slate-500">Free, one to four characters</p></li>
             {WRITING_TOOLS.map(tool => <li key={tool.id} className="min-w-0 border-b border-slate-200 py-4 dark:border-slate-800"><Link href={tool.path} className="inline-flex min-h-11 items-center gap-2 font-medium text-indigo-600 hover:underline dark:text-indigo-400">{tool.title}<ArrowRight className="h-4 w-4 shrink-0" /></Link><p className="mt-1 text-sm text-slate-500">{tool.free ? 'Free, no account needed' : '1 credit for 5 results'}</p></li>)}
+            {SPECIALTY_GENERATORS.map(tool => <li key={tool.slug} className="min-w-0 border-b border-slate-200 py-4 dark:border-slate-800"><Link href={tool.path} className="inline-flex min-h-11 items-center gap-2 font-medium text-indigo-600 hover:underline dark:text-indigo-400">{tool.title}<ArrowRight className="h-4 w-4 shrink-0" /></Link><p className="mt-1 text-sm text-slate-500">Free, instant + PNG card</p></li>)}
           </ul>
         </section>
 
@@ -115,7 +117,7 @@ export function SeoSection() {
                 </blockquote>
                 <figcaption className="mt-2 text-xs"><cite className="not-italic"><a href="https://www.merriam-webster.com/wordplay/words-were-watching-headcanon-fanon" className="text-indigo-600 underline dark:text-indigo-400">Merriam-Webster: Words We&apos;re Watching, &ldquo;Headcanon&rdquo;</a></cite></figcaption>
               </figure>
-              <p className="mt-4">For example, a character might keep spare gloves for a friend but deny doing it on purpose. That is an invented writing prompt. For the distinction between personal ideas and shared fan interpretations, read <Link href="/guides/headcanon-vs-canon" className="text-indigo-600 underline dark:text-indigo-400">headcanon, canon, fanon, and AU compared</Link>.</p>
+              <p className="mt-4">For example, a character might keep spare gloves for a friend but deny doing it on purpose. That is an invented writing prompt. For the distinction between personal ideas and shared fan interpretations, read <Link href="/guides/headcanon-vs-canon" prefetch={false} className="text-indigo-600 underline dark:text-indigo-400">headcanon, canon, fanon, and AU compared</Link>.</p>
             </section>
 
             <section className="mb-8" aria-labelledby="headcanon-mode-title">
@@ -167,18 +169,26 @@ export function SeoSection() {
               <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                 Start with a setting, then open a character example or prefill the generator.
               </p>
-              <div className="mt-5 flex flex-col gap-3 text-sm">
-                {FANDOM_HUBS.map((hub) => (
+              <div className="mt-5 grid gap-3 text-sm sm:grid-cols-2">
+                {FANDOM_HUBS.slice(0, 12).map((hub) => (
                   <Link
                     key={hub.slug}
                     href={`/fandom/${hub.slug}`}
+                    prefetch={false}
                     className="inline-flex items-center gap-2 text-indigo-600 hover:underline dark:text-indigo-400"
                   >
                     {hub.name} headcanons
-                    <ArrowRight className="h-4 w-4" />
+                    <ArrowRight className="h-4 w-4 shrink-0" />
                   </Link>
                 ))}
               </div>
+              <Link
+                href="/fandoms"
+                className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-indigo-600 hover:underline dark:text-indigo-400"
+              >
+                Browse all {FANDOM_HUBS.length} fandom hubs &amp; character pages
+                <ArrowRight className="h-4 w-4 shrink-0" />
+              </Link>
             </section>
 
             <section>
@@ -193,6 +203,7 @@ export function SeoSection() {
                   <Link
                     key={guide.slug}
                     href={`/guides/${guide.slug}`}
+                    prefetch={false}
                     className="inline-flex items-center gap-2 text-indigo-600 hover:underline dark:text-indigo-400"
                   >
                     {guide.title}

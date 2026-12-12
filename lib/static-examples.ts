@@ -5,7 +5,7 @@ export const STATIC_HEADCANON_EXAMPLES = [
     id: "raiden-genshin",
     characterName: "Raiden Shogun",
     workName: "Genshin Impact",
-    metaTitle: "Raiden Shogun headcanon ideas for Genshin Impact fans",
+    metaTitle: "Raiden Shogun Headcanons: Quiet, Funny & Soft Ideas (Genshin)",
     metaDescription:
       "Read Raiden Shogun headcanon ideas for Genshin Impact, with writing prompts, quiet scene setups, small character details, and soft fanfiction ideas for writers.",
     summary:
@@ -69,7 +69,7 @@ export const STATIC_HEADCANON_EXAMPLES = [
     id: "anya-spy",
     characterName: "Anya Forger",
     workName: "Spy x Family",
-    metaTitle: "Anya Forger headcanon ideas for Spy x Family writers",
+    metaTitle: "Anya Forger Headcanons: Funny Family & Chaos Ideas (Spy x Family)",
     metaDescription:
       "Read Anya Forger headcanon ideas for Spy x Family, with peanut jokes, family secrets, playful prompts, household chaos, and light fanfiction scenes for writers.",
     summary:
@@ -133,7 +133,7 @@ export const STATIC_HEADCANON_EXAMPLES = [
     id: "stelle-hsr",
     characterName: "Stelle",
     workName: "Honkai: Star Rail",
-    metaTitle: "Stelle headcanon ideas for Honkai Star Rail writers",
+    metaTitle: "Stelle Headcanons: Chaotic & Express Crew Ideas (Honkai Star Rail)",
     metaDescription:
       "Read Stelle headcanon ideas for Honkai Star Rail, with odd souvenirs, Trailblazer habits, Astral Express scenes, crew reactions, and prompts for fics.",
     summary:
@@ -197,7 +197,7 @@ export const STATIC_HEADCANON_EXAMPLES = [
     id: "tanjiro-demon",
     characterName: "Tanjiro",
     workName: "Demon Slayer",
-    metaTitle: "Tanjiro headcanon ideas for Demon Slayer fan writers",
+    metaTitle: "Tanjiro Headcanons: Soft, Recovery & Scene Ideas (Demon Slayer)",
     metaDescription:
       "Read Tanjiro headcanon ideas for Demon Slayer, with quiet hopes, village life, writing prompts, recovery scenes, and gentle fanfiction details for writers.",
     summary:

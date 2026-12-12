@@ -9,15 +9,20 @@ import { CuratedWritingTool } from '@/components/CuratedWritingTool';
 import { PaidWritingTool } from '@/components/PaidWritingTool';
 import { WritingActions } from '@/components/WritingActions';
 import { findWritingTool, type WritingToolId } from '@/lib/writing-tools';
+import { getLocaleAlternates } from '@/lib/locales';
 import { SITE_URL } from '@/lib/site';
 
 export function writingToolMetadata(id: WritingToolId): Metadata {
   const tool = findWritingTool(id);
   const title = `${tool.title} | Headcanon Generator`;
+  const languages = getLocaleAlternates(tool.path);
   return {
     title,
     description: tool.description,
-    alternates: { canonical: `${SITE_URL}${tool.path}` },
+    alternates: {
+      canonical: `${SITE_URL}${tool.path}`,
+      ...(languages ? { languages } : {}),
+    },
     openGraph: {
       title,
       description: tool.description,

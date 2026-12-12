@@ -18,8 +18,8 @@ export const GOJO_STUDY = {
 
 export const GOJO_EXAMPLE = {
   id: "gojo-jjk", characterName: "Gojo Satoru", workName: "Jujutsu Kaisen",
-  metaTitle: "Gojo Satoru Headcanons: Source Anchors and a Worked Scene",
-  metaDescription: "Build Gojo Satoru headcanons from two official anime source anchors, an original teaching scene, four new ideas, and a draft-to-revision walkthrough.",
+  metaTitle: "Gojo Satoru Headcanons: Funny, Teacher & Scene Ideas (JJK)",
+  metaDescription: "Read Gojo Satoru headcanons for Jujutsu Kaisen fanfiction and roleplay: classroom scenes, quirky teaching habits, writing prompts, and canon-anchored ideas.",
   summary: "A Gojo headcanon can start with his teaching choices instead of a secret tragedy. This worked example builds an ordinary classroom moment from his interest in developing students.",
   content: GOJO_STUDY.revision.revised,
   whyItFits: ["The student gets to solve a problem instead of only admiring the teacher.", "The playful demonstration has a practical purpose within the scene."],

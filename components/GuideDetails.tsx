@@ -30,7 +30,7 @@ export function GuideDetails({ section }: { section: GuideSection }) {
       <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">{i + 1}. {recipe.title}</h3><p className="mt-2 text-slate-600 dark:text-slate-400">{recipe.purpose}</p>
       <dl className="mt-4 grid grid-cols-[minmax(0,7rem)_minmax(0,1fr)] gap-x-4 gap-y-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300">{recipeText(recipe).split("\n").map(line => { const split = line.indexOf(": "); return <div key={line} className="contents"><dt className="font-medium">{line.slice(0, split)}</dt><dd className="min-w-0 break-words">{line.slice(split + 2)}</dd></div>; })}</dl>
       <p className="mt-4 text-sm leading-relaxed text-slate-600 dark:text-slate-400"><strong>Look for: </strong>{recipe.lookFor}</p>
-      <div className="mt-4 flex flex-wrap items-center gap-4"><Link href={recipeHref(recipe)} className="inline-flex min-h-11 items-center font-medium text-indigo-600 underline underline-offset-4 dark:text-indigo-400">Load input</Link><WritingActions text={recipeText(recipe)} /></div>
+      <div className="mt-4 flex flex-wrap items-center gap-4"><Link href={recipeHref(recipe)} rel="nofollow" prefetch={false} className="inline-flex min-h-11 items-center font-medium text-indigo-600 underline underline-offset-4 dark:text-indigo-400">Load input</Link><WritingActions text={recipeText(recipe)} /></div>
     </section>)}</div>}
     {section.canonBoundary && <div className="mt-5 rounded-lg border border-slate-200 bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-slate-900">
       <dl className="space-y-3 text-sm leading-relaxed">
@@ -41,9 +41,9 @@ export function GuideDetails({ section }: { section: GuideSection }) {
       </dl>
       <div className="mt-4 flex flex-wrap items-center justify-between gap-x-5 gap-y-2">
         <p className="text-sm text-slate-600 dark:text-slate-400">Check the result for spoilers.</p>
-        <Link href={recipeHref(section.canonBoundary.recipe)} className="inline-flex min-h-11 items-center justify-center rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">Use this input</Link>
+        <Link href={recipeHref(section.canonBoundary.recipe)} rel="nofollow" prefetch={false} className="inline-flex min-h-11 items-center justify-center rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">Use this input</Link>
       </div>
     </div>}
-    {section.links && <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3">{section.links.map(link => <Link key={link.href} href={link.href} className="inline-flex min-h-11 items-center text-sm font-medium text-indigo-600 underline underline-offset-4 dark:text-indigo-400">{link.label}</Link>)}</div>}
+    {section.links && <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3">{section.links.map(link => <Link key={link.href} href={link.href} prefetch={false} {...(link.href.includes("?") ? { rel: "nofollow" } : {})} className="inline-flex min-h-11 items-center text-sm font-medium text-indigo-600 underline underline-offset-4 dark:text-indigo-400">{link.label}</Link>)}</div>}
   </>;
 }

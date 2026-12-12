@@ -1,4 +1,5 @@
 import { PenLine, Sparkles, Lightbulb } from "lucide-react";
+import Link from "next/link";
 import { STATIC_HEADCANON_EXAMPLES } from "@/lib/static-examples";
 
 const STEPS = [
@@ -91,7 +92,7 @@ export function FeatureSection() {
             Featured Examples
           </h2>
           <p className="mb-8 text-center text-slate-600 dark:text-slate-400">
-            A few sample headcanons you can adapt or rewrite.
+            These are saved writing examples. Their original model is unverified. New AI requests use DeepSeek V4.1 Flash.
           </p>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {STATIC_HEADCANON_EXAMPLES.map((ex) => (
@@ -99,17 +100,19 @@ export function FeatureSection() {
                 key={ex.id}
                 className="rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-950"
               >
-                <h3 className="mb-1 font-semibold text-slate-900 dark:text-slate-50">
-                  {ex.characterName}
-                  {ex.workName && (
-                    <>
-                      &nbsp;
-                      <span className="ml-2 text-sm font-normal text-slate-500">
-                        in {ex.workName}
-                      </span>
-                    </>
-                  )}
-                </h3>
+                <p className="mb-1 font-semibold text-slate-900 dark:text-slate-50">
+                  <Link href={ex.shareUrl} prefetch={false} className="hover:text-indigo-600 hover:underline dark:hover:text-indigo-400">
+                    {ex.characterName}
+                    {ex.workName && (
+                      <>
+                        &nbsp;
+                        <span className="ml-2 text-sm font-normal text-slate-500">
+                          in {ex.workName}
+                        </span>
+                      </>
+                    )}
+                  </Link>
+                </p>
                 <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
                   {ex.content}
                 </p>

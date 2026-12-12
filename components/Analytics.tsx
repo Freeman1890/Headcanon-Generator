@@ -64,9 +64,9 @@ export function Analytics() {
         <div
           role="dialog"
           aria-label="Analytics consent"
-          className="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-2xl rounded-xl border border-slate-200 bg-white p-4 shadow-lg dark:border-slate-700 dark:bg-slate-900 sm:flex sm:items-center sm:gap-5"
+          className="fixed bottom-3 left-3 right-3 z-50 rounded-xl border border-slate-200 bg-white/95 p-3 shadow-lg backdrop-blur dark:border-slate-700 dark:bg-slate-900/95 sm:left-auto sm:max-w-sm"
         >
-          <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+          <p className="text-xs leading-relaxed text-slate-700 dark:text-slate-300">
             This site uses Google Analytics to understand which pages are useful.
             Choose whether to allow analytics cookies. Read the{" "}
             <Link href="/privacy" className="text-indigo-600 underline dark:text-indigo-400">
@@ -74,18 +74,18 @@ export function Analytics() {
             </Link>
             .
           </p>
-          <div className="mt-3 flex shrink-0 gap-2 sm:mt-0">
+          <div className="mt-2.5 flex justify-end gap-2">
             <button
               type="button"
               onClick={() => chooseConsent("declined")}
-              className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-800"
+              className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-800"
             >
               Decline
             </button>
             <button
               type="button"
               onClick={() => chooseConsent("accepted")}
-              className="rounded-lg bg-indigo-600 px-3 py-2 text-sm font-medium text-white hover:bg-indigo-500"
+              className="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-500"
             >
               Allow analytics
             </button>

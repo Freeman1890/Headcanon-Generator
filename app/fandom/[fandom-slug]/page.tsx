@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { EmbeddedInstantGenerator } from "@/components/EmbeddedInstantGenerator";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
 import { Navigation } from "@/components/Navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { EXTENDED_CHARACTER_EXAMPLES } from "@/lib/fandom-characters";
 import { findFandomHub } from "@/lib/fandom-hubs";
 import { SITE_URL } from "@/lib/site";
 import { STATIC_HEADCANON_EXAMPLES } from "@/lib/static-examples";
@@ -37,6 +39,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       url,
       siteName: "Headcanon Generator",
       type: "website",
+      images: [{ url: `${SITE_URL}/web-app-manifest-512x512.png`, width: 512, height: 512, alt: `${hub.name} headcanon generator` }],
     },
   };
 }
@@ -48,8 +51,10 @@ export default async function FandomHubPage({ params }: PageProps) {
   if (!hub) notFound();
 
   const url = `${SITE_URL}/fandom/${hub.slug}`;
-  const examples = STATIC_HEADCANON_EXAMPLES.filter(
-    (example) => example.workName === hub.name
+  const allExamples = [...STATIC_HEADCANON_EXAMPLES, ...EXTENDED_CHARACTER_EXAMPLES];
+  const examples = allExamples.filter(
+    (example) =>
+      example.workName === hub.name || example.shareUrl.startsWith(`/fandom/${hub.slug}/`)
   );
   const generatorHref = `/?fandom=${encodeURIComponent(hub.name)}#generator`;
   const schemas = [
@@ -66,7 +71,8 @@ export default async function FandomHubPage({ params }: PageProps) {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-        { "@type": "ListItem", position: 2, name: hub.name, item: url },
+        { "@type": "ListItem", position: 2, name: "Fandoms", item: `${SITE_URL}/fandoms` },
+        { "@type": "ListItem", position: 3, name: hub.name, item: url },
       ],
     },
     {
@@ -92,6 +98,10 @@ export default async function FandomHubPage({ params }: PageProps) {
                 Home
               </Link>
               <span aria-hidden="true"> / </span>
+              <Link href="/fandoms" className="hover:text-indigo-600 hover:underline">
+                Fandoms
+              </Link>
+              <span aria-hidden="true"> / </span>
               <span>{hub.name}</span>
             </nav>
             <p className="text-sm font-medium text-indigo-600 dark:text-indigo-400">
@@ -104,14 +114,21 @@ export default async function FandomHubPage({ params }: PageProps) {
               {hub.intro.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             </div>
             <Button asChild size="lg" variant="primary" className={hub.writingExamples ? "mt-8 h-auto min-h-11 max-w-full whitespace-normal py-3 text-center" : "mt-8"}>
-              <Link href={generatorHref}>
+              <Link href={generatorHref} rel="nofollow" prefetch={false}>
                 Generate a {hub.name} headcanon
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </Button>
-            {hub.writingExamples && <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">Examples are free to read. Generation requires sign-in and purchased credits: 1 credit for 5 ideas, $9.90 for 100 credits.</p>}
+            {hub.writingExamples && <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">Try the free instant generator below with zero login, or unlock 5 custom AI ideas for 1 credit ($9.90 for 100 credits).</p>}
           </div>
         </section>
+
+        <EmbeddedInstantGenerator
+          mode="character"
+          defaultFandom={hub.name}
+          heading={`Free ${hub.name} headcanon generator`}
+          subheading={`Enter any ${hub.name} character or OC to roll instant headcanons and download 4:5 PNG share cards with zero login.`}
+        />
 
         {hub.writingExamples && <section className="border-b border-slate-200 py-16 dark:border-slate-800">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -123,7 +140,7 @@ export default async function FandomHubPage({ params }: PageProps) {
                 return <article key={example.character} className="flex min-w-0 flex-col rounded-lg border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
                   <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-50">{example.character}</h3>
                   <p className="mt-4 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{example.body}</p>
-                  <Link href={`/?${query}#generator`} className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-indigo-600 hover:underline dark:text-indigo-400">Try {example.character}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" /></Link>
+                  <Link href={`/?${query}#generator`} rel="nofollow" prefetch={false} className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-indigo-600 hover:underline dark:text-indigo-400">Try {example.character}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" /></Link>
                 </article>;
               })}
             </div>
@@ -150,6 +167,7 @@ export default async function FandomHubPage({ params }: PageProps) {
                     </p>
                     <Link
                       href={example.shareUrl}
+                      prefetch={false}
                       className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-indigo-600 hover:underline dark:text-indigo-400"
                     >
                       Read the full example
@@ -213,9 +231,10 @@ export default async function FandomHubPage({ params }: PageProps) {
               <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">Prefill the fandom, add a character, and keep only what fits.</p>
             </div>
             <div className="flex flex-wrap gap-4 text-sm">
-              <Link href={generatorHref} className="font-medium text-indigo-600 hover:underline dark:text-indigo-400">Open the generator</Link>
-              <Link href="/guides/how-to-write-a-character-headcanon" className="font-medium text-indigo-600 hover:underline dark:text-indigo-400">Read the character guide</Link>
-              {hub.writingExamples && <Link href={`/?${new URLSearchParams({ mode: 'relationship', fandom: hub.name })}#generator`} className="font-medium text-indigo-600 hover:underline dark:text-indigo-400">Write a pair or ship</Link>}
+              <Link href={generatorHref} rel="nofollow" prefetch={false} className="font-medium text-indigo-600 hover:underline dark:text-indigo-400">Open the generator</Link>
+              <Link href="/fandoms" className="font-medium text-indigo-600 hover:underline dark:text-indigo-400">Browse all fandoms</Link>
+              <Link href="/guides/how-to-write-a-character-headcanon" prefetch={false} className="font-medium text-indigo-600 hover:underline dark:text-indigo-400">Read the character guide</Link>
+              {hub.writingExamples && <Link href={`/?${new URLSearchParams({ mode: 'relationship', fandom: hub.name })}#generator`} rel="nofollow" prefetch={false} className="font-medium text-indigo-600 hover:underline dark:text-indigo-400">Write a pair or ship</Link>}
               {hub.writingExamples && <Link href="/relationship-headcanon-generator" className="font-medium text-indigo-600 hover:underline dark:text-indigo-400">Relationship writing ideas</Link>}
             </div>
           </div>
@@ -225,7 +244,7 @@ export default async function FandomHubPage({ params }: PageProps) {
             <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-50">Check the source, keep your interpretation</h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">These references provide character and setting context. The invented examples above are not quotations, confirmed lore, or an official collaboration.</p>
             <ul className="mt-4 space-y-3 text-sm">{hub.sources.map(source => <li key={source.href}><a href={source.href} className="text-indigo-600 hover:underline dark:text-indigo-400">{source.label}</a></li>)}</ul>
-            <Link href="/#fandoms" className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-indigo-600 hover:underline dark:text-indigo-400">Browse other fandoms<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+            <Link href="/fandoms" className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-indigo-600 hover:underline dark:text-indigo-400">Browse all fandoms<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
           </div>
         </section>}
       </main>

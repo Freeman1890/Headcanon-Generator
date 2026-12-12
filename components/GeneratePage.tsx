@@ -11,9 +11,12 @@ import { useAccount } from "@/components/AccountProvider";
 import { CommerceError, commerceRequest, type HeadcanonResult, type GenerationMode } from "@/lib/commerce";
 import { DEFAULT_GENERATION_OPTIONS, type GenerationOptions } from "@/commerce/src/config/generation-options";
 import { readGeneratorDraft } from "@/lib/generator-draft";
+import { generateInstantPreview, type InstantPreviewResult } from "@/lib/instant-headcanon";
 
 export function GeneratePage() {
   const [result, setResult] = useState<HeadcanonResult | null>(null);
+  const [instantPreview, setInstantPreview] = useState<InstantPreviewResult | null>(null);
+  const [lastInstantTemplates, setLastInstantTemplates] = useState<string[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [workName, setWorkName] = useState("");
   const [characterName, setCharacterName] = useState("");
@@ -72,6 +75,27 @@ export function GeneratePage() {
     return () => { cancelled = true; window.clearTimeout(timer); };
   }, [refresh]);
 
+  const handleInstantPreview = () => {
+    setError("");
+    saveDraft();
+    const { preview, templates } = generateInstantPreview(
+      {
+        characterName: characterName.trim() || (mode === "relationship" ? "Character A" : "Your Character"),
+        secondCharacter: mode === "relationship" ? secondCharacter.trim() || "Character B" : undefined,
+        workName: workName.trim() || undefined,
+        mode,
+        relationshipKind: mode === "relationship" ? options.relationshipKind : "any",
+        tone: options.tone,
+        scenario: options.scenario,
+      },
+      lastInstantTemplates
+    );
+    setResult(null);
+    setInstantPreview(preview);
+    setLastInstantTemplates(templates);
+    document.getElementById("showcase")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   const handleGenerate = async (characterName: string, workName: string) => {
     if (!characterName.trim()) return;
 
@@ -129,6 +153,7 @@ export function GeneratePage() {
       <Navigation />
       <HeroSection
         onGenerate={handleGenerate}
+        onInstantPreview={handleInstantPreview}
         isLoading={isLoading}
         characterName={characterName}
         onCharacterNameChange={setCharacterName}
@@ -143,8 +168,18 @@ export function GeneratePage() {
       />
       <ShowcaseSection
         result={result}
+        instantPreview={instantPreview}
         staticExamples={STATIC_HEADCANON_EXAMPLES}
         onFandomSelect={setWorkName}
+        onRollAgain={handleInstantPreview}
+        onUnlockAi={() => {
+          document.getElementById("generator")?.scrollIntoView({ behavior: "smooth", block: "start" });
+          if (characterName.trim()) {
+            void handleGenerate(characterName, workName);
+          } else {
+            openLogin();
+          }
+        }}
       />
       <FeatureSection />
       <SeoSection />

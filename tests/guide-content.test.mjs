@@ -27,7 +27,7 @@ function load(relative) {
       if (["@/components/Footer", "@/components/Navigation"].includes(name)) {
         return { Footer: () => null, Navigation: () => null };
       }
-      if (name === "next/link") return { __esModule: true, default: ({ href, children, ...props }) => React.createElement("a", { ...props, href }, children) };
+      if (name === "next/link") return { __esModule: true, default: ({ href, children, prefetch: _prefetch, ...props }) => { void _prefetch; return React.createElement("a", { ...props, href }, children); } };
       if (name === "next/navigation") return { notFound() { throw new Error("not found"); } };
       if (name.startsWith("@/") || name.startsWith(".")) {
         const base = name.startsWith("@/") ? path.join(root, name.slice(2)) : path.resolve(path.dirname(file), name);

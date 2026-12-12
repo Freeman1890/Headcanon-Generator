@@ -4,7 +4,7 @@
 
 Headcanon Generator is an independent writing tool. Its examples and generated ideas are fan interpretations, not official canon or statements from a work's creators. AI-generated output can be inaccurate or out of character. Consult the original work when a source fact matters.
 
-New AI generations use purchased credits. The headcanon worksheet, OC question bank, trope randomizer, and random headcanon generator are free and do not use an AI model. Current purchase terms are shown on the homepage. There is no subscription.
+Paid AI generation is configured for DeepSeek V4.1 Flash. One credit returns five ideas. Free instant rolls use templates. The original model for saved examples is unverified. The headcanon worksheet, OC question bank, trope randomizer, and random headcanon generator are free and do not use an AI model. Current purchase terms are shown on the homepage. There is no subscription.
 
 ## Tools
 
@@ -15,6 +15,16 @@ New AI generations use purchased credits. The headcanon worksheet, OC question b
 - [OC Questions Generator](https://headcanongenerator.run/oc-questions-generator): Free questions drawn from a curated collection.
 - [Random Trope Generator](https://headcanongenerator.run/random-trope-generator): Free selections from an original trope collection.
 - [Random Headcanon Generator](https://headcanongenerator.run/random-headcanon-generator): Draw a free template idea for one to four characters and save favorites in your browser.
+- [Ship Headcanon Generator](https://headcanongenerator.run/ship-headcanon-generator): Free pairing and OTP headcanons with soft, slow-burn, and chaotic categories.
+- [Couple Headcanon Generator](https://headcanongenerator.run/couple-headcanon-generator): Free domestic, date-night, and playful headcanons for established couples.
+- [OTP Prompt Generator](https://headcanongenerator.run/otp-prompt-generator): Free fluff, hurt/comfort, and high-tension writing prompts for pairings.
+- [Ship Dynamics Generator](https://headcanongenerator.run/ship-dynamics-generator): Free relationship tropes and pair chemistry hooks.
+- [Fluff Headcanon Generator](https://headcanongenerator.run/fluff-headcanon-generator): Free warm, cozy, low-stakes headcanons for characters and OCs.
+- [Angst Headcanon Generator](https://headcanongenerator.run/angst-headcanon-generator): Free emotional tension, loyalty, and aftermath headcanons.
+- [AU Prompt Generator](https://headcanongenerator.run/au-prompt-generator): Free Coffee Shop, Soulmate, and Royalty Alternate Universe prompts.
+- [Texting Headcanon Generator](https://headcanongenerator.run/texting-headcanon-generator): Free phone-habit, punctuation, and group-chat headcanons.
+- [OC Backstory Generator](https://headcanongenerator.run/oc-backstory-generator): Free original character turning points, secrets, and flaws.
+- [D&D Character Headcanon Generator](https://headcanongenerator.run/dnd-headcanon-generator): Free campfire habits, party dynamics, and tabletop roleplay quirks.
 - [Scenario Headcanon Generator](https://headcanongenerator.run/scenario-headcanon-generator): AI scene premises with a place, interruption, and unresolved choice.
 - [Incorrect Quotes Generator](https://headcanongenerator.run/incorrect-quotes-generator): Invented dialogue, not authentic quotations from a source.
 - [Fanfiction Plot Generator](https://headcanongenerator.run/fanfiction-plot-generator): AI plot ideas to develop in your own writing.
@@ -26,6 +36,13 @@ New AI generations use purchased credits. The headcanon worksheet, OC question b
 - [How to Write a Character Headcanon](https://headcanongenerator.run/guides/how-to-write-a-character-headcanon): A short process for developing a concrete detail.
 - [Relationship Headcanon Ideas](https://headcanongenerator.run/guides/relationship-headcanon-ideas): Routines and interruptions for pairs.
 - [How to Create an OC Headcanon](https://headcanongenerator.run/guides/how-to-create-an-oc-headcanon): Testing a choice before completing a character profile.
+
+## Fandoms & Languages
+
+- [Fandom Headcanon Directory](https://headcanongenerator.run/fandoms): 28 anime, game, book, and TV fandom hubs plus 30 character and ship pages.
+- [Generador de Headcanons (Español)](https://headcanongenerator.run/es): Free Spanish headcanon, ship, OC, fluff, angst, and AU generators.
+- [Gerador de Headcanons (Português)](https://headcanongenerator.run/pt): Free Brazilian Portuguese headcanon, ship, OC, fluff, angst, and AU generators.
+- [Generator Headcanon (Bahasa Indonesia)](https://headcanongenerator.run/id): Free Indonesian headcanon, ship, couple, OC, fluff, angst, and AU generators.
 
 ## Site information
 

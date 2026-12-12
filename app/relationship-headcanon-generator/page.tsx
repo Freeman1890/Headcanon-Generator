@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { KeywordLandingPage } from "@/components/KeywordLandingPage";
+import { getLocaleAlternates } from "@/lib/locales";
 import { SITE_URL } from "@/lib/site";
 
 const PAGE_PATH = "/relationship-headcanon-generator";
@@ -7,19 +8,28 @@ const PAGE_PATH = "/relationship-headcanon-generator";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Relationship Headcanon Generator | Ships and Couples",
+  title: "Relationship Headcanon Generator for Ships, Couples & Friends",
   description:
-    "Use a relationship headcanon generator for couples, ships, friendships, or rivalries. Enter both characters and turn one short detail into a scene idea.",
+    "Use the free relationship headcanon generator for ships, friends, or rivals. Enter two names for instant ideas or spend one credit on five custom AI prompts.",
   alternates: {
     canonical: `${SITE_URL}${PAGE_PATH}`,
+    languages: getLocaleAlternates(PAGE_PATH),
   },
   openGraph: {
-    title: "Relationship Headcanon Generator for Couples and Ships",
+    title: "Relationship Headcanon Generator for Ships, Couples & Friends",
     description:
-      "Find a small interaction, habit, or tension point for a couple, ship, friendship, or rivalry.",
+      "Try the relationship headcanon generator for instant ship, friendship, or rivalry ideas for two characters or OCs.",
     url: `${SITE_URL}${PAGE_PATH}`,
     siteName: "Headcanon Generator",
-    type: "article",
+    type: "website",
+    images: [
+      {
+        url: `${SITE_URL}/web-app-manifest-512x512.png`,
+        width: 512,
+        height: 512,
+        alt: "Relationship and ship headcanon generator",
+      },
+    ],
   },
 };
 
@@ -80,15 +90,22 @@ export default function RelationshipHeadcanonGeneratorPage() {
           },
         ],
         relatedLinks: [
+          { href: "/ship-headcanon-generator", label: "Free Ship Headcanon Generator" },
+          { href: "/couple-headcanon-generator", label: "Free Couple Headcanon Generator" },
+          { href: "/otp-prompt-generator", label: "Free OTP Prompt Generator" },
+          { href: "/ship-dynamics-generator", label: "Free Ship Dynamics Generator" },
           { href: "/guides/headcanon-generator-prompts", label: "Copy a field-by-field input recipe" },
           { href: "/scenario-headcanon-generator", label: "Couple and Pair Scenarios" },
           { href: "/incorrect-quotes-generator", label: "Fictional Dialogue for Two Characters" },
           { href: "/multiple-character-headcanon-generator", label: "Multiple Character Headcanon Generator" },
-          { href: "/writing-prompt-generator", label: "Writing Prompt Generator" },
-          { href: "/?mode=relationship&relationshipKind=friendship#generator", label: "Try a friendship (no romance)" },
-          { href: "/?mode=relationship&relationshipKind=romance&tone=fluff#generator", label: "Try a warm ship idea" },
           { href: "/", label: "Open Headcanon Generator" },
         ],
+        embeddedGenerator: {
+          mode: "relationship",
+          defaultDynamic: "romance",
+          heading: "Try the free relationship & ship headcanon generator right now",
+          subheading: "Enter two character names, choose romance, friendship, or rivals, and roll instant headcanons or download a PNG card with zero login.",
+        },
       }}
     />
   );

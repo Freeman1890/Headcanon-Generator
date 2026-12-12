@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { KeywordLandingPage } from "@/components/KeywordLandingPage";
+import { getLocaleAlternates } from "@/lib/locales";
 import { SITE_URL } from "@/lib/site";
 
 const PAGE_PATH = "/oc-headcanon-generator";
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
     "Use an OC headcanon generator to find a habit, preference, or scene detail for an original character. Add a fandom or leave it blank for your own world.",
   alternates: {
     canonical: `${SITE_URL}${PAGE_PATH}`,
+    languages: getLocaleAlternates(PAGE_PATH),
   },
   openGraph: {
     title: "OC Headcanon Generator for Original Character Ideas",
@@ -19,7 +21,15 @@ export const metadata: Metadata = {
       "Start an original character with one specific detail you can use in a profile, scene, or roleplay setup.",
     url: `${SITE_URL}${PAGE_PATH}`,
     siteName: "Headcanon Generator",
-    type: "article",
+    type: "website",
+    images: [
+      {
+        url: `${SITE_URL}/web-app-manifest-512x512.png`,
+        width: 512,
+        height: 512,
+        alt: "OC headcanon generator",
+      },
+    ],
   },
 };
 
@@ -82,13 +92,19 @@ export default function OcHeadcanonGeneratorPage() {
           },
         ],
         relatedLinks: [
+          { href: "/oc-backstory-generator", label: "Free OC Backstory Generator" },
+          { href: "/oc-questions-generator", label: "Free OC Questions Generator" },
           { href: "/headcanon-template", label: "Free Headcanon and OC Worksheet" },
-          { href: "/oc-questions-generator", label: "OC Questions Generator" },
+          { href: "/dnd-headcanon-generator", label: "Free D&D Character Headcanon Generator" },
           { href: "/scenario-headcanon-generator", label: "OC Scene Premises" },
           { href: "/random-character-generator", label: "Random Character Generator" },
-          { href: "/writing-prompt-generator", label: "Writing Prompt Generator" },
           { href: "/", label: "Open Headcanon Generator" },
         ],
+        embeddedGenerator: {
+          mode: "oc",
+          heading: "Try the free OC headcanon generator right now",
+          subheading: "Enter your original character's name and optional setting to roll instant quirks, habits, and PNG share cards without signing in.",
+        },
       }}
     />
   );

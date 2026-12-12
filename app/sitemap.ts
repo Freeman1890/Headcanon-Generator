@@ -1,19 +1,34 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 import { FANDOM_HUBS } from "@/lib/fandom-hubs";
+import { EXTENDED_CHARACTER_EXAMPLES } from "@/lib/fandom-characters";
 import { WRITING_GUIDES } from "@/lib/guides";
 import { STATIC_HEADCANON_EXAMPLES } from "@/lib/static-examples";
 import { WRITING_TOOLS } from "@/lib/writing-tools";
+import { SPECIALTY_GENERATORS } from "@/lib/specialty-generators";
 import { GOJO_STUDY } from "@/lib/gojo-study";
 import { RANDOM_HEADCANON_PATH } from "@/lib/random-headcanon";
+import {
+  getLocalePath,
+  LOCALIZED_TOOL_SLUGS,
+  SUPPORTED_LOCALES,
+} from "@/lib/locales";
+
+const SITE_SEO_REFRESH_DATE = "2026-12-12";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = [
     {
-      url: SITE_URL,
-      lastModified: "2026-10-24",
+      url: `${SITE_URL}/`,
+      lastModified: SITE_SEO_REFRESH_DATE,
       changeFrequency: "weekly",
       priority: 1,
+    },
+    {
+      url: `${SITE_URL}/fandoms`,
+      lastModified: SITE_SEO_REFRESH_DATE,
+      changeFrequency: "weekly",
+      priority: 0.9,
     },
   ];
 
@@ -25,7 +40,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/terms",
   ].map((path) => ({
     url: `${SITE_URL}${path}`,
-    ...(path === "/about" ? { lastModified: "2026-10-24" } : {}),
+    lastModified: path === "/about" ? "2026-10-24" : SITE_SEO_REFRESH_DATE,
     changeFrequency: "yearly" as const,
     priority: 0.3,
   }));
@@ -39,22 +54,29 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/oc-headcanon-generator",
   ].map((path) => ({
     url: `${SITE_URL}${path}`,
-    ...(path === "/relationship-headcanon-generator" ? { lastModified: "2026-10-30" } : {}),
+    lastModified: path === "/relationship-headcanon-generator" ? "2026-10-30" : SITE_SEO_REFRESH_DATE,
     changeFrequency: "monthly" as const,
     priority: 0.8,
   }));
 
-  const fandomPages: MetadataRoute.Sitemap = STATIC_HEADCANON_EXAMPLES.map(
-    (item) => ({
+  const fandomPages: MetadataRoute.Sitemap = [
+    ...STATIC_HEADCANON_EXAMPLES.map((item) => ({
       url: `${SITE_URL}${item.shareUrl}`,
-      ...(item.id === "gojo-jjk" ? { lastModified: GOJO_STUDY.updated } : {}),
+      lastModified: item.id === "gojo-jjk" ? GOJO_STUDY.updated : SITE_SEO_REFRESH_DATE,
       changeFrequency: "monthly" as const,
       priority: 0.8,
-    })
-  );
+    })),
+    ...EXTENDED_CHARACTER_EXAMPLES.map((item) => ({
+      url: `${SITE_URL}${item.shareUrl}`,
+      lastModified: SITE_SEO_REFRESH_DATE,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
+  ];
 
   const fandomHubs: MetadataRoute.Sitemap = FANDOM_HUBS.map((hub) => ({
     url: `${SITE_URL}/fandom/${hub.slug}`,
+    lastModified: SITE_SEO_REFRESH_DATE,
     changeFrequency: "monthly" as const,
     priority: 0.8,
   }));
@@ -74,13 +96,42 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   ];
 
+  const specialtyPages: MetadataRoute.Sitemap = SPECIALTY_GENERATORS.map((tool) => ({
+    url: `${SITE_URL}${tool.path}`,
+    lastModified: SITE_SEO_REFRESH_DATE,
+    changeFrequency: "monthly" as const,
+    priority: 0.8,
+  }));
+
+  const localePages: MetadataRoute.Sitemap = SUPPORTED_LOCALES.flatMap((locale) => [
+    {
+      url: `${SITE_URL}${getLocalePath(locale)}`,
+      lastModified: SITE_SEO_REFRESH_DATE,
+      changeFrequency: "weekly" as const,
+      priority: 0.9,
+    },
+    ...LOCALIZED_TOOL_SLUGS.map((slug) => ({
+      url: `${SITE_URL}${getLocalePath(locale, slug)}`,
+      lastModified: SITE_SEO_REFRESH_DATE,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
+  ]);
+
   return [
     ...staticPages,
     ...keywordPages,
+    ...specialtyPages,
+    ...localePages,
     ...fandomHubs,
     ...fandomPages,
     ...guidePages,
-    ...WRITING_TOOLS.map(tool => ({ url: `${SITE_URL}${tool.path}`, changeFrequency: 'monthly' as const, priority: 0.7 })),
+    ...WRITING_TOOLS.map(tool => ({
+      url: `${SITE_URL}${tool.path}`,
+      lastModified: SITE_SEO_REFRESH_DATE,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
     ...trustPages,
   ];
 }

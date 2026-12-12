@@ -21,6 +21,7 @@ export const metadata: Metadata = {
     url: PAGE_URL,
     siteName: "Headcanon Generator",
     type: "website",
+    images: [{ url: `${SITE_URL}/web-app-manifest-512x512.png`, width: 512, height: 512, alt: "Headcanon writing guides" }],
   },
 };
 
@@ -85,6 +86,7 @@ export default function GuidesPage() {
                   </p>
                   <Link
                     href={`/guides/${guide.slug}`}
+                    prefetch={false}
                     className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-indigo-600 hover:underline dark:text-indigo-400"
                   >
                     Read the guide

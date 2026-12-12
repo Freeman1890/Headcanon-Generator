@@ -14,6 +14,9 @@ import { JsonLd } from "@/components/JsonLd";
 import { Navigation } from "@/components/Navigation";
 import { SITE_URL } from "@/lib/site";
 import { WritingActions } from "@/components/WritingActions";
+import { EmbeddedInstantGenerator } from "@/components/EmbeddedInstantGenerator";
+import type { GenerationMode } from "@/lib/commerce";
+import type { RelationshipKind } from "@/commerce/src/config/generation-options";
 
 interface LandingFaq {
   q: string;
@@ -44,6 +47,12 @@ export interface KeywordLandingPageConfig {
   faqs: LandingFaq[];
   relatedLinks: { href: string; label: string }[];
   prompts?: { title: string; body: string }[];
+  embeddedGenerator?: {
+    mode: GenerationMode;
+    defaultDynamic?: RelationshipKind;
+    heading: string;
+    subheading: string;
+  };
 }
 
 export function KeywordLandingPage({
@@ -99,13 +108,15 @@ export function KeywordLandingPage({
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <Button asChild size="lg" variant="primary">
-                  <Link href={generatorHref}>
+                  <Link href={generatorHref} prefetch={false} {...(generatorHref.includes("?") ? { rel: "nofollow" } : {})}>
                     Try the generator
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                 </Button>
                 <Link
                   href={config.example.href}
+                  prefetch={false}
+                  {...(config.example.href.includes("?") ? { rel: "nofollow" } : {})}
                   className="inline-flex items-center gap-2 px-2 py-2 text-sm font-medium text-indigo-600 hover:underline dark:text-indigo-400"
                 >
                   {config.example.linkLabel}
@@ -132,6 +143,15 @@ export function KeywordLandingPage({
             </Card>
           </div>
         </section>
+
+        {config.embeddedGenerator && (
+          <EmbeddedInstantGenerator
+            mode={config.embeddedGenerator.mode}
+            defaultDynamic={config.embeddedGenerator.defaultDynamic}
+            heading={config.embeddedGenerator.heading}
+            subheading={config.embeddedGenerator.subheading}
+          />
+        )}
 
         <section className="border-b border-slate-200 py-16 dark:border-slate-800 lg:py-20">
           <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-[1fr_0.9fr] lg:px-8">
@@ -167,6 +187,15 @@ export function KeywordLandingPage({
           </div>
         </section>
 
+        {config.embeddedGenerator && (
+          <EmbeddedInstantGenerator
+            mode={config.embeddedGenerator.mode}
+            defaultDynamic={config.embeddedGenerator.defaultDynamic}
+            heading={config.embeddedGenerator.heading}
+            subheading={config.embeddedGenerator.subheading}
+          />
+        )}
+
         <section className="border-b border-slate-200 py-16 dark:border-slate-800 lg:py-20">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl">
@@ -190,6 +219,15 @@ export function KeywordLandingPage({
           </div>
         </section>
 
+        {config.embeddedGenerator && (
+          <EmbeddedInstantGenerator
+            mode={config.embeddedGenerator.mode}
+            defaultDynamic={config.embeddedGenerator.defaultDynamic}
+            heading={config.embeddedGenerator.heading}
+            subheading={config.embeddedGenerator.subheading}
+          />
+        )}
+
         <section className="border-b border-slate-200 py-16 dark:border-slate-800 lg:py-20">
           <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
             <Card>
@@ -201,6 +239,8 @@ export function KeywordLandingPage({
                 <p className="leading-relaxed text-slate-600 dark:text-slate-400">{config.example.body}</p>
                 <Link
                   href={config.example.href}
+                  prefetch={false}
+                  {...(config.example.href.includes("?") ? { rel: "nofollow" } : {})}
                   className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-indigo-600 hover:underline dark:text-indigo-400"
                 >
                   {config.example.linkLabel}
@@ -236,6 +276,8 @@ export function KeywordLandingPage({
                   <Link
                     key={link.href}
                     href={link.href}
+                    prefetch={false}
+                    {...(link.href.includes("?") ? { rel: "nofollow" } : {})}
                     className="inline-flex items-center gap-2 text-indigo-600 hover:underline dark:text-indigo-400"
                   >
                     {link.label}

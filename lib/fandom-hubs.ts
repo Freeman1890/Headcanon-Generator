@@ -1,6 +1,9 @@
+import { EXTENDED_FANDOM_HUBS } from "./fandom-hubs-extended";
+
 export interface FandomHub {
   slug: string;
   name: string;
+  category?: "anime" | "games" | "books-tv";
   title: string;
   description: string;
   intro: string[];
@@ -11,10 +14,11 @@ export interface FandomHub {
   sources?: { label: string; href: string }[];
 }
 
-export const FANDOM_HUBS: FandomHub[] = [
+const CORE_FANDOM_HUBS: FandomHub[] = [
   {
     slug: "naruto-headcanon-generator",
     name: "Naruto",
+    category: "anime",
     title: "Naruto Headcanon Generator",
     description: "Use the Naruto headcanon generator for training breaks and quiet village moments. Read original fan-made examples, then start with a character and scene.",
     intro: [
@@ -46,6 +50,7 @@ export const FANDOM_HUBS: FandomHub[] = [
   {
     slug: "danganronpa-headcanon-generator",
     name: "Danganronpa",
+    category: "games",
     title: "Danganronpa Headcanon Generator",
     description: "Try the Danganronpa headcanon generator for school routines, awkward conversations, and talent-related habits. Read fan-made examples and choose a character.",
     intro: [
@@ -80,6 +85,7 @@ export const FANDOM_HUBS: FandomHub[] = [
   {
     slug: "phighting-headcanon-generator",
     name: "PHIGHTING!",
+    category: "games",
     title: "PHIGHTING! Headcanon Generator",
     description: "Use the PHIGHTING headcanon generator for practice, team downtime, and small rivalries. Read original fan-made examples, then start with a Phighter and scene.",
     intro: [
@@ -114,6 +120,7 @@ export const FANDOM_HUBS: FandomHub[] = [
   {
     slug: "genshin-impact",
     name: "Genshin Impact",
+    category: "games",
     title: "Genshin Impact Headcanons, Scene Prompts, and Writing Ideas",
     description:
       "Browse Genshin Impact headcanon ideas, scene prompts, and practical notes for writing characters, relationships, and quiet fanfiction scenes in Teyvat.",
@@ -154,6 +161,7 @@ export const FANDOM_HUBS: FandomHub[] = [
   {
     slug: "jujutsu-kaisen",
     name: "Jujutsu Kaisen",
+    category: "anime",
     title: "Jujutsu Kaisen Headcanons, Scene Prompts, and Writing Ideas",
     description:
       "Find Jujutsu Kaisen headcanon ideas for missions, school routines, strained friendships, and the small details characters use to hide what they are feeling.",
@@ -194,6 +202,7 @@ export const FANDOM_HUBS: FandomHub[] = [
   {
     slug: "spy-x-family",
     name: "Spy x Family",
+    category: "anime",
     title: "Spy x Family Headcanons for Family and Comedy Scenes",
     description:
       "Explore Spy x Family headcanon ideas for domestic comedy, family routines, secret-keeping, school scenes, and small Forger moments that can begin a story.",
@@ -234,6 +243,7 @@ export const FANDOM_HUBS: FandomHub[] = [
   {
     slug: "honkai-star-rail",
     name: "Honkai: Star Rail",
+    category: "games",
     title: "Honkai: Star Rail Headcanons and Crew Writing Ideas",
     description:
       "Browse Honkai: Star Rail headcanon ideas for the Astral Express crew, shared travel routines, quiet character habits, and scene prompts between destinations.",
@@ -274,6 +284,7 @@ export const FANDOM_HUBS: FandomHub[] = [
   {
     slug: "demon-slayer",
     name: "Demon Slayer",
+    category: "anime",
     title: "Demon Slayer Headcanons and Quiet Character Moments",
     description:
       "Find Demon Slayer headcanon ideas for recovery, training, friendship, travel, and quiet choices that reveal character before and after dangerous battles.",
@@ -311,6 +322,11 @@ export const FANDOM_HUBS: FandomHub[] = [
       },
     ],
   },
+];
+
+export const FANDOM_HUBS: FandomHub[] = [
+  ...CORE_FANDOM_HUBS,
+  ...EXTENDED_FANDOM_HUBS,
 ];
 
 export function findFandomHub(slug: string) {
