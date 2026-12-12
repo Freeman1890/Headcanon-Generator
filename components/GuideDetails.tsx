@@ -7,6 +7,10 @@ type GuideSection = WritingGuide["sections"][number];
 
 export function GuideDetails({ section }: { section: GuideSection }) {
   return <>
+    {section.exampleNote && <div className="mt-5 border-l-2 border-indigo-400 pl-4 leading-relaxed text-slate-700 dark:text-slate-300">
+      <p className="font-semibold text-slate-900 dark:text-slate-100">Example</p>
+      <p className="mt-1">{section.exampleNote}</p>
+    </div>}
     {section.example && <div className="mt-6 space-y-6 text-base leading-relaxed text-slate-700 dark:text-slate-300">
       <dl className="space-y-5">{[["Starting input", section.example.input], ["First draft", section.example.draft], ["What needs work", section.example.problem], ["Revised headcanon", section.example.revised]].map(([label, value]) => <div key={label} className="border-l-2 border-slate-300 pl-4 dark:border-slate-700"><dt className="text-sm font-semibold text-slate-900 dark:text-slate-100">{label}</dt><dd className="mt-1">{value}</dd></div>)}</dl>
       <div><h3 className="font-semibold text-slate-900 dark:text-slate-100">A scene to test it</h3><blockquote className="mt-3 space-y-3 border-l-2 border-indigo-400 pl-4">{section.example.scene.map(line => <p key={line}>{line}</p>)}</blockquote></div>

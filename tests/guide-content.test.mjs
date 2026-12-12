@@ -116,7 +116,7 @@ test("comparison table and writing steps use semantic accessible HTML", async ()
   const comparison = await render("headcanon-vs-canon");
   assert.match(comparison, /<caption[^>]*>Fandom terms compared with invented examples<\/caption>/);
   assert.equal((comparison.match(/scope="col"/g) ?? []).length, 3);
-  assert.equal((comparison.match(/scope="row"/g) ?? []).length, 4);
+  assert.equal((comparison.match(/scope="row"/g) ?? []).length, 3);
   assert.match(await render("how-to-write-a-character-headcanon"), /<ol[^>]*>.*?<li>/s);
   assert.match(await render("how-to-create-an-oc-headcanon"), /<ol[^>]*>.*?<li>/s);
 });
@@ -221,7 +221,7 @@ test("Gojo study separates official sources, interpretation, and original fictio
   for (const label of ["Two source anchors", "A reading to build on", "Original fan-writing example", "season 1 episode 7"]) assert.ok(html.includes(label));
   assert.equal(GOJO_EXAMPLE.moreIdeas.length, 4);
   assert.equal(sitemap().find(item => item.url.endsWith(GOJO_EXAMPLE.shareUrl)).lastModified, GOJO_STUDY.updated);
-  assert.equal(sitemap().find(item => item.url.endsWith("/relationship-headcanon-generator")).lastModified, "2026-10-30");
+  assert.equal(sitemap().find(item => item.url.endsWith("/relationship-headcanon-generator")).lastModified, "2026-12-12");
   assert.ok(!/afraid of being alone|blindfold helps him control|loneliness themes/.test(html));
 });
 
@@ -332,4 +332,73 @@ test("homepage cost facts agree with visible product and successful batch rules"
   assert.ok(article.includes("One successful batch costs 1 credit and returns 5 ideas."));
   assert.ok(article.includes("not a promise of 500 publish-ready passages"));
   assert.ok(!/[\u2013\u2014]/.test(article));
+});
+
+test("the two GSC guide answers are visible, linked and retain the original anchors", async () => {
+  const compare = await render("headcanon-vs-canon");
+  const definition = await render("what-is-a-headcanon");
+  assert.match(compare, /<h1[^>]*>Headcanon vs\. Canon:/);
+  for (const term of ["Canon", "Headcanon", "Fanon"]) {
+    assert.match(compare, new RegExp(`scope="row"[^>]*>${term}</th>`));
+  }
+  assert.match(compare, /id="can-headcanons-go-against-canon"[^>]*><h3[^>]*>Can headcanons go against canon\?/);
+  assert.match(compare, /that&#x27;s usually called canon divergence/);
+  assert.match(definition, /id="headcanon-in-fanfiction"[^>]*><h2[^>]*>What is a headcanon in fanfiction\?/);
+  assert.ok(definition.includes('href="#headcanon-in-fanfiction"'));
+  assert.ok(definition.includes('href="/guides/headcanon-vs-canon#can-headcanons-go-against-canon"'));
+  assert.ok(definition.includes('href="/guides/how-to-write-a-character-headcanon"'));
+  assert.ok(definition.includes('id="section-2"'));
+  assert.ok(definition.includes('id="section-3"'));
+  assert.ok(!definition.includes("Mira catching the early train and your fic has her miss it"));
+  const faqSchema = JSON.parse(compare.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]).find(item => item["@type"] === "FAQPage");
+  assert.equal(faqSchema.mainEntity.filter(question => question.name === "Can headcanons go against canon?").length, 1);
+});
+
+test("the inline relationship form has real presets and a mode-locked draft", () => {
+  const { GeneratorForm } = load("components/HeroSection.tsx");
+  const { readGeneratorDraft } = load("lib/generator-draft.ts");
+  const draft = readGeneratorDraft("?mode=oc&character=Mira&secondCharacter=Rowan&relationshipKind=romance", {}, "relationship");
+  assert.equal(draft.mode, "relationship");
+  assert.equal(draft.secondCharacter, "Rowan");
+  assert.equal(draft.relationshipKind, "romance");
+  assert.equal(readGeneratorDraft("", draft).mode, "relationship");
+  assert.equal(readGeneratorDraft("", null).mode, "character");
+  const markup = renderToStaticMarkup(React.createElement(GeneratorForm, {
+    ...draft, relationshipPage: true, options: draft,
+  }));
+  for (const label of ["First character", "Second character", "Fandom (optional)", "More options", "Tone", "Scene (optional)"]) {
+    assert.ok(markup.includes(label));
+  }
+  assert.match(markup, /<button type="button" aria-pressed="true"[^>]*>Ship \/ Romance<\/button>/);
+  assert.match(markup, /type="submit"[^>]*>Generate 5 ideas/);
+  assert.equal((markup.match(/required=""/g) ?? []).length, 2);
+});
+
+test("every visible OC question category has two full batches and keeps export and the OC link", () => {
+  const { QUESTIONS, QUESTION_PRESETS, QUESTION_OTHER_CATEGORIES, drawItems } = load("lib/writing-collections.ts");
+  const { CuratedWritingTool } = load("components/CuratedWritingTool.tsx");
+  assert.equal(new Set(QUESTIONS.map(item => item.id)).size, QUESTIONS.length);
+  for (const [category] of [...QUESTION_PRESETS, ...QUESTION_OTHER_CATEGORIES]) {
+    const pool = QUESTIONS.filter(item => item.category === category);
+    const first = drawItems(pool, 5, [], () => 0.5);
+    const second = drawItems(pool, 5, first.map(item => item.id), () => 0.5);
+    assert.equal(first.length, 5);
+    assert.equal(second.length, 5);
+    assert.equal(new Set([...first, ...second].map(item => item.id)).size, 10);
+  }
+  const html = renderToStaticMarkup(React.createElement(CuratedWritingTool, { kind: "questions" }));
+  assert.match(html, /aria-label="More categories"/);
+  assert.match(html, /aria-label="Download text"/);
+  assert.match(html, /href="\/oc-headcanon-generator"/);
+  assert.equal((html.match(/<li\b/g) ?? []).length, 5);
+});
+
+test("generated results offer separate text copying and PNG export", () => {
+  const { ShowcaseSection } = load("components/ShowcaseSection.tsx");
+  const html = renderToStaticMarkup(React.createElement(ShowcaseSection, {
+    result: { id: "sample", characterName: "Mira", content: "She leaves a note." },
+  }));
+  assert.match(html, />Copy text<\/button>/);
+  assert.doesNotMatch(html, /Copy as Image/);
+  assert.match(html, /Save PNG Card/);
 });

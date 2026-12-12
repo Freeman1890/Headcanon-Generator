@@ -107,11 +107,11 @@ export default async function GuidePage({ params }: PageProps) {
 
           <nav aria-label="On this page" className="mt-8 border-b border-slate-200 pb-8 dark:border-slate-800">
             <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">On this page</h2>
-            <ol className="mt-3 space-y-1 text-sm">{guide.sections.map((section, i) => <li key={section.title}><a className="inline-flex min-h-9 items-center text-indigo-600 hover:underline dark:text-indigo-400" href={`#section-${i + 1}`}>{section.title}</a></li>)}</ol>
+            <ol className="mt-3 space-y-1 text-sm">{guide.sections.map((section, i) => <li key={section.title}><a className="inline-flex min-h-9 items-center text-indigo-600 hover:underline dark:text-indigo-400" href={`#${section.id ?? `section-${i + 1}`}`}>{section.title}</a></li>)}</ol>
           </nav>
           <div className="mt-12 space-y-12">
             {guide.sections.map((section, i) => (
-              <section key={section.title} id={`section-${i + 1}`} className="scroll-mt-24">
+              <section key={section.title} id={section.id ?? `section-${i + 1}`} className="scroll-mt-24">
                 <h2 className="text-2xl font-semibold text-slate-900 dark:text-slate-50">
                   {section.title}
                 </h2>
@@ -171,9 +171,10 @@ export default async function GuidePage({ params }: PageProps) {
             <h2 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-slate-50">Questions about this topic</h2>
             <div className="mt-6 space-y-7">
               {guide.faqs.map((faq) => (
-                <section key={faq.q}>
+                <section key={faq.q} id={faq.id} className={faq.id ? "scroll-mt-24" : undefined}>
                   <h3 className="font-semibold text-slate-900 dark:text-slate-50">{faq.q}</h3>
                   <p className="mt-2 leading-relaxed text-slate-600 dark:text-slate-400">{faq.a}</p>
+                  {faq.link && <Link href={faq.link.href} className="mt-2 inline-block text-sm font-medium text-indigo-600 hover:underline dark:text-indigo-400">{faq.link.label}</Link>}
                 </section>
               ))}
             </div>

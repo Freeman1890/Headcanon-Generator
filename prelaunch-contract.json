@@ -131,5 +131,8 @@
     { "path": "/privacy", "indexable": true },
     { "path": "/terms", "indexable": true }
   ],
-  "analytics": [{ "provider": "ga4", "measurement_id": "G-L1SQ5EQQ4Q" }]
+  "analytics": [
+    { "provider": "ga4", "measurement_id": "G-L1SQ5EQQ4Q" },
+    { "provider": "clarity", "measurement_id": "zogx8ovyzp" }
+  ]
 }

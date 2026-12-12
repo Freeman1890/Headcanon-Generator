@@ -17,11 +17,11 @@ export const WRITING_TOOLS = [
   },
   {
     id: 'questions', path: '/oc-questions-generator', title: 'OC Questions Generator', free: true,
-    description: 'Use the free OC questions generator to explore motives, relationships, daily habits, and world details. Pick a category and get five questions for your character.',
-    intro: 'What would your character refuse to borrow? Who gets the honest answer? Start with five questions about the part of your OC you are trying to write.',
+    description: "Draw five free questions about your original character's personality, backstory, or relationships. Copy or download the prompts you want to keep.",
+    intro: 'Start with five questions about the part of your character you want to write.',
     sections: [
       { title: 'Questions that lead to choices', body: 'A favorite color can be useful, but it rarely carries a scene by itself. A question about what the character repairs, avoids, lends, or keeps gives them something to do. Answer with a small event if a personality label feels too broad. You can disagree with the question and still find a good detail.' },
-      { title: 'Build the part you need today', body: 'The question bank is split into daily life, motives, relationships, and the surrounding world. Use daily life for a quiet scene, or motives when a character has a decision to make. There is no complete-profile score. Five considered answers are more useful than filling every category without a story in mind.' },
+      { title: 'Build the part you need today', body: 'Try Personality for a habit someone else would notice, Backstory for a choice your character still thinks about, or Relationships for a detail that matters to two people. More categories includes Daily life, Motives, and World and setting. For a homecoming scene, draw a Backstory question about a place they left, then ask what they would recognize first when they return.' },
       { title: 'Keep the answer in your own voice', body: 'These are selected questions, not AI-written answers about your character. A new batch changes the prompts, not the facts of your OC. Save an answer you like in the worksheet, then test it against another person or a practical obstacle. If the answer does not survive the scene, change it.' },
     ],
     example: 'What do they replace immediately, even when money is tight?\nWho is allowed to interrupt their usual routine?\nWhat small rule would they break for a friend?',

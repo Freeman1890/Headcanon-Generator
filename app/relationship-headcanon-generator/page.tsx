@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { KeywordLandingPage } from "@/components/KeywordLandingPage";
 import { getLocaleAlternates } from "@/lib/locales";
+import { GeneratePage } from "@/components/GeneratePage";
 import { SITE_URL } from "@/lib/site";
 
 const PAGE_PATH = "/relationship-headcanon-generator";
@@ -36,22 +37,22 @@ export const metadata: Metadata = {
 export default function RelationshipHeadcanonGeneratorPage() {
   return (
     <KeywordLandingPage
+      generator={<GeneratePage relationshipPage />}
       config={{
         path: PAGE_PATH,
         title: "Relationship Headcanon Generator",
         eyebrow: "Character dynamics for couples, ships, and friendships",
         intro:
-          "Generate five small interactions for a pair: a favor with an awkward cost, a routine someone breaks, or a disagreement that changes their next move. One successful batch costs one credit.",
+          "Try two free instant ideas for friends, rivals, or a couple. One credit gives you five AI ideas tailored to your pair.",
         note:
           "Use one name in First character and the other in Second character. Add the work's name in Fandom, or leave it blank for an original pair.",
-        inputHint: "More options contains Friendship, Romance / ship, Rivals, Tone, and a Scene field for up to 240 characters.",
         purpose: [
           "A strong pair idea gives both people a choice. If one remembers the other's order, decide whether that attention feels welcome, outdated, or intrusive.",
           "Use the five results to choose a starting interaction. Then give the other person a response that changes what happens next.",
         ],
         steps: [
-          "Choose Relationship and enter one name in First character and the other in Second character.",
-          "Add the fandom if useful. In More options, choose Friendship, Romance / ship, or Rivals; add a short scene to focus the request.",
+          "Enter one name in each field. Choose Friendship, Ship / Romance, or Rivals to set the dynamic.",
+          "Add the fandom if useful. Open More options to set the tone or give the pair a scene.",
           "Generate five ideas for one purchased credit. Keep the interaction that fits, then decide what each character notices or avoids saying.",
         ],
         useCases: [
@@ -78,11 +79,11 @@ export default function RelationshipHeadcanonGeneratorPage() {
         faqs: [
           {
             q: "Is a ship headcanon the same as a relationship headcanon?",
-            a: "A ship usually means a romantic pairing; OTP means a favorite pairing. Relationship headcanons also cover friends and rivals. Choose the relationship type that fits your pair in More options.",
+            a: "A ship usually means a romantic pairing; OTP means a favorite pairing. Relationship headcanons can also cover friends and rivals. For a romantic pair, choose Ship / Romance.",
           },
           {
             q: "Can I enter two characters in the generator?",
-            a: "Yes. Choose Relationship and enter the names in First character and Second character. Two people, a duo, or a couple all use this two-name form. One credit gives five ideas involving both characters, not a complete profile.",
+            a: "Yes. Enter one name in First character and the other in Second character. One credit gives you five ideas that involve both characters.",
           },
           {
             q: "Can I use the result for roleplay?",
@@ -98,14 +99,9 @@ export default function RelationshipHeadcanonGeneratorPage() {
           { href: "/scenario-headcanon-generator", label: "Couple and Pair Scenarios" },
           { href: "/incorrect-quotes-generator", label: "Fictional Dialogue for Two Characters" },
           { href: "/multiple-character-headcanon-generator", label: "Multiple Character Headcanon Generator" },
+          { href: "/writing-prompt-generator", label: "Writing Prompt Generator" },
           { href: "/", label: "Open Headcanon Generator" },
         ],
-        embeddedGenerator: {
-          mode: "relationship",
-          defaultDynamic: "romance",
-          heading: "Try the free relationship & ship headcanon generator right now",
-          subheading: "Enter two character names, choose romance, friendship, or rivals, and roll instant headcanons or download a PNG card with zero login.",
-        },
       }}
     />
   );

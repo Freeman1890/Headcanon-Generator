@@ -40,7 +40,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/terms",
   ].map((path) => ({
     url: `${SITE_URL}${path}`,
-    lastModified: path === "/about" ? "2026-10-24" : SITE_SEO_REFRESH_DATE,
+    ...(path === "/about" ? { lastModified: "2026-10-24" } : {}),
+    ...(path === "/privacy" ? { lastModified: "2026-12-06" } : {}),
     changeFrequency: "yearly" as const,
     priority: 0.3,
   }));
@@ -54,7 +55,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/oc-headcanon-generator",
   ].map((path) => ({
     url: `${SITE_URL}${path}`,
-    lastModified: path === "/relationship-headcanon-generator" ? "2026-10-30" : SITE_SEO_REFRESH_DATE,
+    lastModified: SITE_SEO_REFRESH_DATE,
     changeFrequency: "monthly" as const,
     priority: 0.8,
   }));

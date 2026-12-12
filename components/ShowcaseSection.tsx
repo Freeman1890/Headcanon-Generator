@@ -2,7 +2,7 @@
 
 import { Copy, Download, Lock, Share2, Shuffle, Sparkles } from "lucide-react";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import {
   Card,
   CardContent,
@@ -146,7 +146,7 @@ export function ShowcaseSection({
                   </CardContent>
                   <CardFooter className="flex flex-col gap-2">
                     {onUnlockAi && (
-                      <Button variant="primary" size="sm" className="w-full" onClick={onUnlockAi}>
+                      <Button variant="primary" size="sm" className="h-auto min-h-10 w-full whitespace-normal py-2" onClick={onUnlockAi}>
                         <Sparkles className="h-4 w-4" />
                         Generate 5 Custom AI Ideas · 1 credit
                       </Button>
@@ -210,7 +210,6 @@ function ShowcaseCard({
   onShareUrl: (id: string, url: string) => void;
   copied: boolean;
 }) {
-  const cardRef = useRef<HTMLDivElement>(null);
   const staticExampleUrl = item.shareUrl?.startsWith("/fandom/")
     ? item.shareUrl
     : undefined;
@@ -230,7 +229,6 @@ function ShowcaseCard({
 
   return (
     <Card
-      ref={cardRef}
       className={
         isFeatured
           ? "border-2 border-indigo-200 shadow-lg dark:border-indigo-800"
@@ -267,7 +265,7 @@ function ShowcaseCard({
           onClick={() => onCopyText(item.id, item.content)}
         >
           <Copy className="h-4 w-4" />
-          {copied ? "Copied" : "Copy"}
+          {copied ? "Copied" : "Copy text"}
         </Button>
         <Button
           variant="secondary"

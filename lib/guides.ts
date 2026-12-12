@@ -8,11 +8,13 @@ export interface WritingGuide {
   published: string;
   updated: string;
   sections: {
+    id?: string;
     title: string;
     paragraphs: string[];
     items?: string[];
     steps?: string[];
     example?: { input: string; draft: string; problem: string; revised: string; scene: string[]; reason: string };
+    exampleNote?: string;
     table?: { caption: string; columns: string[]; rows: string[][]; downloadFilename?: string };
     recipes?: InputRecipe[];
     canonBoundary?: { version: string; knownDetail: string; avoid: string; recipe: InputRecipe };
@@ -20,20 +22,20 @@ export interface WritingGuide {
     comparison?: { term: string; meaning: string; example: string }[];
     reference?: { label: string; href: string; note: string };
   }[];
-  faqs: { q: string; a: string }[];
+  faqs: { id?: string; q: string; a: string; link?: { href: string; label: string } }[];
   relatedLinks: { href: string; label: string }[];
 }
 
 export const WRITING_GUIDES: WritingGuide[] = [
   {
     slug: "what-is-a-headcanon",
-    title: "What Is a Headcanon? A Practical Guide for Fan Writing",
+    title: "What Is a Headcanon?",
     description:
-      "Learn what a headcanon is, how it differs from official canon, and how fans use small character ideas in fiction, roleplay, discussion, and scene writing.",
+      "Learn what a headcanon is and how to use one in fanfiction. Follow a short example from an unspoken character motive to a scene.",
     intro:
-      "A headcanon is a personal idea a fan accepts about a character or fictional world even though the source never confirms it. It might explain a habit, fill a quiet gap in the story, or suggest how two characters behave when the plot is not watching.",
+      "A headcanon is a fan's idea about a character or fictional world that the original story doesn't confirm.",
     published: "2026-07-30",
-    updated: "2026-10-24",
+    updated: "2026-11-28",
     sections: [
       {
         title: "Headcanon in plain language",
@@ -48,6 +50,14 @@ export const WRITING_GUIDES: WritingGuide[] = [
         },
       },
       {
+        id: "headcanon-in-fanfiction",
+        title: "What is a headcanon in fanfiction?",
+        paragraphs: ["In fanfiction, a headcanon can give a character a motive, habit, or memory the original story leaves open."],
+        exampleNote: "The book shows Mira leaving early. You imagine she hates goodbyes. In your fic, she leaves Rowan a note instead of waking him.",
+        links: [{ href: "/guides/how-to-write-a-character-headcanon", label: "See how to write a character headcanon" }],
+      },
+      {
+        id: "section-2",
         title: "Why fans make headcanons",
         paragraphs: [
           "Fans use headcanons to explore moments a story leaves open. Sometimes that is deliberate, and sometimes a series simply has no reason to show what a character does on an ordinary afternoon.",
@@ -61,6 +71,7 @@ export const WRITING_GUIDES: WritingGuide[] = [
         ],
       },
       {
+        id: "section-3",
         title: "How to share one clearly",
         paragraphs: [
           "Present a headcanon as your interpretation, not as a fact everyone missed. Phrases such as “I like to imagine” or “my headcanon is” make the boundary clear without weakening the idea.",
@@ -74,7 +85,8 @@ export const WRITING_GUIDES: WritingGuide[] = [
       { q: "What kinds of headcanons can I write?", a: "You can explore daily habits, relationships, motivations, or life between established events. Choose one detail and make clear which part is your interpretation. A complete invented biography or a changed major event may be better described as an AU." },
       {
         q: "Can a headcanon contradict canon?",
-        a: "It can, but fans often call that an alternate universe or canon-divergent idea when the contradiction changes an established event or relationship.",
+        a: "Yes. Changing an event the original story establishes is usually called canon divergence.",
+        link: { href: "/guides/headcanon-vs-canon#can-headcanons-go-against-canon", label: "See how canon divergence works" },
       },
       {
         q: "Does a popular headcanon become canon?",
@@ -91,30 +103,28 @@ export const WRITING_GUIDES: WritingGuide[] = [
   },
   {
     slug: "headcanon-vs-canon",
-    title: "Headcanon vs. Canon: Differences, Fanon, and Examples",
+    title: "Headcanon vs. Canon: What's the Difference?",
     description:
       "Compare headcanon and canon, see where fanon and canon divergence fit, and label character ideas clearly when writing fanfiction or discussing a fandom.",
     intro:
-      "Canon describes information established by the original work or an authorized source. Headcanon describes a fan's personal interpretation. The difference is not about whether an idea is good. It is about where the idea comes from and how confidently it can be treated as part of the source.",
+      "Canon is what the original story establishes. A headcanon is an idea a fan adds.",
     published: "2026-07-30",
-    updated: "2026-10-24",
+    updated: "2026-11-28",
     sections: [
       {
-        title: "A quick comparison",
+        title: "One character, three ways to read the story",
         paragraphs: [
-          "Canon comes from the source; a headcanon comes from a fan's interpretation. Fanon is an unofficial idea that spreads through a fan community. The invented examples below show how the labels differ.",
-          "A headcanon can be well supported. It may explain body language, repeated choices, or a gap between two episodes. Evidence makes an interpretation persuasive, but it does not change its status.",
+          "The same scene can have an official detail, a personal interpretation, and a reading that catches on among fans. Here's how they differ for Mira, an invented character.",
         ],
         comparison: [
-          { term: "Canon", meaning: "A detail established by the source being discussed.", example: "A novel states that a character hates rain." },
-          { term: "Headcanon", meaning: "A fan's personal interpretation that the source does not confirm.", example: "You imagine that character keeps an umbrella by every door." },
-          { term: "Fanon", meaning: "An unofficial idea shared widely within a fan community.", example: "Other fans adopt the umbrella habit in their own stories." },
-          { term: "Canon divergence", meaning: "A fan story deliberately changes an established event.", example: "You rewrite a storm scene so the character stays instead of leaving." },
+          { term: "Canon", meaning: "A detail the original story establishes.", example: "Mira catches the early train in the book." },
+          { term: "Headcanon", meaning: "One fan's interpretation.", example: "You imagine she leaves early to avoid goodbyes." },
+          { term: "Fanon", meaning: "An unofficial idea many fans share.", example: "Many fans imagine she goes to watch the sunrise." },
         ],
         reference: {
           label: "Merriam-Webster: Words We're Watching: Headcanon",
           href: "https://www.merriam-webster.com/wordplay/words-were-watching-headcanon-fanon",
-          note: "Merriam-Webster discusses canon, headcanon, and fanon in fandom usage. The umbrella comparison is an original illustration, not a quotation from that article.",
+          note: "Merriam-Webster explains how fandoms use canon, headcanon, and fanon. The train scene above is our own example.",
         },
       },
       {
@@ -133,6 +143,11 @@ export const WRITING_GUIDES: WritingGuide[] = [
       },
     ],
     faqs: [
+      {
+        id: "can-headcanons-go-against-canon",
+        q: "Can headcanons go against canon?",
+        a: "Yes. If the book shows Mira catching the early train and your fic has her miss it, you've changed an event the story establishes. In fanfiction, that's usually called canon divergence. Giving her a reason for catching the train adds a detail without changing the event.",
+      },
       {
         q: "Is fanon the same as headcanon?",
         a: "Not exactly. A headcanon can belong to one person. Fanon is a shared fan idea that has become common, even though it is still unofficial.",
