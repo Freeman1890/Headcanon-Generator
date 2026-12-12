@@ -33,7 +33,7 @@ function mount(saved = null, pathname = "/", storageBlocked = false, legacy = nu
     exports: testModule.exports,
     Event,
     require(name) {
-      if (name === "@/lib/measurement") return { measure() {}, pendingCheckout: () => null };
+      if (name === "@/lib/measurement") return { measure() {}, initializeMeasurement() { events.push("ga-init"); } };
       if (name === "react") {
         return {
           useState: () => [state, (value) => { state = value; }],
@@ -93,17 +93,16 @@ test("new or invalid consent keeps the choice visible without loading analytics"
   }
 });
 
-test("allowing analytics saves consent and renders one loader and one initializer", () => {
+test("allowing analytics saves consent and initializes GA once and renders one loader", () => {
   const app = mount();
   elements(app.render(), (node) => node.type === "button" && node.props.children === "Allow analytics")[0].props.onClick();
   assert.equal(app.storage.get(consentKey), "accepted");
   assert.equal(dialogs(app.render()).length, 0);
   const tags = scripts(app.render());
-  assert.equal(tags.length, 2);
+  assert.equal(tags.length, 1);
   assert.equal(tags.filter((tag) => tag.props.src?.includes("G-L1SQ5EQQ4Q")).length, 1);
-  assert.equal(tags.filter((tag) => tag.props.id === "gtag-init").length, 1);
   app.activate();
-  assert.deepEqual(app.events, [CLARITY_ACTIVATE_EVENT]);
+  assert.deepEqual(app.events, ["ga-init", CLARITY_ACTIVATE_EVENT]);
 });
 
 test("declining analytics saves the choice and keeps scripts disabled", () => {
@@ -120,7 +119,7 @@ test("returning visitors retain their accepted or declined choice", () => {
   for (const saved of ["accepted", "declined"]) {
     const app = mount(saved);
     assert.equal(dialogs(app.render()).length, 0);
-    assert.equal(scripts(app.render()).length, saved === "accepted" ? 2 : 0);
+    assert.equal(scripts(app.render()).length, saved === "accepted" ? 1 : 0);
   }
 });
 
@@ -129,7 +128,7 @@ test("blocked storage leaves a usable prompt and allows a page-local choice", ()
   assert.equal(dialogs(app.render()).length, 1);
   elements(app.render(), (node) => node.type === "button" && node.props.children === "Allow analytics")[0].props.onClick();
   assert.equal(dialogs(app.render()).length, 0);
-  assert.equal(scripts(app.render()).length, 2);
+  assert.equal(scripts(app.render()).length, 1);
 });
 
 test("share pages do not show a prompt or load analytics", () => {

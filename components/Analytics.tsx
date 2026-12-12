@@ -1,5 +1,5 @@
 "use client";
-import { measure } from "@/lib/measurement";
+import { initializeMeasurement, measure } from "@/lib/measurement";
 
 import Script from "next/script";
 import Link from "next/link";
@@ -35,6 +35,7 @@ export function Analytics() {
 
   useEffect(() => {
     if (consent === "accepted" && !isSharePage) {
+      initializeMeasurement();
       window.dispatchEvent(new Event(CLARITY_ACTIVATE_EVENT));
     }
   }, [consent, isSharePage]);
@@ -69,27 +70,12 @@ export function Analytics() {
   return (
     <>
       {consent === "accepted" && (
-        <>
-          <Script
-            async
-            referrerPolicy="no-referrer"
-            src="https://www.googletagmanager.com/gtag/js?id=G-L1SQ5EQQ4Q"
-            strategy="lazyOnload"
-          />
-          <Script id="gtag-init" strategy="lazyOnload">
-            {`
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', 'G-L1SQ5EQQ4Q', {
-                page_location: location.origin + location.pathname,
-                page_referrer: document.referrer ? new URL(document.referrer).origin : '',
-                allow_google_signals: false,
-                allow_ad_personalization_signals: false
-              });
-            `}
-          </Script>
-        </>
+        <Script
+          async
+          referrerPolicy="no-referrer"
+          src="https://www.googletagmanager.com/gtag/js?id=G-L1SQ5EQQ4Q"
+          strategy="lazyOnload"
+        />
       )}
 
       {consent === null && (

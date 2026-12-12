@@ -13,7 +13,7 @@ function mount() {
   const window = {localStorage: storage, location, dataLayer:[]};
   const document = {referrer:'https://example.org/foo?email=PrivateName',documentElement:{lang:'es'}};
   vm.runInNewContext(src,{exports:api,location,window,document,localStorage:storage,sessionStorage:storage,URL});
-  return {api,location,events:window.dataLayer,allow:v=>storage.setItem('headcanon-analytics-consent-v2',v)};
+  return {api,location,commands:window.dataLayer, events:window.dataLayer,allow:v=>storage.setItem('headcanon-analytics-consent-v2',v)};
 }
 const orderId='121301b7-b5aa-48fa-8fd6-8b87770a3869';
 const transactionId='d130896d-8a9b-40a3-8ea1-f7760ed2813b';
@@ -23,9 +23,9 @@ test('analytics honors consent and excludes input, referrer query and private sh
   api.measure('generator_view');allow('declined');api.measure('png_export');
   allow('accepted');api.measure('free_generate_success');
   location.pathname='/share/private';api.measure('ai_generate_success');
-  assert.equal(events.length,1);
-  assert.equal(events[0][1],'free_generate_success');
-  assert.equal(events[0][2].page_location,'https://headcanongenerator.run/es');
+  assert.deepEqual(events.map(x=>x[0]),['js','config','event']);
+  assert.equal(events[2][1],'free_generate_success');
+  assert.equal(events[2][2].page_location,'https://headcanongenerator.run/es');
   assert.ok(!JSON.stringify(events).includes('PrivateName'));
 });
 test('balance, return query and mismatched proof never report revenue; grant and purchase each fire once',()=>{
@@ -36,9 +36,9 @@ test('balance, return query and mismatched proof never report revenue; grant and
   assert.equal(events.length,0);
   assert.equal(api.confirmCheckout(proof),true);
   api.confirmCheckout(proof);api.rememberCheckout(orderId);api.confirmCheckout(proof);
-  assert.deepEqual(events.map(x=>x[1]),['purchase','credits_granted']);
-  assert.equal(events[0][2].value,9.9);
-  assert.equal(events[0][2].transaction_id,transactionId);
+  assert.deepEqual(events.filter(x=>x[0]==='event').map(x=>x[1]),['purchase','credits_granted']);
+  assert.equal(events[2][2].value,9.9);
+  assert.equal(events[2][2].transaction_id,transactionId);
 });
 test('both checkout and return require consent',()=>{
   for(const granted of [true,false]){
@@ -47,4 +47,20 @@ test('both checkout and return require consent',()=>{
     allow(granted?'declined':'accepted');api.confirmCheckout(proof);
     assert.equal(events.length,0);
   }
+});
+
+test('first visible generator is configured before its event even when the tag loads late',()=>{
+  const {api,commands,allow}=mount();
+  assert.equal(api.initializeMeasurement(),false);
+  assert.equal(commands.length,0);
+  allow('accepted');
+  api.measure('generator_view');
+  api.initializeMeasurement();
+  api.measure('free_generate_success');
+  assert.deepEqual(commands.map(c=>c[0]),['js','config','event','event']);
+  assert.equal(commands[1][1],'G-L1SQ5EQQ4Q');
+  assert.equal(commands[2][1],'generator_view');
+  assert.equal(commands[3][1],'free_generate_success');
+  assert.equal(commands[1][2].page_location,'https://headcanongenerator.run/es');
+  assert.ok(!JSON.stringify(commands).includes('PrivateName'));
 });

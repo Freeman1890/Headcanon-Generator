@@ -1,7 +1,7 @@
 // Only fixed event names and catalog data may cross the analytics boundary.
 type Action = "generator_view" | "free_generate_success" | "png_export" | "login" | "begin_checkout" | "ai_generate_success";
 type Fields = Record<string, string | number | {item_id:string; price:number; quantity:number}[]>;
-type Queue = Window & { dataLayer?: IArguments[] };
+type Queue = Window & { dataLayer?: IArguments[]; headcanonGaReady?: boolean };
 const item = { item_id: "pack", price: 9.90, quantity: 1 };
 
 export function allowsMeasurement() {
@@ -12,20 +12,41 @@ export function allowsMeasurement() {
   } catch { return false; }
 }
 
-function enqueue(name: Action | "purchase" | "credits_granted", fields: Fields = {}) {
-  if (!allowsMeasurement()) return;
+function push(...args: unknown[]) {
+  void args;
+  const queue = (window as Queue).dataLayer ??= [];
+  // eslint-disable-next-line prefer-rest-params -- the Google tag consumes Arguments objects.
+  queue.push(arguments);
+}
+
+function safePage() {
+  return {
+    page_location: location.origin + location.pathname,
+    page_referrer: document.referrer ? new URL(document.referrer).origin : "",
+  };
+}
+
+// A visible form or a verified receipt may arrive before the lazy loader.
+export function initializeMeasurement() {
+  if (!allowsMeasurement()) return false;
   try {
     const w = window as Queue;
-    const queue = w.dataLayer ??= [];
-    // The Google tag consumes the arguments object, including while loading.
-    function push(...args: unknown[]) {
-      void args;
-      // eslint-disable-next-line prefer-rest-params -- gtag expects an Arguments object, not an Array.
-      queue.push(arguments);
+    if (!w.headcanonGaReady) {
+      const page = safePage();
+      push("js", new Date());
+      push("config", "G-L1SQ5EQQ4Q", {
+        ...page, allow_google_signals: false, allow_ad_personalization_signals: false,
+      });
+      w.headcanonGaReady = true;
     }
-    push("event", name, { ...fields, page_location: location.origin + location.pathname,
-      page_referrer: document.referrer ? new URL(document.referrer).origin : "",
-      language: document.documentElement.lang || "en" });
+    return true;
+  } catch { return false; }
+}
+
+function enqueue(name: Action | "purchase" | "credits_granted", fields: Fields = {}) {
+  if (!initializeMeasurement()) return;
+  try {
+    push("event", name, { ...fields, ...safePage(), language: document.documentElement.lang || "en" });
   } catch { /* Analytics must never interfere with the tool or checkout. */ }
 }
 
