@@ -1,4 +1,5 @@
 export type AccountState = {
+  receipt?: import("./measurement").PackReceipt;
   user: { id: string; email: string; name: string } | null;
   balance: number; reserved: number; csrfToken?: string;
   capabilities: { email: boolean; generation: boolean; payments: boolean; google?: boolean };

@@ -1,4 +1,5 @@
 "use client";
+import { measure } from "@/lib/measurement";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { X } from "lucide-react";
@@ -59,7 +60,10 @@ export function SignInDialog({ mode, setMode, account, onSignedIn }: {
     window.history.replaceState(null, "", url.pathname + url.search + url.hash);
     const saved = sessionStorage.getItem("headcanon-google-pending");
     sessionStorage.removeItem("headcanon-google-pending");
-    if (result === "google-success") return;
+    if (result === "google-success") {
+      if (saved) sessionStorage.setItem("headcanon-returned-google", "yes");
+      return;
+    }
     queueMicrotask(() => {
       let pending: { email?: string; mode?: Mode } = {};
       try { if (saved) pending = JSON.parse(saved) || {}; } catch { /* An old draft can be discarded. */ }
@@ -89,6 +93,7 @@ export function SignInDialog({ mode, setMode, account, onSignedIn }: {
       void commerceRequest<AccountState>("/api/state").then(state => {
         if (active && state.user?.email === email.trim().toLowerCase()) {
           onSignedIn(state);
+          measure("login", "email_link");
           setCode("");
           setSent(false);
           setLinkSent(false);
@@ -149,6 +154,7 @@ export function SignInDialog({ mode, setMode, account, onSignedIn }: {
       } else {
         const result = await post<AccountState>("/api/auth/verify", { email: emailValue, code });
         onSignedIn(result);
+        if (!connect && result.user) measure("login", "email_code");
         if (connect) { resetCode(); setVerifyingConnection(false); }
         else dismiss();
       }

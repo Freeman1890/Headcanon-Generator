@@ -1,3 +1,4 @@
+import { confirmedPack } from './pack-receipt';
 import { getDb } from './db';
 import { getSession, publicUser, reservedAmount } from './auth';
 import { currentExecution } from './execution-context';
@@ -13,5 +14,15 @@ export function stateFor(userId: string | null, csrfToken?: string) {
 
 export function accountState(request: Request) {
   const session = getSession(request);
-  return stateFor(session?.userId ?? null, session?.csrfToken);
+  const state = stateFor(session?.userId ?? null, session?.csrfToken);
+  const orderId = request.headers.get('x-headcanon-order');
+  if (!session || !orderId) return state;
+  // A missing receipt must not interrupt account access on older databases.
+  try {
+    const receipt = confirmedPack(getDb(), session.userId, orderId);
+    return receipt ? { ...state, receipt } : state;
+  } catch {
+    console.warn('Order confirmation temporarily unavailable');
+    return state;
+  }
 }

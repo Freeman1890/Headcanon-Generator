@@ -7,6 +7,15 @@ export const metadata: Metadata = {
   title: "Privacy Policy | Headcanon Generator Data Practices",
   description:
     "Read how Headcanon Generator handles analytics, generated prompts, share links, cookies, browser data, and third-party services, plus your privacy choices.",
+  openGraph: {
+    title: "Privacy Policy | Headcanon Generator Data Practices",
+    description: "Read how Headcanon Generator handles analytics, generated prompts, share links, cookies, browser data, and third-party services, plus your privacy choices.",
+    url: `${SITE_URL}/privacy`,
+    type: "website",
+    siteName: "Headcanon Generator",
+    images: [`${SITE_URL}/web-app-manifest-512x512.png`],
+  },
+  twitter: { card: "summary", title: "Privacy Policy | Headcanon Generator Data Practices", description: "Read how Headcanon Generator handles analytics, generated prompts, share links, cookies, browser data, and third-party services, plus your privacy choices.", images: [`${SITE_URL}/web-app-manifest-512x512.png`] },
   alternates: {
     canonical: `${SITE_URL}/privacy`,
   },
@@ -17,7 +26,7 @@ export default function PrivacyPage() {
     <InfoPage
       title="Privacy policy"
       intro="This policy explains what Headcanon Generator handles when you visit the site or use the generator."
-      updated="December 6, 2026"
+      updated="December 13, 2026"
       sections={[
         {
           title: "What the site does",
@@ -56,7 +65,7 @@ export default function PrivacyPage() {
               .
             </span>,
             <span key="analytics">
-              Google Analytics 4 may process page views and device or browser information after you allow analytics. See Google&apos;s{" "}
+              After you allow analytics, Google Analytics 4 may process page views, browser or device information, and events such as using a generator, exporting a card, signing in, opening checkout and confirming a credit purchase. Purchase events use an order reference, currency and amount. These events exclude your email, prompts and generated text. See Google&apos;s{" "}
               <a
                 href="https://support.google.com/analytics/answer/6004245"
                 target="_blank"

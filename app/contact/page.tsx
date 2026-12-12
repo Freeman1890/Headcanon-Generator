@@ -6,6 +6,15 @@ export const metadata: Metadata = {
   title: "Contact Headcanon Generator | Questions and Feedback",
   description:
     "Contact Headcanon Generator to report bugs, ask questions, request content removal, or raise a privacy concern. Include the page URL and a short issue summary.",
+  openGraph: {
+    title: "Contact Headcanon Generator | Questions and Feedback",
+    description: "Contact Headcanon Generator to report bugs, ask questions, request content removal, or raise a privacy concern. Include the page URL and a short issue summary.",
+    url: `${SITE_URL}/contact`,
+    type: "website",
+    siteName: "Headcanon Generator",
+    images: [`${SITE_URL}/web-app-manifest-512x512.png`],
+  },
+  twitter: { card: "summary", title: "Contact Headcanon Generator | Questions and Feedback", description: "Contact Headcanon Generator to report bugs, ask questions, request content removal, or raise a privacy concern. Include the page URL and a short issue summary.", images: [`${SITE_URL}/web-app-manifest-512x512.png`] },
   alternates: {
     canonical: `${SITE_URL}/contact`,
   },

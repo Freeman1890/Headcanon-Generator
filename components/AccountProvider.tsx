@@ -1,4 +1,5 @@
 "use client";
+import { measure, pendingCheckout, rememberCheckout, confirmCheckout } from "@/lib/measurement";
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { Coins, Link2, LogIn, LogOut } from "lucide-react";
 import { commerceRequest, type AccountState } from "@/lib/commerce";
@@ -11,17 +12,32 @@ export function useAccount() {
   if (!value) throw new Error("AccountProvider is missing.");
   return value;
 }
+async function readAccount() {
+  const pending = pendingCheckout();
+  const state = await commerceRequest<AccountState>("/api/state", pending ? {
+    headers: { "x-headcanon-order": pending.orderId },
+  } : {});
+  if (state.user && state.receipt) confirmCheckout(state.receipt);
+  return state;
+}
 export function AccountProvider({ children }: { children: React.ReactNode }) {
   const [account, setAccount] = useState<AccountState | null>(null);
   const [dialog, setDialog] = useState<"login" | "connect" | null>(null);
   const checkoutKey = useRef<string | null>(null);
   const refresh = useCallback(async () => {
-    const state = await commerceRequest<AccountState>("/api/state");
+    const state = await readAccount();
     setAccount(state); return state;
   }, []);
   useEffect(() => {
     let active = true;
-    void commerceRequest<AccountState>("/api/state").then(state => { if (active) setAccount(state); }).catch(() => {});
+    void readAccount().then(state => {
+      if (!active) return;
+      setAccount(state);
+      if (sessionStorage.getItem("headcanon-returned-google") === "yes") {
+        sessionStorage.removeItem("headcanon-returned-google");
+        if (state.user) measure("login", "google");
+      }
+    }).catch(() => {});
     return () => { active = false; };
   }, []);
   useEffect(() => {
@@ -30,7 +46,7 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
     const timer = window.setInterval(() => {
       attempts += 1;
       void refresh().then(state => {
-        if (state.user && state.balance > 0) {
+        if (state.user && !pendingCheckout()) {
           window.clearInterval(timer);
           const url = new URL(window.location.href); url.searchParams.delete("payment");
           window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
@@ -47,13 +63,17 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
     if (!current.capabilities.payments) throw new Error("Purchases are temporarily unavailable. Please try again later.");
     if (!current.user) { openLogin(); return; }
     const idempotencyKey = checkoutKey.current ??= crypto.randomUUID();
-    const result = await commerceRequest<{ checkoutUrl: string | null }>("/api/checkout", {
+    const result = await commerceRequest<{ checkoutUrl: string | null; localOrderId: string; mode: string }>("/api/checkout", {
       method: "POST", headers: { "Content-Type": "application/json", "x-csrf-token": current.csrfToken || "" },
       body: JSON.stringify({ product: "pack", idempotencyKey }),
     });
     if (!result.checkoutUrl) { checkoutKey.current = null; throw new Error("Checkout could not be opened. No payment has been confirmed."); }
     const url = new URL(result.checkoutUrl);
     if (url.protocol !== "https:" || !(url.hostname === "waffo.ai" || url.hostname.endsWith(".waffo.ai"))) throw new Error("The payment address could not be verified.");
+    if (result.mode === "live") {
+      rememberCheckout(result.localOrderId);
+      measure("begin_checkout");
+    }
     window.location.assign(url.toString());
   }, [refresh, openLogin]);
   return <AccountContext.Provider value={{ account, refresh, openLogin, openGoogleConnection, buy }}>
@@ -61,11 +81,11 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
     <SignInDialog mode={dialog} setMode={setDialog} account={account} onSignedIn={setAccount} />
   </AccountContext.Provider>;
 }
-export function AccountMenu({ loginLabel = "Sign in", logoutLabel = "Sign out" }: { loginLabel?: string; logoutLabel?: string }) {
+export function AccountMenu({ loginLabel = "Sign in", logoutLabel = "Sign out", purchaseNote }: { loginLabel?: string; logoutLabel?: string; purchaseNote?: string }) {
   const { account, refresh, openLogin, openGoogleConnection, buy } = useAccount();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const purchase = async () => { setBusy(true); setError(""); try { await buy(); } catch (cause) { setError(cause instanceof Error ? cause.message : "Checkout is unavailable."); } finally { setBusy(false); } };
+  const purchase = async () => { if (purchaseNote && !window.confirm(purchaseNote)) return; setBusy(true); setError(""); try { await buy(); } catch (cause) { setError(cause instanceof Error ? cause.message : "Checkout is unavailable."); } finally { setBusy(false); } };
   const signOut = async () => {
     setError("");
     try { await commerceRequest("/api/auth/logout", { method: "POST", headers: { "x-csrf-token": account?.csrfToken || "" } }); await refresh(); }

@@ -28,7 +28,7 @@ export const PT_BUNDLE: LocaleBundle = {
     secondPlaceholder: "Ex. Geto Suguru",
     fandomPlaceholder: "Ex. Jujutsu Kaisen, Ordem Paranormal",
     rollButton: "Gerar 2 headcanons grátis",
-    aiUpsellButton: "Gerar 5 ideias com IA · 1 crédito",
+    aiUpsellButton: "5 ideias com IA em inglês · 1 crédito",
     ideaPrefix: "Ideia grátis",
     copyLabel: "Copiar",
     copiedLabel: "Copiado",
@@ -39,7 +39,7 @@ export const PT_BUNDLE: LocaleBundle = {
       "Diálogo curto alinhado à voz do personagem",
       "Virada leve ou dramática pronta para sua fanfic",
     ],
-    lockedCta: "Desbloquear 5 ideias com IA",
+    lockedCta: "Gerar 5 ideias em inglês com IA",
     toolsSectionTitle: "Geradores grátis em português",
     toolsSectionSubtitle:
       "Escolha uma ferramenta dedicada para ships, casais, OCs, fluff, angst ou universos alternativos (AU).",

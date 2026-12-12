@@ -1,4 +1,5 @@
 "use client";
+import { measure } from "@/lib/measurement";
 import { useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Shuffle } from 'lucide-react';
@@ -19,6 +20,7 @@ export function CuratedWritingTool({ kind }: { kind: 'questions' | 'trope' }) {
     if (value === category) return;
     setCategory(value);
     setItems(draw(value));
+    measure("free_generate_success");
   };
   const batchText = items.map((item, index) => `${index + 1}. ${'title' in item ? `${item.title}: ` : ''}${item.text}`).join('\n\n');
   return <div id="writing-tool" className="space-y-6">
@@ -36,7 +38,7 @@ export function CuratedWritingTool({ kind }: { kind: 'questions' | 'trope' }) {
           {QUESTION_OTHER_CATEGORIES.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
         </select>
       </> : <label className="min-w-0 flex-1 text-sm font-medium"><span className="mb-2 block">Trope category</span><select value={category} onChange={event => { setCategory(event.target.value); setItems([]); }} className="min-h-11 w-full rounded-md border border-slate-300 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-900"><option value="any">All categories</option>{tropeCategories.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>}
-      <Button type="button" variant="primary" className="min-h-11 whitespace-normal" onClick={() => setItems(draw(category, items.map(item => item.id)))}><Shuffle aria-hidden="true" className="h-4 w-4 shrink-0" />{kind === 'questions' ? 'Draw 5 questions' : 'Draw 5 tropes'}</Button>
+      <Button type="button" variant="primary" className="min-h-11 whitespace-normal" onClick={() => { setItems(draw(category, items.map(item => item.id))); measure("free_generate_success"); }}><Shuffle aria-hidden="true" className="h-4 w-4 shrink-0" />{kind === 'questions' ? 'Draw 5 questions' : 'Draw 5 tropes'}</Button>
     </div>
     <div className="flex flex-wrap items-center justify-between gap-3"><p role="status" className="text-sm text-slate-500">{kind === 'questions' ? `${categoryLabel} · ${items.length} questions` : items.length ? `${items.length} selections from the free curated collection` : 'No selections in this category yet.'}</p><WritingActions text={batchText} download filename={`${kind}.txt`} /></div>
     <ol aria-label={kind === 'questions' ? 'Selected questions' : 'Selected tropes'} className="divide-y divide-slate-200 border-y border-slate-200 dark:divide-slate-800 dark:border-slate-800">

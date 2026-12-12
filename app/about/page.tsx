@@ -6,6 +6,15 @@ export const metadata: Metadata = {
   title: "About Headcanon Generator | Site and Writing Tools",
   description:
     "Learn how Headcanon Generator creates character details, how its examples work, and how the site handles fandom names, ownership, site feedback, and requests.",
+  openGraph: {
+    title: "About Headcanon Generator | Site and Writing Tools",
+    description: "Learn how Headcanon Generator creates character details, how its examples work, and how the site handles fandom names, ownership, site feedback, and requests.",
+    url: `${SITE_URL}/about`,
+    type: "website",
+    siteName: "Headcanon Generator",
+    images: [`${SITE_URL}/web-app-manifest-512x512.png`],
+  },
+  twitter: { card: "summary", title: "About Headcanon Generator | Site and Writing Tools", description: "Learn how Headcanon Generator creates character details, how its examples work, and how the site handles fandom names, ownership, site feedback, and requests.", images: [`${SITE_URL}/web-app-manifest-512x512.png`] },
   alternates: {
     canonical: `${SITE_URL}/about`,
   },
@@ -16,13 +25,22 @@ export default function AboutPage() {
     <InfoPage
       title="About Headcanon Generator"
       intro="Headcanon Generator is a writing tool for small character details, scene starters, and fanfiction notes."
-      updated="October 24, 2026"
+      updated="December 13, 2026"
       sections={[
         {
           title: "What you can do here",
           paragraphs: [
             "Enter a character and, if useful, the fandom they come from. One purchased credit returns five short ideas. You can keep a detail, rewrite it, or use it to start a scene. The worksheet, OC question bank, and trope randomizer are free and do not call an AI model.",
             "The site also includes a small set of fixed examples. Each example has extra prompts, scene ideas, writer notes, and questions that help turn one detail into a usable piece of writing.",
+          ],
+        },
+        {
+          id: "methodology",
+          title: "How the generators work",
+          paragraphs: [
+            "Free instant rolls fill writing templates in your browser. Change the names, choose a different mood or roll again to try another idea. A roll can repeat a pattern when the pool is small.",
+            "Paid AI generation sends your inputs to DeepSeek V4.1 Flash for a new batch of five ideas in English. A successful batch uses one credit. The saved examples are separate from live results, and their original model is unverified.",
+            "Treat a generated detail as a writing prompt. Check names and story facts against the original work before presenting them as canon. If you spot an error in an example, send the page address and the correction through Contact.",
           ],
         },
         {

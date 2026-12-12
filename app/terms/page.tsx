@@ -6,6 +6,15 @@ export const metadata: Metadata = {
   title: "Terms of Use for Headcanon Generator | Usage Rules",
   description:
     "Read the rules for using Headcanon Generator, including generated writing, copyright limits, acceptable use, service changes, and your responsibilities.",
+  openGraph: {
+    title: "Terms of Use for Headcanon Generator | Usage Rules",
+    description: "Read the rules for using Headcanon Generator, including generated writing, copyright limits, acceptable use, service changes, and your responsibilities.",
+    url: `${SITE_URL}/terms`,
+    type: "website",
+    siteName: "Headcanon Generator",
+    images: [`${SITE_URL}/web-app-manifest-512x512.png`],
+  },
+  twitter: { card: "summary", title: "Terms of Use for Headcanon Generator | Usage Rules", description: "Read the rules for using Headcanon Generator, including generated writing, copyright limits, acceptable use, service changes, and your responsibilities.", images: [`${SITE_URL}/web-app-manifest-512x512.png`] },
   alternates: {
     canonical: `${SITE_URL}/terms`,
   },

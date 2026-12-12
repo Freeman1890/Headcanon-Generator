@@ -100,7 +100,7 @@ function LocaleLanguageBar({
         const b = getLocaleBundle(loc);
         const active = loc === currentLocale;
         return (
-          <Link
+          <Link prefetch={false}
             key={loc}
             href={getLocalePath(loc, slug)}
             aria-current={active ? "page" : undefined}
@@ -209,7 +209,7 @@ export function LocaleHomePage({ locale }: { locale: SupportedLocale }) {
                       {tool.eyebrow}
                     </p>
                     <h3 className="mt-1 text-lg font-semibold text-slate-900 dark:text-slate-50">
-                      <Link href={getLocalePath(locale, tool.slug)} className="hover:text-indigo-600 dark:hover:text-indigo-400">
+                      <Link prefetch={false} href={getLocalePath(locale, tool.slug)} className="hover:text-indigo-600 dark:hover:text-indigo-400">
                         {tool.title}
                       </Link>
                     </h3>
@@ -217,7 +217,7 @@ export function LocaleHomePage({ locale }: { locale: SupportedLocale }) {
                       {tool.intro}
                     </p>
                   </div>
-                  <Link
+                  <Link prefetch={false}
                     href={getLocalePath(locale, tool.slug)}
                     className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-indigo-600 hover:underline dark:text-indigo-400"
                   >
@@ -331,7 +331,7 @@ export function LocaleToolPage({
         <section className="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
           <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
             <nav className="mb-5 text-sm text-slate-500" aria-label="Breadcrumb">
-              <Link href={getLocalePath(locale)} className="hover:text-indigo-600 hover:underline">
+              <Link prefetch={false} href={getLocalePath(locale)} className="hover:text-indigo-600 hover:underline">
                 {bundle.ui.homeLabel}
               </Link>
               <span aria-hidden="true"> / </span>
@@ -401,7 +401,7 @@ export function LocaleToolPage({
             </h2>
             <div className="mt-4 flex flex-wrap gap-x-6 gap-y-3 text-sm">
               {otherTools.map((item) => (
-                <Link
+                <Link prefetch={false}
                   key={item.slug}
                   href={getLocalePath(locale, item.slug)}
                   className="inline-flex items-center gap-1.5 font-medium text-indigo-600 hover:underline dark:text-indigo-400"

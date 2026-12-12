@@ -19,7 +19,7 @@ const SITE_SEO_REFRESH_DATE = "2026-12-12";
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = [
     {
-      url: `${SITE_URL}/`,
+      url: SITE_URL,
       lastModified: SITE_SEO_REFRESH_DATE,
       changeFrequency: "weekly",
       priority: 1,
@@ -40,8 +40,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/terms",
   ].map((path) => ({
     url: `${SITE_URL}${path}`,
-    ...(path === "/about" ? { lastModified: "2026-10-24" } : {}),
-    ...(path === "/privacy" ? { lastModified: "2026-12-06" } : {}),
+    ...(["/about", "/privacy", "/pricing"].includes(path) ? { lastModified: "2026-12-13" } : {}),
     changeFrequency: "yearly" as const,
     priority: 0.3,
   }));

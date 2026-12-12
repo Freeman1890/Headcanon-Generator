@@ -14,7 +14,9 @@ export const metadata: Metadata = {
   alternates: {
     canonical: `${SITE_URL}${PAGE_PATH}`,
   },
+  twitter: { card: "summary", title: "Multiple Character Headcanon Generator for Pair Ideas", description: "Generate five shared habits or interactions for a pair of characters. Use separate name fields and an optional scene; the current form supports two characters.", images: [`${SITE_URL}/web-app-manifest-512x512.png`] },
   openGraph: {
+    images: [{ url: `${SITE_URL}/web-app-manifest-512x512.png`, width: 512, height: 512, alt: "Headcanon Generator" }],
     title: "Multiple Character Headcanon Generator for Pair Ideas",
     description:
       "Find a shared habit, disagreement, or scene idea for two characters. Enter each name separately and choose a relationship or scene.",

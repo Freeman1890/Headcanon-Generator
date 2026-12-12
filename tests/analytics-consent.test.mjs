@@ -33,6 +33,7 @@ function mount(saved = null, pathname = "/", storageBlocked = false, legacy = nu
     exports: testModule.exports,
     Event,
     require(name) {
+      if (name === "@/lib/measurement") return { measure() {}, pendingCheckout: () => null };
       if (name === "react") {
         return {
           useState: () => [state, (value) => { state = value; }],

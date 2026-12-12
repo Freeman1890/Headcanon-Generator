@@ -13,7 +13,9 @@ export const metadata: Metadata = {
   alternates: {
     canonical: `${SITE_URL}${PAGE_PATH}`,
   },
+  twitter: { card: "summary", title: "Random Character Generator for OCs | Headcanon Generator", description: "Use the random character generator to find a detail for an OC or fandom scene. Add a name and optional fandom, then use the result as a scene or writing prompt.", images: [`${SITE_URL}/web-app-manifest-512x512.png`] },
   openGraph: {
+    images: [{ url: `${SITE_URL}/web-app-manifest-512x512.png`, width: 512, height: 512, alt: "Headcanon Generator" }],
     title: "Random Character Generator for OCs and Fandom Ideas",
     description:
       "Find a small character detail for an OC, roleplay character, or fandom scene, then turn it into a scene or writing prompt.",

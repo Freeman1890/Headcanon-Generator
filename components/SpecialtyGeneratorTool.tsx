@@ -1,4 +1,6 @@
 "use client";
+import { measure } from "@/lib/measurement";
+import { transferGeneratorDraft } from "@/lib/generator-draft";
 
 import { useState } from "react";
 import Link from "next/link";
@@ -46,6 +48,7 @@ export function SpecialtyGeneratorTool({ config }: { config: SpecialtyGeneratorC
         ? config.prompts
         : config.prompts.filter((item) => item.category === nextCategory);
     setItems(pickPrompts(filtered, 3, items.map((item) => item.id)));
+    measure("free_generate_success");
     setCopiedId(null);
   };
 
@@ -162,7 +165,7 @@ export function SpecialtyGeneratorTool({ config }: { config: SpecialtyGeneratorC
             Roll 3 Free Ideas
           </Button>
           <Button asChild variant="secondary" className="min-h-11">
-            <Link href={`/?${aiParams.toString()}#generator`} rel="nofollow" prefetch={false}>
+            <Link href="/#generator" onClick={() => transferGeneratorDraft(aiParams)} rel="nofollow" prefetch={false}>
               <Sparkles className="h-4 w-4" />
               Generate 5 Custom AI Ideas · 1 credit
             </Link>
@@ -223,7 +226,7 @@ export function SpecialtyGeneratorTool({ config }: { config: SpecialtyGeneratorC
           Want five canon-specific AI headcanons written around your exact fandom lore and custom scene?
         </p>
         <Link
-          href={`/?${aiParams.toString()}#generator`}
+          href="/#generator" onClick={() => transferGeneratorDraft(aiParams)}
           rel="nofollow"
           prefetch={false}
           className="inline-flex items-center gap-1.5 font-semibold text-indigo-700 hover:underline dark:text-indigo-300"

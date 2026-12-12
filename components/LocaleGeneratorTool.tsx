@@ -1,4 +1,6 @@
 "use client";
+import { measure } from "@/lib/measurement";
+import { transferGeneratorDraft } from "@/lib/generator-draft";
 
 import { useState } from "react";
 import Link from "next/link";
@@ -70,6 +72,7 @@ export function LocaleGeneratorTool({
     const names = getNames(nextMode);
     const next = rollLocalizedIdeas(pool, names.a, names.b);
     setIdeas(next.ideas);
+    measure("free_generate_success");
     setAvoid(next.picked);
     setCopiedIndex(null);
   };
@@ -80,6 +83,7 @@ export function LocaleGeneratorTool({
     const names = getNames(mode);
     const next = rollLocalizedIdeas(pool, names.a, names.b, avoid);
     setIdeas(next.ideas);
+    measure("free_generate_success");
     setAvoid(next.picked);
     setCopiedIndex(null);
   };
@@ -190,7 +194,7 @@ export function LocaleGeneratorTool({
               {ui.rollButton}
             </Button>
             <Button asChild variant="secondary" className="h-auto min-h-11 max-w-full whitespace-normal text-center">
-              <Link href={`/?${aiParams.toString()}#generator`} rel="nofollow" prefetch={false}>
+              <Link href="/#generator" onClick={() => transferGeneratorDraft(aiParams)} rel="nofollow" prefetch={false}>
                 <Sparkles className="h-4 w-4" />
                 {ui.aiUpsellButton}
               </Link>
@@ -258,7 +262,7 @@ export function LocaleGeneratorTool({
             </div>
             <div className="mt-4 pt-3">
               <Button asChild variant="primary" size="sm" className="h-auto min-h-10 w-full whitespace-normal py-2 text-center">
-                <Link href={`/?${aiParams.toString()}#generator`} rel="nofollow" prefetch={false}>
+                <Link href="/#generator" onClick={() => transferGeneratorDraft(aiParams)} rel="nofollow" prefetch={false}>
                   {ui.lockedCta}
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>

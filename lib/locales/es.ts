@@ -28,7 +28,7 @@ export const ES_BUNDLE: LocaleBundle = {
     secondPlaceholder: "Ej. Geto Suguru",
     fandomPlaceholder: "Ej. Jujutsu Kaisen, Genshin Impact",
     rollButton: "Generar 2 headcanons gratis",
-    aiUpsellButton: "Generar 5 ideas IA personalizadas · 1 crédito",
+    aiUpsellButton: "5 ideas con IA en inglés · 1 crédito",
     ideaPrefix: "Idea gratis",
     copyLabel: "Copiar",
     copiedLabel: "Copiado",
@@ -39,7 +39,7 @@ export const ES_BUNDLE: LocaleBundle = {
       "Diálogo corto y reacción fiel a la personalidad",
       "Giro emocional o cómico listo para tu fanfic",
     ],
-    lockedCta: "Desbloquear 5 ideas con IA",
+    lockedCta: "Generar 5 ideas en inglés con IA",
     toolsSectionTitle: "Generadores gratis en español",
     toolsSectionSubtitle:
       "Elige una herramienta específica para ships, parejas, OCs, fluff, angst o universos alternos (AU).",

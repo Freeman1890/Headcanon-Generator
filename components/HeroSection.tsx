@@ -116,7 +116,7 @@ export function GeneratorForm({
                 <Link href="/guides/headcanon-generator-prompts" prefetch={false} className="inline-flex min-h-11 items-center text-indigo-600 underline underline-offset-4 dark:text-indigo-400 sm:col-span-2">Browse 10 input examples</Link>
               </div>
             </details>
-            <p className="text-sm text-slate-600 dark:text-slate-400">DeepSeek V4.1 Flash · 1 credit for 5 ideas. 100 credits for $9.90, no subscription.{balance !== undefined ? ` Balance: ${balance}.` : ''}</p>
+            <p className="text-sm text-slate-600 dark:text-slate-400">DeepSeek V4.1 Flash · 1 credit for 5 ideas in English. 100 credits for $9.90, no subscription.{balance !== undefined ? ` Balance: ${balance}.` : ''}</p>
             {error && <p role="alert" className="text-sm text-red-700 dark:text-red-300">{error}</p>}
             {paymentsEnabled === false && <p role="status" className="text-sm text-slate-600 dark:text-slate-400">Credit purchases are temporarily paused. Existing credits can still be used.</p>}
             {needsCredits && paymentsEnabled === true && <Button type="button" variant="secondary" className="min-h-11" onClick={onBuy}>Buy 100 credits · $9.90</Button>}

@@ -1,3 +1,4 @@
+import { measure } from "./measurement";
 import type { GenerationMode } from "@/lib/commerce";
 import type { GenerationTone, RelationshipKind } from "@/commerce/src/config/generation-options";
 
@@ -294,4 +295,5 @@ export function downloadHeadcanonCardPng({
   link.download = `${safeSlug}-headcanon-card.png`;
   link.href = canvas.toDataURL("image/png");
   link.click();
+  measure("png_export");
 }

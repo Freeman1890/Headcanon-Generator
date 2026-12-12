@@ -6,6 +6,15 @@ import { SITE_URL } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Pricing | Headcanon Generator Credits",
   description: "One payment of US$9.90 buys 100 nonexpiring credits. Each credit generates five writing ideas. No subscription or automatic renewal.",
+  openGraph: {
+    title: "Pricing | Headcanon Generator Credits",
+    description: "One payment of US$9.90 buys 100 nonexpiring credits. Each credit generates five writing ideas. No subscription or automatic renewal.",
+    url: `${SITE_URL}/pricing`,
+    type: "website",
+    siteName: "Headcanon Generator",
+    images: [`${SITE_URL}/web-app-manifest-512x512.png`],
+  },
+  twitter: { card: "summary", title: "Pricing | Headcanon Generator Credits", description: "One payment of US$9.90 buys 100 nonexpiring credits. Each credit generates five writing ideas. No subscription or automatic renewal.", images: [`${SITE_URL}/web-app-manifest-512x512.png`] },
   alternates: { canonical: `${SITE_URL}/pricing` },
 };
 
@@ -13,8 +22,8 @@ export default function PricingPage() {
   return (
     <InfoPage
       title="100 credits for US$9.90"
-      intro="Pay once and use your credits when you need a new idea. No subscription, automatic renewal, or expiry date."
-      updated="October 30, 2026"
+      intro="Paid AI results are in English. Pay once and use your credits when you need a new idea. No subscription, automatic renewal, or expiry date."
+      updated="December 13, 2026"
       sections={[
         {
           title: "What the credit pack includes",

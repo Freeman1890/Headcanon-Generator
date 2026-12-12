@@ -1,4 +1,5 @@
 "use client";
+import { measure } from "@/lib/measurement";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
@@ -94,6 +95,14 @@ export function GeneratePage({ relationshipPage = false }: { relationshipPage?: 
     if (result || instantPreview) document.getElementById('showcase')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }, [result, instantPreview]);
 
+  const lastMeasuredResult = useRef<string | null>(null);
+  useEffect(() => {
+    if (result?.id && result.id !== lastMeasuredResult.current && result.headcanons?.length === 5) {
+      lastMeasuredResult.current = result.id;
+      measure("ai_generate_success");
+    }
+  }, [result]);
+
   const handleInstantPreview = () => {
     setError("");
     saveDraft();
@@ -111,6 +120,7 @@ export function GeneratePage({ relationshipPage = false }: { relationshipPage?: 
     );
     setResult(null);
     setInstantPreview(preview);
+    measure("free_generate_success");
     setLastInstantTemplates(templates);
   };
 
@@ -207,7 +217,7 @@ export function GeneratePage({ relationshipPage = false }: { relationshipPage?: 
             <h2 className="text-sm font-semibold text-indigo-800 dark:text-indigo-300">{example.label}</h2>
             <p className="mt-2 text-sm leading-relaxed text-slate-700 dark:text-slate-300">{example.text}</p>
           </div>
-          <Link href="/guides/relationship-headcanon-ideas" className="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-indigo-600 hover:underline dark:text-indigo-400">
+          <Link prefetch={false} href="/guides/relationship-headcanon-ideas" className="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-indigo-600 hover:underline dark:text-indigo-400">
             Read relationship examples <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
           </Link>
         </aside>

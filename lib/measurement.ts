@@ -1,0 +1,73 @@
+// Only fixed event names and catalog data may cross the analytics boundary.
+type Action = "generator_view" | "free_generate_success" | "png_export" | "login" | "begin_checkout" | "ai_generate_success";
+type Fields = Record<string, string | number | {item_id:string; price:number; quantity:number}[]>;
+type Queue = Window & { dataLayer?: IArguments[] };
+const item = { item_id: "pack", price: 9.90, quantity: 1 };
+
+export function allowsMeasurement() {
+  try {
+    return window.location.hostname === "headcanongenerator.run"
+      && !/^\/share(?:\/|$)/.test(window.location.pathname)
+      && window.localStorage.getItem("headcanon-analytics-consent-v2") === "accepted";
+  } catch { return false; }
+}
+
+function enqueue(name: Action | "purchase" | "credits_granted", fields: Fields = {}) {
+  if (!allowsMeasurement()) return;
+  try {
+    const w = window as Queue;
+    const queue = w.dataLayer ??= [];
+    // The Google tag consumes the arguments object, including while loading.
+    function push(...args: unknown[]) {
+      void args;
+      queue.push(arguments);
+    }
+    push("event", name, { ...fields, page_location: location.origin + location.pathname,
+      page_referrer: document.referrer ? new URL(document.referrer).origin : "",
+      language: document.documentElement.lang || "en" });
+  } catch { /* Analytics must never interfere with the tool or checkout. */ }
+}
+
+export function measure(action: Action, method?: "google" | "email_code" | "email_link") {
+  if (action === "begin_checkout") enqueue(action, { currency:"USD", value:9.90, items:[item] });
+  else if (action === "login" && method) enqueue(action, { method });
+  else enqueue(action);
+}
+
+export type PackReceipt = { orderId: string; transactionId: string; amountCents: number; credits: number; currency: string };
+const pending = "headcanon-checkout-v1";
+const uuid = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
+export function rememberCheckout(orderId: string) {
+  try {
+    if (!uuid.test(orderId)) return;
+    sessionStorage.setItem(pending, JSON.stringify({ orderId, at: Date.now(), analytics: allowsMeasurement() }));
+  } catch { /* A blocked storage area must not prevent checkout. */ }
+}
+export function pendingCheckout(): {orderId:string; analytics:boolean} | null {
+  try {
+    const data = JSON.parse(sessionStorage.getItem(pending) || "null");
+    if (data && uuid.test(data.orderId) && Date.now() - data.at < 24 * 3600000 && data.at <= Date.now()) return data;
+    sessionStorage.removeItem(pending);
+  } catch { /* Invalid or unavailable storage. */ }
+  return null;
+}
+
+// Only /api/state can supply the paid order joined to its issued credit grant.
+// Never use a positive balance or payment callback parameter as proof.
+export function confirmCheckout(receipt?: PackReceipt) {
+  const saved = pendingCheckout();
+  if (!saved || !receipt || saved.orderId !== receipt.orderId || !uuid.test(receipt.transactionId)
+    || receipt.amountCents !== 990 || receipt.currency !== "USD" || receipt.credits !== 100) return false;
+  try {
+    sessionStorage.removeItem(pending);
+    if (saved.analytics === true && allowsMeasurement()) {
+      const key = "headcanon-confirmed-pack-v1";
+      const reported = JSON.parse(localStorage.getItem(key) || "[]");
+      if (!Array.isArray(reported) || reported.includes(receipt.transactionId)) return true;
+      localStorage.setItem(key, JSON.stringify([...reported.slice(-19), receipt.transactionId]));
+      enqueue("purchase", {transaction_id:receipt.transactionId, currency:"USD", value:9.9, items:[item]});
+      enqueue("credits_granted", { credits: receipt.credits });
+    }
+  } catch { /* If deduplication is unavailable, skip the optional event. */ }
+  return true;
+}

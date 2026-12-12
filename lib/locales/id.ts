@@ -28,7 +28,7 @@ export const ID_BUNDLE: LocaleBundle = {
     secondPlaceholder: "Cth. Geto Suguru",
     fandomPlaceholder: "Cth. Jujutsu Kaisen, Genshin Impact",
     rollButton: "Buat 2 headcanon gratis",
-    aiUpsellButton: "Buat 5 ide AI kustom · 1 kredit",
+    aiUpsellButton: "5 ide AI dalam bahasa Inggris · 1 kredit",
     ideaPrefix: "Ide gratis",
     copyLabel: "Salin",
     copiedLabel: "Tersalin",
@@ -39,7 +39,7 @@ export const ID_BUNDLE: LocaleBundle = {
       "Dialog singkat yang pas dengan kepribadian",
       "Twist manis atau kocak siap masuk ke AU / fanfic",
     ],
-    lockedCta: "Buka 5 ide AI kustom",
+    lockedCta: "Buat 5 ide AI dalam bahasa Inggris",
     toolsSectionTitle: "Generator gratis Bahasa Indonesia",
     toolsSectionSubtitle:
       "Pilih generator khusus untuk ship, couple, OC, fluff, angst, hingga prompt AU (Alternate Universe).",

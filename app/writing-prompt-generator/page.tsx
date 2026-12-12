@@ -13,7 +13,9 @@ export const metadata: Metadata = {
   alternates: {
     canonical: `${SITE_URL}${PAGE_PATH}`,
   },
+  twitter: { card: "summary", title: "Writing Prompt Generator for Stories | Headcanon Generator", description: "Use the writing prompt generator to turn a character and optional fandom into a scene idea. Shape the result for fanfiction, roleplay, or an original story.", images: [`${SITE_URL}/web-app-manifest-512x512.png`] },
   openGraph: {
+    images: [{ url: `${SITE_URL}/web-app-manifest-512x512.png`, width: 512, height: 512, alt: "Headcanon Generator" }],
     title: "Writing Prompt Generator for Fanfiction and Roleplay",
     description:
       "Start with a character and optional fandom, then turn a short prompt into a scene that fits your story.",

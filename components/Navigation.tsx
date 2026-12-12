@@ -53,7 +53,7 @@ export function Navigation() {
           ))}
           <div className="flex items-center gap-1 border-l border-slate-200 pl-3 dark:border-slate-800" aria-label={text?.language ?? "Language switcher"}>
             {localeLinks.map((loc) => (
-              <Link
+              <Link prefetch={false}
                 key={loc.href}
                 href={loc.href}
                 hrefLang={loc.lang}
@@ -69,7 +69,7 @@ export function Navigation() {
         </div>
 
         <div className="ml-auto flex items-center gap-1 lg:ml-0">
-        <AccountMenu loginLabel={text?.login} logoutLabel={text?.logout} />
+        <AccountMenu loginLabel={text?.login} logoutLabel={text?.logout} purchaseNote={text?.purchaseNote} />
         {/* Mobile toggle */}
         <button
           type="button"
@@ -106,7 +106,7 @@ export function Navigation() {
           ))}
           <div className="mt-2 flex flex-wrap gap-2 border-t border-slate-200 pt-3 dark:border-slate-800">
             {localeLinks.map((loc) => (
-              <Link
+              <Link prefetch={false}
                 key={loc.href}
                 href={loc.href}
                 hrefLang={loc.lang}

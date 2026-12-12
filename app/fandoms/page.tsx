@@ -12,7 +12,7 @@ import { STATIC_HEADCANON_EXAMPLES } from "@/lib/static-examples";
 const PAGE_URL = `${SITE_URL}/fandoms`;
 
 export const metadata: Metadata = {
-  title: "Fandom Headcanon Directory: 28 Anime, Game & Book Hubs | Headcanon Generator",
+  title: "Fandom Headcanon Generator | 28 Anime, Game & Book Hubs",
   description:
     "Browse 28 fandom headcanon hubs and 30 character and ship pages across Anime, RPGs, Books, and TV. Roll free instant prompts and export 4:5 PNG share cards.",
   alternates: { canonical: PAGE_URL },

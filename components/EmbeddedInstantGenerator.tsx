@@ -1,4 +1,6 @@
 "use client";
+import { measure } from "@/lib/measurement";
+import { transferGeneratorDraft } from "@/lib/generator-draft";
 
 import { useState } from "react";
 import Link from "next/link";
@@ -68,6 +70,7 @@ export function EmbeddedInstantGenerator({
       lastTemplates
     );
     setPreview(generated.preview);
+    measure("free_generate_success");
     setLastTemplates(generated.templates);
     setCopiedIndex(null);
   };
@@ -108,7 +111,7 @@ export function EmbeddedInstantGenerator({
           </div>
         </div>
 
-        <form onSubmit={roll} className="grid grid-cols-1 gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-950 sm:grid-cols-2 lg:grid-cols-4">
+        <form data-generator="true" onSubmit={roll} className="grid grid-cols-1 gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-950 sm:grid-cols-2 lg:grid-cols-4">
           <label className="block text-sm font-medium">
             <span className="mb-1.5 block text-slate-700 dark:text-slate-300">
               {mode === "relationship" ? "First character" : mode === "oc" ? "OC name" : "Character name"}
@@ -182,7 +185,7 @@ export function EmbeddedInstantGenerator({
               Roll 2 Free Instant Ideas
             </Button>
             <Button asChild variant="secondary" className="h-auto min-h-11 max-w-full whitespace-normal text-center">
-              <Link href={`/?${aiParams.toString()}#generator`} rel="nofollow" prefetch={false}>
+              <Link href="/#generator" onClick={() => transferGeneratorDraft(aiParams)} rel="nofollow" prefetch={false}>
                 <Sparkles className="h-4 w-4" />
                 Generate 5 Custom AI Ideas · 1 credit
               </Link>
@@ -250,7 +253,7 @@ export function EmbeddedInstantGenerator({
             </div>
             <div className="mt-4 pt-3">
               <Button asChild variant="primary" size="sm" className="h-auto min-h-10 w-full whitespace-normal py-2 text-center">
-                <Link href={`/?${aiParams.toString()}#generator`} rel="nofollow" prefetch={false}>
+                <Link href="/#generator" onClick={() => transferGeneratorDraft(aiParams)} rel="nofollow" prefetch={false}>
                   Unlock 5 Custom AI Ideas
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>

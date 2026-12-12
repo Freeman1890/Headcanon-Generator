@@ -1,4 +1,5 @@
 "use client";
+import { measure } from "@/lib/measurement";
 import { useEffect, useState } from 'react';
 import { Loader2, Sparkles } from 'lucide-react';
 import { useAccount } from '@/components/AccountProvider';
@@ -54,6 +55,7 @@ export function PaidWritingTool({ kind }: { kind: Kind }) {
     if (data.status === 'failed') { clearPending(); throw new Error(data.error || 'Generation failed. No credit was charged.'); }
     if (!data.headcanons || data.headcanons.length !== 5) throw new Error('The result could not be read. Check the same request again.');
     setResults(data.headcanons); clearPending();
+    measure("ai_generate_success");
   };
   const poll = async (key: string) => {
     for (let i = 0; i < 40; i++) {

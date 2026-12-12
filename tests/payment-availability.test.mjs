@@ -22,6 +22,7 @@ function load(file) {
   vm.runInNewContext(code, {
     module, exports: module.exports,
     require(name) {
+      if (name === "@/lib/measurement") return { measure() {}, pendingCheckout: () => null };
       if (name === "react") return { ...React, useContext: context, useState: (value) => [value, () => {}], useEffect() {}, useCallback: (value) => value, useRef: (value) => ({ current: value }) };
       if (name === "@/components/AccountProvider") return { useAccount: context };
       if (name === "@/components/SignInDialog") return { SignInDialog: () => null };

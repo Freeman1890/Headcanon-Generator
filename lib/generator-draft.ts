@@ -22,3 +22,11 @@ export function readGeneratorDraft(search: string, saved: unknown, fixedMode?: G
     scenario: field("scenario", "scenario", 240),
   };
 }
+
+// Never expose user-entered names through navigation URLs, referrers or click analytics.
+export function transferGeneratorDraft(params: URLSearchParams) {
+  const draft = readGeneratorDraft(params.toString(), null);
+  try {
+    window.sessionStorage.setItem("headcanon-input-draft", JSON.stringify(draft));
+  } catch { /* The destination stays accessible without browser storage. */ }
+}

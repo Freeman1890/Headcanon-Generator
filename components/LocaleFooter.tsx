@@ -12,14 +12,14 @@ export function LocaleFooter({ locale, slug }: { locale: SupportedLocale; slug?:
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           <div className="space-y-3">
-            <Link href={getLocalePath(locale)} className="text-lg font-semibold text-slate-900 dark:text-slate-50">Headcanon Generator</Link>
+            <Link prefetch={false} href={getLocalePath(locale)} className="text-lg font-semibold text-slate-900 dark:text-slate-50">Headcanon Generator</Link>
             <p>{text.note}</p>
             <p>{text.model}</p>
           </div>
           <div>
             <p className="mb-3 font-semibold">{text.tools}</p>
             <ul className="space-y-2">
-              {LOCALIZED_TOOL_SLUGS.map(key => <li key={key}><Link className="hover:underline" href={getLocalePath(locale, key)}>{bundle.tools[key].title}</Link></li>)}
+              {LOCALIZED_TOOL_SLUGS.map(key => <li key={key}><Link prefetch={false} className="hover:underline" href={getLocalePath(locale, key)}>{bundle.tools[key].title}</Link></li>)}
             </ul>
           </div>
           <div>
