@@ -46,6 +46,7 @@ export function Navigation() {
             <Link
               key={link.href}
               href={link.href}
+              prefetch={link.href.startsWith('#') ? false : undefined}
               className="text-sm font-medium text-slate-600 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-50"
             >
               {link.label}
@@ -98,6 +99,7 @@ export function Navigation() {
             <Link
               key={link.href}
               href={link.href}
+              prefetch={link.href.startsWith('#') ? false : undefined}
               className="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800"
               onClick={() => setMobileOpen(false)}
             >

@@ -31,7 +31,7 @@ export function LocaleFooter({ locale, slug }: { locale: SupportedLocale; slug?:
         </div>
         <nav aria-label={text.language} className="mt-8 flex flex-wrap gap-5 border-t border-slate-200 pt-6 dark:border-slate-800">
           {languageLinks(current).map(link => (
-            <Link key={link.href} href={link.href} lang={link.lang} hrefLang={link.lang} className="hover:underline" aria-current={link.href === current ? "page" : undefined}>{link.title}</Link>
+            <Link prefetch={false} key={link.href} href={link.href} lang={link.lang} hrefLang={link.lang} className="hover:underline" aria-current={link.href === current ? "page" : undefined}>{link.title}</Link>
           ))}
         </nav>
       </div>
