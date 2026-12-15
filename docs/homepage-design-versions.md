@@ -1,4 +1,8 @@
-# 首页视觉方案版本清单
+# Headcanon Generator 设计版本清单
+
+**当前已上线：全站设计意向版6**，代码基线 [156aef4](https://github.com/Freeman1890/Headcanon-Generator/commit/156aef4fe8ae1cbc44e0a372e4f02d88aedb6939)。[现行设计规范](../DESIGN.md) · [正式站](https://headcanongenerator.run/)。以下历史版本保留原有审核记录和当时的本地地址。
+
+## 早期首页探索
 
 2026-12-15　·　静态效果图待审核。沿用同人阅读与创作意向版1的功能基线。尚未编写新界面代码，无新的在线或本地网页路由。预览地址为本地 PNG，中文版本名位于各图顶栏。不得用这些图片替换正在审核的网页。
 
@@ -118,6 +122,6 @@ node node_modules/next/dist/bin/next dev --webpack -H 127.0.0.1 -p 3053
 
 ### 全站设计意向版6 · 首页及内页统一排版
 
-- 2026-12-16，待审核。[本地效果图册](http://127.0.0.1:3056/gallery) · [全站预览](http://127.0.0.1:3056/) · [现版对照](http://127.0.0.1:3056/?view=before) · [首页下半部分](http://127.0.0.1:3056/#features) · [作品专题](http://127.0.0.1:3056/fandom/jujutsu-kaisen) · [有积分](http://127.0.0.1:3056/?mode=paid) · [定价](http://127.0.0.1:3056/pricing)。全站设计意向版5留在 3055。
-- 目录 `~/Documents/Codex/2026-12-15/https-chatgpt-com-c-6b211eae-4574/outputs/headcanon-layout-6`。本地基准为全站设计意向版4 现有构建 0108965，从工程目录启动 `node node_modules/next/dist/bin/next start -H 127.0.0.1 -p 3057`，再从预览目录启动 `node preview.cjs`，仅监听 127.0.0.1:3056。review.css 和 review.js 为独立预览层，gallery.html 为图册。账户、积分和初始收藏为模拟数据，不连接真实交易或在线生成。
-- [原图目录](file:///E:/图片/Headcanon全站设计意向版6/) 共 31 张 1254 × 1254 PNG，31.png 对应首页 06 B。离线文件为预览目录内的 Headcanon-全站设计意向版6.pdf。覆盖首页各区、作品、角色、配对、收藏、工具、定价、指南、信息页与移动多语言。详细字号和按钮实测见 DESIGN.md。未发布。
+- 2026-12-16 已通过审核并上线。[Cloudflare Pages](https://github.com/Freeman1890/Headcanon-Generator/runs/152729620853) 部署 ID 为 `e516fb23-633d-48eb-a5cc-b0ba6e7cd77e`。以下链接仅用于本地回看。[本地效果图册](http://127.0.0.1:3056/gallery) · [全站预览](http://127.0.0.1:3056/) · [全站设计意向版4 对照](http://127.0.0.1:3056/?view=before) · [首页下半部分](http://127.0.0.1:3056/#features) · [作品专题](http://127.0.0.1:3056/fandom/jujutsu-kaisen) · [有积分](http://127.0.0.1:3056/?mode=paid) · [定价](http://127.0.0.1:3056/pricing)。全站设计意向版5留在 3055。
+- 目录 `~/Documents/Codex/2026-12-15/https-chatgpt-com-c-6b211eae-4574/outputs/headcanon-layout-6`。本地基准为全站设计意向版4 现有构建 0108965，从预览目录同级的 `release6/baseline` 启动 `node node_modules/next/dist/bin/next start -H 127.0.0.1 -p 3057`，再从预览目录启动 `node preview.cjs`，仅监听 127.0.0.1:3056。review.css 和 review.js 为独立预览层，gallery.html 为图册。账户、积分和初始收藏为模拟数据，不连接真实交易或在线生成。
+- [原图目录](file:///E:/图片/Headcanon全站设计意向版6/) 共 31 张 1254 × 1254 PNG，31.png 对应首页 06 B。离线文件为预览目录内的 Headcanon-全站设计意向版6.pdf。覆盖首页各区、作品、角色、配对、收藏、工具、定价、指南、信息页与移动多语言。现行字号与布局见 [DESIGN.md](../DESIGN.md)。正式版已接入真实账户，未包含审核栏和模拟账户。

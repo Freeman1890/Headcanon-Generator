@@ -311,9 +311,12 @@ body.headcanon-site :is(main, #features, #showcase, #headcanon-basics, #fandoms)
   line-height: 1.6;
   letter-spacing: 0;
 }
+/* The shared generator owns its field and action sizes on every page. */
 body.headcanon-site
   :is(main, #features, #showcase, #headcanon-basics, #writing-tools, #fandoms)
-  :is(.text-xs, .text-sm, article p, table td, table th, blockquote p, button, summary),
+  :is(.text-xs, .text-sm, article p, table td, table th, blockquote p, button, summary):not(
+    :where(.generator-grid .generator-input, .generator-grid .design-button)
+  ),
 body.headcanon-site main :is(label, legend) {
   font-size: var(--compact);
   line-height: 1.5;
@@ -808,9 +811,6 @@ body.headcanon-site main .generator-fields > fieldset button {
 body.headcanon-site main .generator-fields > fieldset [aria-pressed="true"] {
   background: var(--lavender);
   color: var(--violet);
-}
-body.headcanon-site :is(.generator-grid, .home-studio) .design-button {
-  font-size: var(--act);
 }
 body.headcanon-site :is(.home-studio, main:has(.generator-grid)) .action-note span,
 body.headcanon-site :is(.home-studio, main:has(.generator-grid)) .action-note {
