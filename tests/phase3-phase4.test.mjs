@@ -241,7 +241,7 @@ test("public AI model disclosure follows the configured generation model", () =>
   const config = ts.parseConfigFileTextToJson("wrangler.jsonc", fs.readFileSync(path.join(root, "commerce/wrangler.jsonc"), "utf8")).config;
   const model = { "deepseek-v4-1-flash": "DeepSeek V4.1 Flash", "gemini-3-8-flash": "Gemini 3.8 Flash" }[config.vars.KIE_MODEL];
   assert.ok(model);
-  for (const name of ["components/HeroSection.tsx", "components/SeoSection.tsx", "components/FeatureSection.tsx", "app/page.tsx", "public/llms.txt"]) {
+  for (const name of ["components/HeroSection.tsx", "components/ExamplePreview.tsx", "components/SeoSection.tsx", "components/FeatureSection.tsx", "app/page.tsx", "public/llms.txt"]) {
     assert.ok(fs.readFileSync(path.join(root, name), "utf8").includes(model), name);
   }
   for (const copy of Object.values(load("lib/locales/navigation.ts").localizedNav)) assert.ok(copy.model.includes(model));

@@ -311,7 +311,7 @@ export function GeneratorForm({
           )}
           <div id="credit-terms" className="action-note">
             <span className="sr-only">
-              1 credit for 5 ideas in English. 100 credits for $9.90, no subscription.
+              DeepSeek V4.1 Flash. 1 credit for 5 ideas in English. 100 credits for $9.90, no subscription.
             </span>
             {balance !== undefined ? (
               <span>
