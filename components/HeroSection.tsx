@@ -63,6 +63,7 @@ export function GeneratorForm({
   example,
   pending,
 }: GeneratorFormProps) {
+  const showPurchase = needsCredits && paymentsEnabled === true && !pending;
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const trimmedCharacterName = characterName.trim();
@@ -261,54 +262,76 @@ export function GeneratorForm({
             <button type="button" className="design-button" disabled={isLoading} onClick={onInstantPreview}>
               <Dices size={24} /> Try 2 free ideas
             </button>
-            <p>No sign-in needed</p>
+            <div className="action-note">No sign-in needed · No credits used</div>
           </div>
         )}
       </div>
       <div className="generator-preview">
         {example}
         <div className="custom-controls">
-          {error && <p role="alert">{error}</p>}
-          {paymentsEnabled === false && (
-            <p role="status">
-              Credit purchases are temporarily paused. Existing credits can still be used.
-            </p>
+          {(error || paymentsEnabled === false) && (
+            <div className="generator-notices">
+              {error && <p role="alert">{error}</p>}
+              {paymentsEnabled === false && (
+                <p role="status">
+                  Credit purchases are temporarily paused. Existing credits can still be used.
+                </p>
+              )}
+            </div>
           )}
-          {needsCredits && paymentsEnabled === true && !pending && (
-            <button type="button" className="design-button" onClick={onBuy}>
+          {showPurchase ? (
+            <button
+              type="button"
+              className="design-button"
+              aria-describedby="credit-terms"
+              disabled={isLoading}
+              onClick={onBuy}
+            >
               Buy 100 credits · $9.90
             </button>
+          ) : (
+            <button
+              type="submit"
+              className="design-button"
+              disabled={isLoading || review || (needsCredits && !pending)}
+              aria-describedby="credit-terms"
+            >
+              {isLoading ? (
+                <>
+                  <Loader2 className="animate-spin" /> Checking request…
+                </>
+              ) : pending ? (
+                "Check previous request · No extra charge"
+              ) : relationshipPage ? (
+                "Generate 5 ideas · 1 credit"
+              ) : (
+                "Generate 5 custom ideas · 1 credit"
+              )}
+            </button>
           )}
-          <button
-            type="submit"
-            className="design-button outline-button"
-            disabled={isLoading || review || (needsCredits && !pending)}
-            aria-describedby="credit-terms"
-          >
-            {isLoading ? (
-              <>
-                <Loader2 className="animate-spin" /> Checking request…
-              </>
-            ) : pending ? (
-              "Check previous request · No extra charge"
-            ) : relationshipPage ? (
-              "Generate 5 ideas · 1 credit"
-            ) : (
-              "Generate 5 custom ideas · 1 credit"
-            )}
-          </button>
-          <div id="credit-terms">
+          <div id="credit-terms" className="action-note">
             <span className="sr-only">
               1 credit for 5 ideas in English. 100 credits for $9.90, no subscription.
             </span>
-            {balance !== undefined && (
-              <p>
-                Balance: {balance} credits
-                {!pending && balance > 0 && " · " + (balance - 1) + " after success"}
-              </p>
+            {balance !== undefined ? (
+              <span>
+                Balance: {balance} {balance === 1 ? "credit" : "credits"}
+              </span>
+            ) : (
+              <span>Sign in to generate</span>
             )}
-            <Link href="/pricing">$9.90 for 100 credits · One-time purchase</Link>
-            <p>DeepSeek V4.1 Flash · English text</p>
+            {" · "}
+            {pending ? (
+              <span>No extra charge for checking</span>
+            ) : balance !== undefined && balance > 0 ? (
+              <Link href="/pricing">{balance - 1} after successful generation</Link>
+            ) : (
+              <Link href="/pricing">
+                {balance === undefined
+                  ? "$9.90 for 100 credits"
+                  : "1 credit = 5 custom ideas · One-time purchase"}
+              </Link>
+            )}
           </div>
         </div>
       </div>

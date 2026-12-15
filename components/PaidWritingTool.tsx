@@ -91,6 +91,7 @@ export function PaidWritingTool({ kind, example }: { kind: Kind; example?: React
     } catch (cause) { setError(cause instanceof Error ? cause.message : 'Could not generate. No new result has been confirmed.'); }
     finally { setBusy(false); void refresh().catch(() => {}); }
   };
+  const showPurchase = account?.user && account.capabilities.payments && account.balance < 1 && !pending;
   return <div id="writing-tool" className="writing-studio" data-generated={!!results.length}>
     <form action="?" onSubmit={event => void generate(event)} className="min-w-0 space-y-5">
       {imported&&<p className="text-sm text-indigo-600">Your idea is ready to edit. <button type="button" className="underline" onClick={()=>{location.hash='writing-tool';location.reload()}}>Return to regular draft</button></p>}
@@ -106,8 +107,8 @@ export function PaidWritingTool({ kind, example }: { kind: Kind; example?: React
       {pending && <p role="status" className="text-sm text-slate-600 dark:text-slate-400">A previous request needs checking. The button checks that request, without another charge.</p>}
       {!account?.review && account?.capabilities.payments === false && <p role="status" className="text-sm text-slate-600 dark:text-slate-400">Credit purchases are temporarily paused. Existing credits can still be used.</p>}
       {error && <p role="alert" className="text-sm text-red-700 dark:text-red-300">{error}</p>}
-      {account?.user && account.capabilities.payments && account.balance < 1 && !pending && <Button type="button" variant="secondary" disabled={busy} className="min-h-11 w-full whitespace-normal" onClick={() => { setBusy(true); void buy().catch(cause => setError(cause instanceof Error ? cause.message : 'Checkout unavailable.')).finally(() => setBusy(false)); }}>Buy 100 credits · $9.90</Button>}
-      <Button type="submit" variant="primary" disabled={busy || !ready || account?.review} className="min-h-11 w-full whitespace-normal py-3">{busy ? <Loader2 className="h-4 w-4 shrink-0 animate-spin" /> : <Sparkles className="h-4 w-4 shrink-0" />}{busy ? 'Checking your request...' : pending ? 'Check previous request' : `Generate 5 ${labels[kind]} · 1 credit`}</Button>
+      {showPurchase ? <Button type="button" variant="secondary" disabled={busy} className="min-h-11 w-full whitespace-normal" onClick={() => { setBusy(true); void buy().catch(cause => setError(cause instanceof Error ? cause.message : 'Checkout unavailable.')).finally(() => setBusy(false)); }}>Buy 100 credits · $9.90</Button> : (
+      <Button type="submit" variant="primary" disabled={busy || !ready || account?.review} className="min-h-11 w-full whitespace-normal py-3">{busy ? <Loader2 className="h-4 w-4 shrink-0 animate-spin" /> : <Sparkles className="h-4 w-4 shrink-0" />}{busy ? 'Checking your request...' : pending ? 'Check previous request' : `Generate 5 ${labels[kind]} · 1 credit`}</Button>)}
     </form>
     <section aria-label="Generated results" aria-busy={busy} className="min-w-0 border-t border-slate-200 pt-6 dark:border-slate-700 lg:pt-0 lg:border-t-0">
       {!results.length && !busy ? example : <><div className="flex flex-wrap items-center justify-between gap-3"><h2 className="text-xl font-semibold">Your {labels[kind]}</h2>{results.length > 0 && <WritingActions text={results.join('\n\n')} download filename={`${kind}-ideas.txt`} />}</div>

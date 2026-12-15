@@ -7,6 +7,7 @@ import { SiteDocument } from "@/components/SiteDocument";
 import "./globals.css";
 import "./reading.css";
 import "./design.css";
+import "./site-layout.css";
 
 const loginReview = process.env.NODE_ENV === "development" && process.env.LOGIN_REVIEW === "1";
 const randomReview = process.env.NODE_ENV === "development" && process.env.RANDOM_HEADCANON_REVIEW === "1";
@@ -75,7 +76,7 @@ export default function RootLayout({
           />
         )}
       </head>
-      <body data-reading-review={readingReview?"true":undefined} className="antialiased" data-clarity-mask="true">
+      <body data-reading-review={readingReview?"true":undefined} className="antialiased headcanon-site" data-clarity-mask="true">
         {reviewName && <div lang="zh-CN" className="review-strip border-b border-indigo-200 bg-indigo-50 px-4 py-2 text-center text-sm text-indigo-800">
           {reviewName} · 本地预览{readingReview && " · 免费工具可用，登录、支付和在线 AI 已关闭"}{loginReview && <> · <a className="underline" href="/api/review-inbox" target="_blank" rel="noreferrer">测试收件箱</a></>}
         </div>}

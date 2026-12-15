@@ -1,0 +1,1345 @@
+/* Shared layout, typography and responsive reading density. */
+body.headcanon-site :is(.home-studio, main:has(.generator-grid)) {
+  --reading: 17px;
+  --dense: 16px;
+  --info: 15px;
+  --action: 18px;
+  --gap: 16px;
+  --heading: 22px;
+  --cta: 50px;
+}
+body.headcanon-site .studio-heading p,
+body.headcanon-site :is(.home-studio, main:has(.generator-grid)) :is(.free-example p, .sample-copy) {
+  font-size: var(--reading);
+  line-height: 1.6;
+  font-weight: 400;
+}
+body.headcanon-site :is(.home-studio, main:has(.generator-grid)) :is(.type-tabs, .example-head) {
+  min-height: 58px;
+}
+body.headcanon-site :is(.home-studio, main:has(.generator-grid)) .type-tabs button {
+  font-size: 17px;
+  gap: 6px;
+}
+body.headcanon-site :is(.home-studio, main:has(.generator-grid)) .type-tabs svg {
+  width: 19px;
+}
+body.headcanon-site :is(.home-studio, main:has(.generator-grid)) .example-head h2 {
+  font-size: var(--heading);
+  font-weight: 800;
+}
+body.headcanon-site
+  :is(.home-studio, main:has(.generator-grid))
+  .generator-fields
+  :is(label > span, summary, legend),
+body.headcanon-site
+  :is(.home-studio, main:has(.generator-grid))
+  .example-preview
+  :is(.see-all, .example-head button),
+body.headcanon-site :is(.home-studio, main:has(.generator-grid)) .studio-links a {
+  font-size: var(--dense);
+  line-height: 1.5;
+  font-weight: 700;
+}
+body.headcanon-site :is(.home-studio, main:has(.generator-grid)) .generator-fields .generator-input {
+  height: 46px;
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 600;
+}
+body.headcanon-site :is(.home-studio, main:has(.generator-grid)) .generator-fields summary,
+body.headcanon-site :is(.home-studio, main:has(.generator-grid)) :is(.see-all, .example-head button) {
+  min-height: 44px;
+}
+body.headcanon-site :is(.home-studio, main:has(.generator-grid)) .sample-label {
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.5;
+  padding: 3px 10px;
+}
+body.headcanon-site :is(.home-studio, main:has(.generator-grid)) .sample-label svg {
+  width: 16px;
+  height: 16px;
+}
+body.headcanon-site :is(.home-studio, main:has(.generator-grid)) .sample-rule {
+  font-size: var(--info);
+  line-height: 1.5;
+  font-weight: 600;
+}
+body.headcanon-site :is(.home-studio, main:has(.generator-grid)) :is(.free-example, .custom-example) {
+  padding: 13px 0;
+}
+body.headcanon-site :is(.home-studio, main:has(.generator-grid)) .custom-example {
+  padding-bottom: 9px;
+}
+body.headcanon-site :is(.home-studio, main:has(.generator-grid)) .see-all {
+  margin-top: 1px;
+}
+body.headcanon-site
+  :is(.home-studio, main:has(.generator-grid))
+  :is(.free-example p, .sample-copy, .sample-rule) {
+  margin-top: 6px;
+}
+body.headcanon-site :is(.home-studio, main:has(.generator-grid)) .generation-model {
+  display: inline-block;
+  vertical-align: middle;
+  color: var(--dim);
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 400;
+  margin-inline-start: 12px;
+}
+body.headcanon-site :is(.home-studio, main:has(.generator-grid)) .action-note {
+  display: block;
+  text-align: center;
+  color: var(--dim);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  padding-top: 11px;
+  text-wrap: balance;
+}
+body.headcanon-site :is(.home-studio, main:has(.generator-grid)) .action-note span {
+  white-space: nowrap;
+}
+body.headcanon-site :is(.home-studio, main:has(.generator-grid)) .design-button {
+  display: flex;
+  min-height: var(--cta);
+  font-size: var(--action);
+  font-weight: 800;
+  letter-spacing: 0;
+  line-height: 1.3;
+  gap: 8px;
+  border-radius: 10px;
+  color: white;
+  background: var(--button);
+  border: none;
+  padding: 10px 12px;
+  margin: 0;
+}
+body.headcanon-site :is(.home-studio, main:has(.generator-grid)) .design-button svg {
+  width: 21px;
+  height: 21px;
+}
+@media (min-width: 901px) {
+  body.headcanon-site .home-studio {
+    padding-top: clamp(24px, 4vh, 50px);
+  }
+  body.headcanon-site .studio-heading {
+    margin-bottom: 26px;
+  }
+  body.headcanon-site :is(.home-studio, main:has(.generator-grid)) .generator-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto auto 1fr auto auto auto;
+    column-gap: 24px;
+    row-gap: 0;
+  }
+  body.headcanon-site
+    :is(.home-studio, main:has(.generator-grid))
+    :is(.generator-fields, .generator-preview) {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: 1/-1;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
+    padding: 0 24px 19px;
+  }
+  body.headcanon-site .generator-fields > :is(div:not(.type-tabs, .free-controls), label) {
+    margin-top: 18px;
+  }
+  body.headcanon-site .generator-fields > details {
+    margin: 10px 0 14px;
+  }
+  body.headcanon-site :is(.home-studio, main:has(.generator-grid)) .example-preview {
+    grid-row: 1/5;
+  }
+  body.headcanon-site :is(.home-studio, main:has(.generator-grid)) :is(.custom-controls, .free-controls) {
+    display: contents;
+  }
+  body.headcanon-site :is(.home-studio, main:has(.generator-grid)) .design-button {
+    grid-row: 6;
+  }
+  body.headcanon-site :is(.home-studio, main:has(.generator-grid)) .action-note {
+    grid-row: 7;
+  }
+  body.headcanon-site :is(.home-studio, main:has(.generator-grid)) .studio-links {
+    margin-top: 24px;
+  }
+}
+@media (min-width: 901px) and (max-width: 1100px) {
+  body.headcanon-site :is(.home-studio, main:has(.generator-grid)) {
+    padding-inline: 20px;
+  }
+  body.headcanon-site :is(.home-studio, main:has(.generator-grid)) .generator-grid {
+    column-gap: 16px;
+  }
+  body.headcanon-site
+    :is(.home-studio, main:has(.generator-grid))
+    :is(.generator-fields, .generator-preview) {
+    padding-inline: 18px;
+  }
+  body.headcanon-site :is(.home-studio, main:has(.generator-grid)) .type-tabs button {
+    font-size: 16px;
+    padding-inline: 1px;
+  }
+  body.headcanon-site :is(.home-studio, main:has(.generator-grid)) .generation-model {
+    display: block;
+    margin: 5px 0 0;
+  }
+}
+@media (max-width: 900px) {
+  body.headcanon-site :is(.home-studio, main:has(.generator-grid)) {
+    --reading: 16px;
+    --dense: 15px;
+    --info: 14px;
+    --action: 17px;
+    --cta: 48px;
+    --heading: 19px;
+  }
+  body.headcanon-site :is(.home-studio, main:has(.generator-grid)) .generation-model {
+    display: block;
+    margin: 6px 0 0;
+  }
+  body.headcanon-site :is(.home-studio, main:has(.generator-grid)) .generator-fields {
+    gap: 11px;
+  }
+  body.headcanon-site :is(.home-studio, main:has(.generator-grid)) :is(.free-example, .custom-example) {
+    padding: 10px 0;
+  }
+  body.headcanon-site :is(.home-studio, main:has(.generator-grid)) :is(.example-head, .type-tabs) {
+    min-height: 51px;
+  }
+  body.headcanon-site :is(.home-studio, main:has(.generator-grid)) .type-tabs button {
+    font-size: 15px;
+    gap: 4px;
+    padding-inline: 1px;
+  }
+  body.headcanon-site :is(.home-studio, main:has(.generator-grid)) .type-tabs svg {
+    width: 16px;
+  }
+  body.headcanon-site :is(.home-studio, main:has(.generator-grid)) .example-preview .example-head button {
+    font-size: 14px;
+    gap: 4px;
+  }
+  body.headcanon-site :is(.home-studio, main:has(.generator-grid)) .custom-controls {
+    min-height: 0;
+  }
+  body.headcanon-site :is(.home-studio, main:has(.generator-grid)) .mobile-credit {
+    font-size: 14px;
+  }
+}
+@media (max-width: 365px) {
+  body.headcanon-site :is(.home-studio, main:has(.generator-grid)) .example-head h2 {
+    font-size: 17px;
+  }
+  body.headcanon-site :is(.home-studio, main:has(.generator-grid)) .example-head svg {
+    display: none;
+  }
+  body.headcanon-site :is(.home-studio, main:has(.generator-grid)) .type-tabs {
+    gap: 3px;
+  }
+}
+body.headcanon-site :is(.home-studio, main:has(.generator-grid)) .sample-label {
+  vertical-align: middle;
+}
+body.headcanon-site :is(.home-studio, main:has(.generator-grid)) .custom-example .sample-label {
+  margin-right: 0;
+}
+body.headcanon-site
+  :is(.home-studio, main:has(.generator-grid))
+  :is(.free-controls, .custom-controls)
+  .action-note {
+  font-size: 14px;
+  line-height: 1.5;
+}
+@media (min-width: 901px) {
+  body.headcanon-site :is(.home-studio, main:has(.generator-grid)) .generator-fields > details {
+    align-self: start;
+  }
+}
+@media (max-width: 425px) {
+  body.headcanon-site :is(.home-studio, main:has(.generator-grid)) .custom-controls .action-note {
+    max-width: 300px;
+    margin: auto;
+  }
+}
+
+/* Type roles. */
+body.headcanon-site {
+  --copy: 17px;
+  --compact: 16px;
+  --note: 14px;
+  --detail: 15px;
+  --title: clamp(38px, 3.8vw, 48px);
+  --section: 27px;
+  --sub: 20px;
+  --act: 18px;
+  --corner: 17px;
+  --stroke: #e0dbf0;
+  --read: #232443;
+  --text-muted: #535778;
+  --focus: #681dda;
+  --page-wash: #f8f7fe;
+}
+body.headcanon-site
+  :where(main, #showcase, #features, #faq, #headcanon-basics, #writing-tools, #fandoms, footer) {
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+body.headcanon-site main h1 {
+  font-size: var(--title);
+  line-height: 1.15;
+  font-weight: 850;
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+}
+body.headcanon-site :is(main, #features, #showcase, #faq, #writing-tools, #headcanon-basics, #fandoms) h2 {
+  font-size: var(--section);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  font-weight: 800;
+  text-wrap: pretty;
+}
+body.headcanon-site :is(main, #features, #showcase, #faq, #headcanon-basics, #fandoms) h3 {
+  font-size: var(--sub);
+  font-weight: 750;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+body.headcanon-site :is(main, #features, #showcase, #headcanon-basics, #fandoms) :is(p, blockquote, li) {
+  font-size: var(--copy);
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+body.headcanon-site
+  :is(main, #features, #showcase, #headcanon-basics, #writing-tools, #fandoms)
+  :is(.text-xs, .text-sm, article p, table td, table th, blockquote p, button, summary),
+body.headcanon-site main :is(label, legend) {
+  font-size: var(--compact);
+  line-height: 1.5;
+}
+body.headcanon-site
+  :is(main, #features, #showcase, #fandoms)
+  :is(
+    small,
+    time,
+    .hc-by,
+    .hc-by span,
+    .hc-meta,
+    .hc-kicker,
+    .hc-tile small,
+    .price-disclosure,
+    .price-note,
+    .price-updated,
+    .sample-label
+  ),
+body.headcanon-site
+  :is(main, #features, #showcase, #fandoms)
+  :is(nav[aria-label="Breadcrumb"], nav[aria-label="Breadcrumb"] a),
+body.headcanon-site :is(#writing-tools, #showcase) .text-sm.text-slate-500,
+body.headcanon-site footer :is(a, p, li) {
+  font-size: var(--note);
+  line-height: 1.5;
+}
+body.headcanon-site main :is(label, legend, .hc-tabs button, summary) {
+  font-weight: 700;
+}
+body.headcanon-site
+  :is(main, .story-options)
+  :is(input:not([type="checkbox"], [type="radio"]), select, textarea) {
+  font:
+    600 16px/1.5 Nunito,
+    sans-serif;
+  min-height: 44px;
+  max-width: 100%;
+  min-width: 0;
+  border-color: var(--field-line);
+  border-radius: 10px;
+}
+body.headcanon-site main :is(.hc-search input) {
+  min-height: 0;
+}
+body.headcanon-site main :is(.hc-search, .hc-toolbar select) {
+  min-height: 46px;
+}
+body.headcanon-site :is(main, .home-studio) :is(input[type="checkbox"], input[type="radio"]) {
+  accent-color: var(--violet);
+}
+body.headcanon-site main :is(.design-button, button.bg-indigo-600, a.bg-indigo-600, .hc-toolbar .hc-primary) {
+  font-size: var(--act);
+  min-height: 50px;
+  line-height: 1.3;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-weight: 800;
+  letter-spacing: 0;
+  white-space: normal;
+}
+body.headcanon-site main :is(button, a, summary):not(.design-button) {
+  letter-spacing: 0;
+}
+body.headcanon-site
+  main
+  :is(
+    .hc-story,
+    .hc-tile,
+    .price-card,
+    .rounded-xl.border,
+    #writing-tool:not(.writing-studio),
+    .writing-studio > form,
+    .writing-studio > section
+  ),
+body.headcanon-site :is(#features, #showcase) .rounded-xl.border {
+  border-radius: var(--corner);
+  border-color: var(--stroke);
+  box-shadow: 0 3px 12px #31245b04;
+}
+body.headcanon-site
+  :is(main, #features, #showcase, #headcanon-basics, #faq, #writing-tools, #fandoms)
+  :is(.border-slate-200, .border-slate-300) {
+  border-color: var(--stroke);
+}
+body.headcanon-site
+  :is(main, #features, #showcase, #headcanon-basics, #faq, #writing-tools)
+  :is(.text-slate-500, .text-slate-600) {
+  color: var(--text-muted);
+}
+body.headcanon-site
+  :is(main, #features, #showcase, #headcanon-basics, #writing-tools, #faq)
+  :is(.text-slate-700, .text-slate-800, .text-slate-900) {
+  color: var(--read);
+}
+body.headcanon-site .hc-actions :is(button, summary, a),
+body.headcanon-site .character-list .hc-actions :is(button, summary, a),
+body.headcanon-site #showcase .hc-actions :is(button, summary, a) {
+  font-size: var(--note);
+  line-height: 1.5;
+  font-weight: 700;
+  min-height: 38px;
+}
+body.headcanon-site :is(.hc-actions .hc-saved, .hc-tabs button[aria-pressed="true"]) {
+  color: var(--violet);
+}
+body.headcanon-site main :is(button, a)[aria-pressed="true"] {
+  font-weight: 800;
+}
+body.headcanon-site .site-row :is(a:not(.wordmark), button) {
+  font-size: 15px;
+}
+body.headcanon-site .hc-page .hc-intro,
+body.headcanon-site .character-article > header p,
+body.headcanon-site .pricing-page header p,
+body.headcanon-site main h1 + p {
+  font-size: var(--copy);
+  line-height: 1.6;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-top: 8px;
+}
+/* Homepage. */
+body.headcanon-site :is(#showcase, #features) {
+  padding-block: 54px;
+}
+body.headcanon-site #features {
+  background: linear-gradient(180deg, #f8f7ff, #fbfaff 50%, #f7f8ff);
+}
+body.headcanon-site #features .mb-20 {
+  margin-bottom: 52px;
+}
+body.headcanon-site #features h2,
+body.headcanon-site #showcase .mb-12 {
+  margin-bottom: 24px;
+}
+body.headcanon-site #features :is(.grid, .gap-8) {
+  gap: 20px;
+}
+body.headcanon-site #features :is(li, .rounded-xl) {
+  padding: 24px;
+}
+body.headcanon-site #features ol li {
+  text-align: left;
+  align-items: flex-start;
+  display: grid;
+  grid-template-columns: 46px 1fr;
+  grid-template-rows: auto auto 1fr;
+  column-gap: 14px;
+}
+body.headcanon-site #features ol li > div {
+  grid-row: 1/3;
+  width: 46px;
+  height: 46px;
+  align-self: center;
+  margin: 0;
+  border-radius: 14px;
+  background: var(--lavender);
+}
+body.headcanon-site #features ol li > div svg {
+  width: 23px;
+  height: 23px;
+}
+body.headcanon-site #features ol li > span {
+  color: #6a25d9;
+  font-size: 14px;
+  line-height: 1.4;
+  margin: 0;
+  font-weight: 700;
+}
+body.headcanon-site #features ol li:nth-child(2) > div {
+  background: var(--mint);
+}
+body.headcanon-site #features ol li:nth-child(2) :is(svg, span) {
+  color: #057467;
+}
+body.headcanon-site #features ol li:nth-child(3) > div {
+  background: #ffe7f3;
+}
+body.headcanon-site #features ol li:nth-child(3) :is(svg, span) {
+  color: #ad2669;
+}
+body.headcanon-site #features ol h3 {
+  margin: 1px 0 0;
+}
+body.headcanon-site #features ol p {
+  grid-column: 1/-1;
+  margin: 15px 0 0;
+}
+body.headcanon-site #features #featured-examples h2 {
+  margin-bottom: 8px;
+}
+body.headcanon-site #featured-examples > p {
+  font-size: var(--detail);
+  max-width: 720px;
+  margin: 0 auto 24px;
+  text-wrap: balance;
+}
+body.headcanon-site #featured-examples article p:first-child {
+  font-size: 18px;
+  font-weight: 750;
+  margin: 0 0 10px;
+}
+body.headcanon-site #featured-examples article p:first-child span {
+  font-size: var(--note);
+}
+body.headcanon-site #features #featured-examples article p:last-child,
+body.headcanon-site #showcase .showcase-results .whitespace-pre-wrap {
+  font-size: var(--compact);
+  line-height: 1.55;
+}
+body.headcanon-site #showcase .showcase-results h3 {
+  font-size: 18px;
+}
+body.headcanon-site #showcase .showcase-results h3 span,
+body.headcanon-site #showcase .showcase-results .text-slate-500,
+body.headcanon-site #showcase .showcase-results button {
+  font-size: var(--note);
+}
+body.headcanon-site #showcase .showcase-results button {
+  white-space: normal;
+}
+body.headcanon-site #showcase .showcase-results > div > div {
+  padding-inline: 20px;
+}
+body.headcanon-site #faq :is(button, h3) {
+  font-size: var(--copy);
+  line-height: 1.5;
+  font-weight: 700;
+  text-align: left;
+}
+body.headcanon-site #faq [role="region"] div {
+  font-size: var(--copy);
+  line-height: 1.6;
+  font-weight: 400;
+  color: var(--read);
+  max-width: 76ch;
+}
+body.headcanon-site #faq [data-state="open"] > button {
+  color: var(--violet);
+}
+body.headcanon-site #faq [data-state="open"] svg {
+  color: var(--violet);
+}
+body.headcanon-site #writing-tools a {
+  font-size: var(--compact);
+  line-height: 1.5;
+  font-weight: 700;
+  min-height: 32px;
+}
+body.headcanon-site #writing-tools li p {
+  font-size: var(--note);
+  line-height: 1.5;
+}
+body.headcanon-site #headcanon-basics p {
+  font-size: var(--copy);
+  line-height: 1.6;
+}
+body.headcanon-site #headcanon-basics :is(blockquote, table) {
+  font-size: var(--compact);
+}
+body.headcanon-site #headcanon-basics p,
+body.headcanon-site #headcanon-basics blockquote {
+  max-width: 76ch;
+}
+body.headcanon-site #headcanon-basics :is(td, th) {
+  padding: 14px 16px;
+}
+body.headcanon-site :is(#headcanon-basics, #faq, #features, #writing-tools, #featured-examples, #showcase) {
+  scroll-margin-top: 80px;
+}
+
+/* Reading, guides and tool pages */
+body.headcanon-site main :is(.hc-page h1, .character-article > header h1) {
+  font-size: var(--title);
+}
+body.headcanon-site main .hc-tabs button {
+  font-size: var(--compact);
+  line-height: 1.5;
+  min-height: 44px;
+  padding: 10px 13px;
+}
+body.headcanon-site main :is(.hc-tile, .hc-story, .hc-grid) p {
+  font-size: var(--compact);
+  line-height: 1.55;
+}
+body.headcanon-site main .hc-by span,
+body.headcanon-site main .hc-tile small {
+  font-weight: 700;
+}
+body.headcanon-site main .hc-toolbar button:not(.hc-primary) {
+  font-size: var(--detail);
+}
+body.headcanon-site main .hc-grid .hc-tile {
+  display: flex;
+  flex-direction: column;
+}
+body.headcanon-site main .hc-grid .hc-tile .hc-actions {
+  margin-top: auto;
+}
+body.headcanon-site .character-article > header p {
+  max-width: 72ch;
+}
+body.headcanon-site main .character-list .hc-story > p,
+body.headcanon-site main article:not(.hc-story, .hc-tile) section:not(.character-list) p,
+body.headcanon-site main article > header p,
+body.headcanon-site main .character-article > section:not(.character-list) {
+  font-size: var(--copy);
+  line-height: 1.6;
+  font-weight: 400;
+  max-width: 74ch;
+}
+body.headcanon-site main .character-list .hc-story {
+  padding: 21px 0 16px;
+  border-radius: 0;
+  box-shadow: none;
+}
+body.headcanon-site main .character-list .hc-actions {
+  gap: 10px;
+}
+body.headcanon-site main .character-list .hc-actions :is(button, summary, a) {
+  font-size: var(--detail);
+}
+body.headcanon-site main .character-list .hc-between :is(a, button),
+body.headcanon-site .hc-shelf .hc-between a {
+  font-size: var(--compact);
+}
+body.headcanon-site main .character-article nav[aria-label="Breadcrumb"] {
+  margin-bottom: 20px;
+}
+body.headcanon-site main .character-list .hc-by span {
+  font-size: var(--note);
+}
+body.headcanon-site main article > nav h2,
+body.headcanon-site main :is(.hc-tile h2, .hc-story h2, .hc-grid h2, .hc-tile h3) {
+  font-size: var(--sub);
+}
+body.headcanon-site main .mx-auto.max-w-3xl :is(section p, section li),
+body.headcanon-site .pricing-page > div:last-of-type :is(p, li) {
+  font-size: var(--copy);
+  line-height: 1.6;
+}
+body.headcanon-site main :is(.mt-12.space-y-10, .mt-12.space-y-12) h2 {
+  font-size: clamp(21px, 2vw, 24px);
+}
+body.headcanon-site main :is(.mt-12.space-y-10, .mt-12.space-y-12) section + section {
+  padding-top: 24px;
+  margin-top: 28px;
+  border-top: 1px solid var(--stroke);
+}
+body.headcanon-site
+  main
+  :is(
+    header .text-sm.text-slate-500,
+    .mx-auto > p.text-sm.font-medium,
+    .mb-8 > p.text-sm.font-medium,
+    .hc-kicker
+  ) {
+  font-size: var(--note);
+  line-height: 1.5;
+}
+body.headcanon-site main :is(.mx-auto > p.text-sm.font-medium, .mb-8 > p.text-sm.font-medium) {
+  font-weight: 750;
+}
+body.headcanon-site main :is(nav.text-sm, .text-sm a, .hc-people a) {
+  font-size: var(--detail);
+  line-height: 1.5;
+}
+body.headcanon-site main nav[aria-label="Breadcrumb"] a {
+  font-size: var(--note);
+}
+body.headcanon-site main .mb-8.max-w-3xl {
+  max-width: 880px;
+}
+body.headcanon-site main :is(.locale-generator, #writing-tool, .hc-page, .generator-fields) label {
+  font-size: var(--compact);
+  font-weight: 700;
+}
+body.headcanon-site main .writing-studio form > p,
+body.headcanon-site main :is(#writing-tool, .locale-generator) :is(.text-xs, .text-sm.text-slate-500) {
+  font-size: var(--note);
+  line-height: 1.5;
+}
+body.headcanon-site main .writing-studio form button[type="submit"],
+body.headcanon-site main .writing-studio form button.bg-indigo-600 {
+  min-height: 50px;
+  font-size: var(--act);
+  border-radius: 10px;
+}
+body.headcanon-site main .writing-studio .sample-copy,
+body.headcanon-site main .writing-studio .batch-list li,
+body.headcanon-site .price-card .batch-list li {
+  font-size: var(--copy);
+  line-height: 1.6;
+  font-weight: 400;
+}
+body.headcanon-site main :is(.writing-studio, .price-card, .generator-preview) .example-head h2 {
+  font-size: 22px;
+  line-height: 1.3;
+}
+body.headcanon-site main .sample-rule,
+body.headcanon-site .examples-dialog .sample-rule {
+  font-size: var(--detail);
+  line-height: 1.5;
+}
+body.headcanon-site main .example-preview button {
+  font-size: var(--compact);
+  min-height: 44px;
+  font-weight: 700;
+}
+body.headcanon-site .examples-dialog .batch-list li {
+  font-size: var(--copy);
+  line-height: 1.6;
+}
+body.headcanon-site .examples-dialog .example-head h2 {
+  font-size: 22px;
+}
+body.headcanon-site .hc-dialog :is(p, label, button, summary) {
+  font-size: var(--compact);
+  line-height: 1.5;
+}
+body.headcanon-site .hc-dialog h2 {
+  font-size: 22px;
+}
+body.headcanon-site main :is(.hc-grid, .grid) article :is(p.text-sm, li.text-sm),
+body.headcanon-site main article.rounded-xl :is(p, li) {
+  font-size: var(--compact);
+  line-height: 1.5;
+}
+body.headcanon-site main .grid :is(h2.text-xl, h3.text-xl) {
+  font-size: var(--sub);
+}
+body.headcanon-site main .grid button {
+  white-space: normal;
+}
+body.headcanon-site main .pricing-page {
+  padding-top: 44px;
+}
+body.headcanon-site main .pricing-page header {
+  margin-bottom: 32px;
+}
+body.headcanon-site main .pricing-page h1 {
+  font-size: clamp(40px, 4.3vw, 54px);
+}
+body.headcanon-site main .price-card {
+  padding: 20px 24px;
+}
+body.headcanon-site main .price-card .example-head {
+  min-height: 52px;
+  padding-bottom: 14px;
+}
+body.headcanon-site main .price-card .pack-metrics li {
+  font-size: 18px;
+  line-height: 1.5;
+  padding: 14px 0;
+  font-weight: 750;
+}
+body.headcanon-site main .price-card .batch-list li {
+  font-size: var(--copy);
+  line-height: 1.6;
+  min-height: 64px;
+}
+body.headcanon-site main .price-card p:not(.price-note) {
+  font-size: var(--compact);
+  line-height: 1.5;
+}
+body.headcanon-site main .price-link {
+  font-size: var(--compact);
+  min-height: 44px;
+}
+body.headcanon-site main .price-card :is(.price-disclosure, .price-note) {
+  font-size: var(--note);
+  line-height: 1.5;
+}
+body.headcanon-site main .price-card .price-disclosure {
+  margin-top: auto;
+  row-gap: 3px;
+}
+body.headcanon-site main :is(.locale-generator, form) button {
+  white-space: normal;
+}
+body.headcanon-site .home-studio .generator-fields .story-options :is(label span, select, textarea) {
+  font-weight: 600;
+}
+body.headcanon-site main .generator-fields > fieldset {
+  margin: 16px 0 0;
+}
+body.headcanon-site main .generator-fields > fieldset button {
+  font-size: var(--detail);
+  border-color: var(--line);
+}
+body.headcanon-site main .generator-fields > fieldset [aria-pressed="true"] {
+  background: var(--lavender);
+  color: var(--violet);
+}
+body.headcanon-site :is(.generator-grid, .home-studio) .design-button {
+  font-size: var(--act);
+}
+body.headcanon-site :is(.home-studio, main:has(.generator-grid)) .action-note span,
+body.headcanon-site :is(.home-studio, main:has(.generator-grid)) .action-note {
+  font-weight: 500;
+}
+body.headcanon-site main .generator-fields label span {
+  color: var(--dim);
+}
+body.headcanon-site
+  main
+  :is(.locale-generator, #writing-tool, #generator)
+  :is(button, input, textarea, select) {
+  max-width: 100%;
+}
+body.headcanon-site main :is(.hc-tabs, .hc-actions, .hc-toolbar, .hc-between, .price-disclosure) {
+  flex-wrap: wrap;
+}
+body.headcanon-site :is(.hc-page, main) button:focus-visible {
+  outline: 3px solid #9568fe;
+  outline-offset: 2px;
+}
+@media (max-width: 900px) {
+  body.headcanon-site {
+    --copy: 16px;
+    --compact: 15px;
+    --title: clamp(31px, 6vw, 38px);
+    --section: 23px;
+    --sub: 18px;
+    --act: 17px;
+    --detail: 14px;
+    --corner: 15px;
+  }
+  body.headcanon-site main :is(.writing-studio, .price-card, .generator-preview) .example-head h2 {
+    font-size: 19px;
+  }
+  body.headcanon-site main .example-preview .example-head button {
+    font-size: 14px;
+  }
+  body.headcanon-site
+    main
+    :is(.design-button, button.bg-indigo-600, a.bg-indigo-600, .hc-toolbar .hc-primary) {
+    min-height: 48px;
+    padding: 10px 14px;
+  }
+  body.headcanon-site main :is(.hc-tabs, .character-list .hc-tabs) {
+    gap: 4px;
+  }
+  body.headcanon-site main .hc-tabs button {
+    padding: 8px 9px;
+  }
+  body.headcanon-site .character-list .hc-actions {
+    gap: 6px;
+  }
+  body.headcanon-site main .price-card {
+    padding: 16px;
+  }
+  body.headcanon-site main .pricing-page {
+    padding-top: 30px;
+  }
+  body.headcanon-site main .pricing-page h1 {
+    font-size: 36px;
+  }
+  body.headcanon-site main .price-card .pack-metrics li {
+    font-size: 16px;
+  }
+  body.headcanon-site main .price-card .batch-list li {
+    font-size: 16px;
+  }
+  body.headcanon-site .site-row :is(a:not(.wordmark), button) {
+    font-size: 14px;
+  }
+  body.headcanon-site #features ol li {
+    padding: 18px;
+  }
+  body.headcanon-site #features :is(.grid, .gap-8) {
+    gap: 14px;
+  }
+  body.headcanon-site :is(#features, #showcase) {
+    padding-block: 38px;
+  }
+  body.headcanon-site #features .mb-20 {
+    margin-bottom: 36px;
+  }
+  body.headcanon-site #headcanon-basics :is(td, th) {
+    padding: 9px 8px;
+  }
+}
+@media (max-width: 780px) {
+  body.headcanon-site #features .mb-20 > .grid,
+  body.headcanon-site .showcase-results {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  body.headcanon-site main .character-list .hc-actions :is(button, summary, a) {
+    font-size: 14px;
+  }
+  body.headcanon-site main .hc-actions {
+    gap: 6px;
+  }
+  body.headcanon-site #features #featured-examples article {
+    padding: 18px;
+  }
+  body.headcanon-site #headcanon-basics :is(th, td) {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+}
+
+body.headcanon-site main a.whitespace-nowrap.inline-flex {
+  white-space: normal;
+  height: auto;
+  min-height: 44px;
+  text-align: center;
+  max-width: 100%;
+  line-height: 1.4;
+}
+body.headcanon-site main h1[class],
+body.headcanon-site main h1 {
+  color: transparent;
+  background-image: var(--splash);
+  background-clip: text;
+}
+body.headcanon-site :is(#features, #featured-examples) ol li p.text-sm,
+body.headcanon-site #faq .mb-16 > p {
+  font-size: var(--copy);
+  line-height: 1.6;
+}
+body.headcanon-site #faq .mb-16 {
+  margin-bottom: 26px;
+}
+body.headcanon-site #faq {
+  padding-block: 52px;
+}
+body.headcanon-site #faq .mb-20 {
+  margin-bottom: 44px;
+}
+body.headcanon-site #showcase .showcase-results > div > div:last-child {
+  column-gap: 6px;
+}
+body.headcanon-site #showcase .showcase-results > div > div:last-child > button {
+  padding-inline: 6px;
+  gap: 4px;
+  flex: auto;
+  min-height: 40px;
+  line-height: 1.3;
+}
+body.headcanon-site #showcase .showcase-results > div > div:last-child > button svg {
+  width: 15px;
+  height: 15px;
+}
+body.headcanon-site #showcase .showcase-results > div > div:last-child .hc-actions {
+  gap: 6px;
+  justify-content: space-between;
+}
+body.headcanon-site .hc-story .hc-actions,
+body.headcanon-site .hc-tile .hc-actions {
+  column-gap: 6px;
+  row-gap: 2px;
+}
+body.headcanon-site .hc-grid .hc-actions :is(button, summary),
+body.headcanon-site #showcase .hc-actions :is(button, summary) {
+  padding-inline: 3px;
+  gap: 5px;
+}
+body.headcanon-site :is(.hc-shelf:not(.character-list), .hc-page) .hc-story .hc-actions {
+  margin-top: auto;
+  justify-content: space-between;
+}
+body.headcanon-site .hc-grid .hc-story > p {
+  margin-bottom: 16px;
+}
+body.headcanon-site .hc-grid .hc-story .hc-actions > details:not([open]) summary {
+  padding-right: 1px;
+}
+body.headcanon-site .hc-grid .hc-story .hc-actions > details summary:after {
+  margin-left: 2px;
+}
+body.headcanon-site .hc-grid .hc-story .hc-actions > button {
+  padding-inline: 2px;
+}
+body.headcanon-site .character-list .hc-story .hc-actions {
+  justify-content: flex-start;
+  column-gap: 20px;
+}
+body.headcanon-site main .hc-search {
+  height: 48px;
+  padding-block: 0;
+}
+body.headcanon-site .hc-toolbar .hc-search input {
+  background: none;
+  border: 0;
+  min-height: 0;
+  height: 42px;
+}
+body.headcanon-site .hc-search:focus-within {
+  outline: none;
+  box-shadow: 0 0 0 3px #e9e3ff;
+}
+body.headcanon-site .batch-list li > span,
+body.headcanon-site .price-card .batch-list li > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-width: 34px;
+  width: 34px;
+  height: 30px;
+  padding: 0;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  font-size: 15px;
+  line-height: 1.25;
+}
+body.headcanon-site .hc-grid .hc-tile h3 {
+  line-height: 1.35;
+}
+body.headcanon-site .writing-examples {
+  display: none;
+}
+body.headcanon-site main .writing-studio form > button[type="button"].w-full {
+  background: var(--button);
+  color: white;
+  border: 0;
+  font-size: var(--act);
+  font-weight: 800;
+  min-height: 50px;
+}
+body.headcanon-site main .writing-studio form > p.text-sm {
+  font-size: var(--note);
+  line-height: 1.5;
+}
+body.headcanon-site main .writing-studio form > fieldset > div p {
+  font-size: var(--note);
+  line-height: 1.5;
+}
+body.headcanon-site main .writing-studio .sample-copy {
+  font-size: var(--copy);
+}
+body.headcanon-site .pricing-page .price-card > .price-note {
+  margin-bottom: 6px;
+}
+body.headcanon-site .hc-grid .hc-story .hc-by {
+  font-size: 14px;
+  font-weight: 600;
+}
+body.headcanon-site #features .mb-20 > .grid div.rounded-xl h3 {
+  margin-bottom: 7px;
+}
+body.headcanon-site main article:not(.hc-tile, .hc-story) > header p:not(.text-sm) {
+  font-size: var(--copy);
+  line-height: 1.6;
+}
+body.headcanon-site main :is([role="region"], #reading-notes) p {
+  font-size: var(--copy);
+  line-height: 1.6;
+}
+body.headcanon-site main .locale-generator form a,
+body.headcanon-site main .locale-generator form button {
+  min-height: 44px;
+  height: auto;
+  white-space: normal;
+  line-height: 1.45;
+}
+body.headcanon-site main .hc-tabs button {
+  min-height: 44px;
+}
+body.headcanon-site main :is(.hc-tile, .hc-story) .hc-actions button {
+  font-size: 14px;
+  line-height: 1.5;
+}
+body.headcanon-site main .character-list .hc-story .hc-actions button {
+  font-size: var(--detail);
+}
+body.headcanon-site main .character-list .hc-actions :is(summary, button) {
+  min-height: 42px;
+}
+body.headcanon-site .price-card .batch-list li::marker {
+  font-size: 0;
+}
+body.headcanon-site .writing-studio form > button {
+  margin-bottom: 0;
+}
+body.headcanon-site .writing-studio > form {
+  display: flex;
+  flex-direction: column;
+}
+body.headcanon-site .writing-studio > form > fieldset {
+  margin-bottom: 14px;
+}
+body.headcanon-site .writing-studio > form > p {
+  margin-bottom: 15px;
+}
+body.headcanon-site main .writing-studio > form > fieldset > label > textarea {
+  min-height: 74px;
+  height: 78px;
+}
+body.headcanon-site main .writing-studio > form > fieldset > div textarea {
+  height: 76px;
+}
+body.headcanon-site main .writing-studio > form > fieldset > div {
+  padding: 14px;
+  background: #f8f6ff;
+}
+body.headcanon-site .hc-grid .hc-story > .hc-by {
+  gap: 7px;
+}
+body.headcanon-site main .character-article > header p {
+  font-size: var(--copy);
+  font-weight: 500;
+}
+body.headcanon-site .home-studio #generator .type-tabs button {
+  font-weight: 700;
+}
+body.headcanon-site .home-studio #generator .type-tabs button[aria-pressed="true"] {
+  font-weight: 800;
+}
+body.headcanon-site .home-studio .generator-fields .story-options summary {
+  font-size: var(--compact);
+}
+body.headcanon-site .generator-grid .custom-controls > .action-note {
+  font-size: 14px;
+}
+body.headcanon-site .writing-studio .sample-copy {
+  line-height: 1.6;
+}
+@media (min-width: 901px) {
+  body.headcanon-site main .writing-studio {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+  body.headcanon-site .writing-studio > section {
+    position: static;
+  }
+  body.headcanon-site .writing-studio form fieldset {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 14px;
+  }
+  body.headcanon-site .writing-studio form fieldset > label {
+    margin-bottom: 0;
+  }
+  body.headcanon-site .writing-studio form fieldset > label:has(textarea) {
+    grid-column: 1/-1;
+  }
+  body.headcanon-site .writing-studio form fieldset > label:has(textarea) + label {
+    grid-column: 1/-1;
+  }
+  body.headcanon-site .writing-studio form fieldset > div {
+    grid-column: 1/-1;
+    margin: 0;
+  }
+  body.headcanon-site .writing-studio form fieldset > div > label {
+    margin: 0 0 9px;
+  }
+  body.headcanon-site .writing-studio form fieldset > label:has(textarea):nth-child(even) {
+    grid-column: 1/-1;
+  }
+  body.headcanon-site .writing-studio form fieldset > label:has(textarea):nth-child(even) + label {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  body.headcanon-site .writing-studio form fieldset > label:has(textarea):nth-child(odd) + label {
+    grid-column: 1/-1;
+  }
+  body.headcanon-site .writing-studio form > button {
+    margin-top: auto;
+  }
+  body.headcanon-site .writing-studio .writing-examples {
+    display: block;
+    padding: 10px 0 0;
+    margin: 0;
+  }
+  body.headcanon-site .writing-studio .writing-examples li {
+    padding: 14px 8px;
+    border-bottom: 1px solid var(--stroke);
+    min-height: 72px;
+  }
+  body.headcanon-site .writing-studio .writing-examples li:last-child {
+    border-bottom: none;
+  }
+  body.headcanon-site .writing-studio .writing-examples li[aria-current="true"] {
+    background: #f8f5ff;
+    border-radius: 10px;
+    border-color: transparent;
+  }
+  body.headcanon-site .writing-studio .writing-examples li[aria-current="true"] span {
+    background: #6c27dc;
+    color: #fff;
+  }
+  body.headcanon-site .writing-studio .example-preview:has(.writing-examples) .custom-example {
+    display: none;
+  }
+  body.headcanon-site main .writing-studio .writing-examples .examples-note {
+    color: var(--dim);
+    font-size: 14px;
+    line-height: 1.5;
+    margin-top: 14px;
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
+  }
+  body.headcanon-site main .writing-studio .example-head h2 {
+    font-size: 20px;
+  }
+}
+@media (max-width: 1050px) {
+  body.headcanon-site .hc-grid .hc-story .hc-actions {
+    justify-content: flex-start;
+  }
+  body.headcanon-site #showcase .showcase-results > div > div:last-child > button {
+    flex: 1 1 auto;
+  }
+}
+@media (max-width: 620px) {
+  body.headcanon-site .hc-grid .hc-story .hc-actions {
+    column-gap: 8px;
+  }
+  body.headcanon-site .character-list .hc-story .hc-actions {
+    column-gap: 10px;
+  }
+  body.headcanon-site .hc-grid .hc-story .hc-actions > button,
+  body.headcanon-site .hc-grid .hc-story .hc-actions > details summary {
+    padding-inline: 1px;
+  }
+  body.headcanon-site .hc-grid .hc-story > p {
+    margin-bottom: 12px;
+  }
+  body.headcanon-site .price-card .batch-list li > span {
+    min-width: 30px;
+    width: 30px;
+    height: 27px;
+  }
+  body.headcanon-site main .price-card .batch-list li {
+    padding-block: 12px;
+  }
+  body.headcanon-site main .writing-studio > form,
+  body.headcanon-site main .writing-studio > section {
+    padding-inline: 15px;
+  }
+  body.headcanon-site #faq {
+    padding-block: 30px;
+  }
+  body.headcanon-site #faq button {
+    gap: 12px;
+  }
+}
+@media (max-width: 365px) {
+  body.headcanon-site #showcase .showcase-results > div > div:last-child > button svg {
+    display: none;
+  }
+  body.headcanon-site #showcase .showcase-results > div > div:last-child > button {
+    padding-inline: 4px;
+  }
+  body.headcanon-site .hc-actions .copy-label {
+    display: none;
+  }
+  body.headcanon-site main .character-list .hc-story .hc-actions {
+    gap: 6px;
+  }
+  body.headcanon-site main .character-list .hc-story .hc-actions :is(summary, button) {
+    padding-inline: 2px;
+  }
+}
+@media (min-width: 901px) {
+  body.headcanon-site .writing-studio .writing-examples li {
+    padding-block: 18px;
+  }
+}
+body.headcanon-site main h1[class],
+body.headcanon-site main h1 {
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+@media (min-width: 760px) {
+  body.headcanon-site main .hc-grid:has(> :nth-child(4):last-child),
+  body.headcanon-site main .hc-grid:has(> :nth-child(2):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  body.headcanon-site main .hc-grid:has(> :only-child) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (forced-colors: active) {
+  body.headcanon-site main h1[class],
+  body.headcanon-site main h1 {
+    -webkit-text-fill-color: currentColor;
+    color: CanvasText;
+  }
+}
+body.headcanon-site main > article.max-w-3xl :is(header, section, div) p:not(.text-xs),
+body.headcanon-site main > article.max-w-3xl section li,
+body.headcanon-site #headcanon-basics section > p,
+body.headcanon-site #headcanon-basics section > ul li,
+body.headcanon-site main .character-list .hc-story > p,
+body.headcanon-site main .character-article > section:not(.character-list) p {
+  font-size: var(--copy) !important;
+  line-height: 1.6 !important;
+}
+body.headcanon-site #credit-terms {
+  margin-top: 0;
+}
+body.headcanon-site .custom-controls .action-note a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--stroke);
+}
+body.headcanon-site .custom-controls .action-note a:hover {
+  color: var(--violet);
+}
+body.headcanon-site .generator-grid .action-note .sr-only {
+  white-space: normal;
+}
+body.headcanon-site .generator-grid .design-button {
+  white-space: normal;
+  height: auto;
+}
+body.headcanon-site .generator-preview > .custom-controls > .generator-notices {
+  grid-row: 5;
+  font-size: var(--note);
+}
+body.headcanon-site .generator-notices p {
+  font-size: var(--note);
+  padding-bottom: 8px;
+}
+body.headcanon-site .generator-notices [role="alert"] {
+  color: #bc1552;
+}
+body.headcanon-site #headcanon-cost-title {
+  scroll-margin-top: 90px;
+}

@@ -109,3 +109,15 @@ node node_modules/next/dist/bin/next dev --webpack -H 127.0.0.1 -p 3053
 - [精选示例](http://127.0.0.1:3054/#featured-examples) 展示另外 6 位角色。两组分别从现有角色库选取，保留 12 个不同的详情链接。
 - [写作工具](http://127.0.0.1:3054/#writing-tools) 增加关系生成器入口，共 18 个不同的工具链接。双列显示 9 行，三列显示 6 行。
 - 在此目录按全站设计意向版3的本地命令启动，端口改为 3054。审核环境关闭真实登录、支付与在线生成，浏览器本地收藏按端口分开保存。未推送或部署。
+
+### 全站设计意向版5 · 首页按钮和字号提案
+
+- [全站设计意向版5](http://127.0.0.1:3055/) 可在顶部切换到[全站设计意向版4 对照](http://127.0.0.1:3055/?view=before)，另有[有积分](http://127.0.0.1:3055/?mode=paid)和[未登录](http://127.0.0.1:3055/?mode=guest)的模拟状态。原版基准为 0108965。
+- 本地预览目录 `~/Documents/Codex/2026-12-15/https-chatgpt-com-c-6b211eae-4574/outputs/headcanon-layout-5`，入口为 `node preview.cjs`。从全站设计意向版4现有 Pages 构建读取界面。预览样式和账户模拟独立于生产代码，禁止真实交易。桌面统一两侧按钮位置，零积分收起禁用按钮，手机保留单列，按上站规范校准字号。具体值及 Chrome 核验见 DESIGN.md。
+- [桌面前后对照](file:///E:/图片/Headcanon全站设计意向版5/01-desktop.png) 与 [手机三状态](file:///E:/图片/Headcanon全站设计意向版5/02-mobile.png) 均为 1254 × 1254。仅供审核，未发布。
+
+### 全站设计意向版6 · 首页及内页统一排版
+
+- 2026-12-16，待审核。[本地效果图册](http://127.0.0.1:3056/gallery) · [全站预览](http://127.0.0.1:3056/) · [现版对照](http://127.0.0.1:3056/?view=before) · [首页下半部分](http://127.0.0.1:3056/#features) · [作品专题](http://127.0.0.1:3056/fandom/jujutsu-kaisen) · [有积分](http://127.0.0.1:3056/?mode=paid) · [定价](http://127.0.0.1:3056/pricing)。全站设计意向版5留在 3055。
+- 目录 `~/Documents/Codex/2026-12-15/https-chatgpt-com-c-6b211eae-4574/outputs/headcanon-layout-6`。本地基准为全站设计意向版4 现有构建 0108965，从工程目录启动 `node node_modules/next/dist/bin/next start -H 127.0.0.1 -p 3057`，再从预览目录启动 `node preview.cjs`，仅监听 127.0.0.1:3056。review.css 和 review.js 为独立预览层，gallery.html 为图册。账户、积分和初始收藏为模拟数据，不连接真实交易或在线生成。
+- [原图目录](file:///E:/图片/Headcanon全站设计意向版6/) 共 31 张 1254 × 1254 PNG，31.png 对应首页 06 B。离线文件为预览目录内的 Headcanon-全站设计意向版6.pdf。覆盖首页各区、作品、角色、配对、收藏、工具、定价、指南、信息页与移动多语言。详细字号和按钮实测见 DESIGN.md。未发布。

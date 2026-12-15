@@ -77,6 +77,12 @@ test("home and writing tools hide purchase controls when closed or not yet loade
   for (const enabled of [false, undefined]) assert.ok(!hero(enabled).includes("Buy 100 credits"));
   assert.ok(hero(false).includes("Credit purchases are temporarily paused"));
   assert.ok(hero(true).includes("Buy 100 credits"));
+  assert.doesNotMatch(hero(true), /type="submit"/);
+  const paid = render(HeroSection, { characterName: "Mira", workName: "", mode: "character",
+    options: { relationshipKind: "any", tone: "any", scenario: "" }, balance: 8, paymentsEnabled: true });
+  assert.match(paid, /Generate 5 custom ideas/);
+  assert.match(paid, /7 after successful generation/);
+  assert.doesNotMatch(paid, /Buy 100 credits/);
   for (const kind of ["scenario", "dialogue", "plot"]) {
     account = state(false);
     const html = render(PaidWritingTool, { kind });
@@ -85,6 +91,9 @@ test("home and writing tools hide purchase controls when closed or not yet loade
     assert.ok(html.includes("Generate 5"));
     account = state(true);
     assert.ok(render(PaidWritingTool, { kind }).includes("Buy 100 credits"));
+    assert.doesNotMatch(render(PaidWritingTool, { kind }), /type="submit"/);
+    account = state(true, 8);
+    assert.match(render(PaidWritingTool, { kind }), /type="submit"/);
     account = null;
     assert.ok(!render(PaidWritingTool, { kind }).includes("Buy 100 credits"));
   }

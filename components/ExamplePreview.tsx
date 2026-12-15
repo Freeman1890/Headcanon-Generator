@@ -77,6 +77,7 @@ export function ExamplePreview({
             <span className="sample-label custom">
               <Sparkles size={17} /> Custom AI example
             </span>
+            <span className="generation-model">Generation: DeepSeek V4.1 Flash · English</span>
             <p className="sample-rule">Example rule: {sample.rule}</p>
           </>
         )}
@@ -100,6 +101,21 @@ export function ExamplePreview({
           </button>
         )}
       </div>
+      {writing && (
+        <div className="writing-examples">
+          <ol className="batch-list">
+            {ideas.map((line, i) => (
+              <li key={line} aria-current={i === index ? "true" : undefined}>
+                <span>0{i + 1}</span>
+                {line}
+              </li>
+            ))}
+          </ol>
+          <p className="examples-note">
+            These examples are prewritten. Your custom batch uses your own inputs.
+          </p>
+        </div>
+      )}
       <div className="mobile-credit">
         <span>5 custom {writing ? "results" : "ideas"} · 1 credit</span>
         <a href="/pricing">$9.90 / 100 credits</a>
