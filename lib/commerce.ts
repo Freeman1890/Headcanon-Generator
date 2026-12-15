@@ -1,4 +1,5 @@
 export type AccountState = {
+  review?: boolean;
   receipt?: import("./measurement").PackReceipt;
   user: { id: string; email: string; name: string } | null;
   balance: number; reserved: number; csrfToken?: string;
@@ -6,6 +7,7 @@ export type AccountState = {
 };
 export type { GenerationMode } from "../commerce/src/config/generation-options";
 export type HeadcanonResult = {
+  input?: import("./instant-headcanon").InstantPreviewInput;
   id: string; characterName: string; workName?: string; content: string;
   headcanons?: string[]; shareUrl?: string; status?: string; error?: string;
 };

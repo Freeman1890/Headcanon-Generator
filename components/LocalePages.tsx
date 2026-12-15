@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Globe } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { LocaleFooter } from "@/components/LocaleFooter";
 import { JsonLd } from "@/components/JsonLd";
 import { LocaleGeneratorTool } from "@/components/LocaleGeneratorTool";
@@ -11,7 +11,6 @@ import {
   getLocalePath,
   getLocaleTool,
   LOCALIZED_TOOL_SLUGS,
-  SUPPORTED_LOCALES,
   type LocalizedToolSlug,
   type SupportedLocale,
 } from "@/lib/locales";
@@ -79,45 +78,6 @@ export function buildLocaleToolMetadata(
   };
 }
 
-function LocaleLanguageBar({
-  currentLocale,
-  slug,
-}: {
-  currentLocale: SupportedLocale;
-  slug?: LocalizedToolSlug;
-}) {
-  const enHref = slug ? `/${slug}` : "/";
-  return (
-    <div className="mt-6 flex flex-wrap items-center gap-2 text-xs">
-      <Globe className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
-      <Link
-        href={enHref}
-        className="rounded-full border border-slate-200 px-2.5 py-1 font-medium text-slate-600 hover:border-indigo-400 hover:text-indigo-600 dark:border-slate-700 dark:text-slate-300"
-      >
-        English
-      </Link>
-      {SUPPORTED_LOCALES.map((loc) => {
-        const b = getLocaleBundle(loc);
-        const active = loc === currentLocale;
-        return (
-          <Link prefetch={false}
-            key={loc}
-            href={getLocalePath(loc, slug)}
-            aria-current={active ? "page" : undefined}
-            className={`rounded-full px-2.5 py-1 font-medium ${
-              active
-                ? "bg-indigo-600 text-white"
-                : "border border-slate-200 text-slate-600 hover:border-indigo-400 hover:text-indigo-600 dark:border-slate-700 dark:text-slate-300"
-            }`}
-          >
-            {b.ui.nativeName}
-          </Link>
-        );
-      })}
-    </div>
-  );
-}
-
 export function LocaleHomePage({ locale }: { locale: SupportedLocale }) {
   const bundle = getLocaleBundle(locale);
   const url = `${SITE_URL}${getLocalePath(locale)}`;
@@ -177,7 +137,6 @@ export function LocaleHomePage({ locale }: { locale: SupportedLocale }) {
             <p className="mt-4 max-w-3xl text-lg leading-relaxed text-slate-600 dark:text-slate-400">
               {bundle.home.intro}
             </p>
-            <LocaleLanguageBar currentLocale={locale} />
           </div>
         </section>
 
@@ -346,7 +305,6 @@ export function LocaleToolPage({
             <p className="mt-4 max-w-3xl text-base leading-relaxed text-slate-600 dark:text-slate-400">
               {tool.intro}
             </p>
-            <LocaleLanguageBar currentLocale={locale} slug={slug} />
           </div>
         </section>
 

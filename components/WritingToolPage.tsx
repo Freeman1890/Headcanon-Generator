@@ -1,3 +1,4 @@
+import { ExamplePreview } from "./ExamplePreview";
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
@@ -48,7 +49,7 @@ export function WritingToolPage({ id }: { id: WritingToolId }) {
       <div className="mx-auto max-w-6xl px-4 pb-14 pt-8 sm:px-6 lg:px-8">
         <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap gap-2 text-sm text-slate-500"><Link href="/" className="hover:text-indigo-600 hover:underline">Home</Link><span aria-hidden="true">/</span><span>{tool.title}</span></nav>
         <div className="mb-8 max-w-3xl"><p className="text-sm font-medium text-indigo-600 dark:text-indigo-400">{tool.free ? 'Free writing resource' : 'AI writing tool'}</p><h1 className="mt-2 break-words text-3xl font-bold leading-tight sm:text-4xl">{tool.title}</h1><p className="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-400">{tool.intro}</p></div>
-        {id === 'template' ? <HeadcanonWorksheet /> : id === 'questions' || id === 'trope' ? <CuratedWritingTool key={id} kind={id} /> : <PaidWritingTool key={id} kind={id} />}
+        {id === 'template' ? <HeadcanonWorksheet /> : id === 'questions' || id === 'trope' ? <CuratedWritingTool key={id} kind={id} /> : <PaidWritingTool key={id} kind={id} example={<ExamplePreview writing={id}/>}/>}
       </div>
       <section className="border-y border-slate-200 bg-slate-50 py-12 dark:border-slate-800 dark:bg-slate-900/40">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8"><div className="flex flex-wrap items-center justify-between gap-3"><h2 className="text-xl font-semibold">{tool.free ? 'A starting point' : 'Example, not a generated result'}</h2><WritingActions text={tool.example} /></div><p className="mt-4 whitespace-pre-wrap leading-relaxed text-slate-700 dark:text-slate-300">{tool.example}</p></div>

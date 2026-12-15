@@ -1,6 +1,9 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { CharacterShelf } from "@/components/ReadingRoom";
+import { IdeaActions } from "@/components/IdeaActions";
+import { shelfIdea } from "@/lib/reading";
 import { EmbeddedInstantGenerator } from "@/components/EmbeddedInstantGenerator";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
@@ -12,7 +15,6 @@ import { GOJO_STUDY } from "@/lib/gojo-study";
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
 } from "@/components/ui/card";
 
@@ -128,7 +130,7 @@ export default async function FandomCharacterPage({ params }: PageProps) {
     <>
       <main className="min-h-screen bg-slate-50 dark:bg-slate-950">
         <JsonLd data={schemas} />
-        <div className="mx-auto max-w-3xl px-4 py-12">
+        <div className="character-article">
           <nav className="mb-6 text-sm text-slate-500" aria-label="Breadcrumb">
             <Link href="/" className="hover:text-indigo-600 hover:underline">Home</Link>
             <span aria-hidden="true"> / </span>
@@ -138,22 +140,20 @@ export default async function FandomCharacterPage({ params }: PageProps) {
             <span aria-hidden="true"> / </span>
             <span>{match.characterName}</span>
           </nav>
+        <header>
+          <h1>{match.characterName} headcanons</h1>
+          <p>{match.workName} · Fan interpretations</p>
+        </header>
+        <CharacterShelf id={characterSlug}/>
         <Card>
-          <CardHeader>
-            <h1 className="text-2xl font-semibold leading-tight tracking-tight">
-              {match.workName
-                ? `${match.characterName} headcanon for ${match.workName}`
-                : `${match.characterName} headcanon`}
-            </h1>
-            <CardDescription>Headcanon</CardDescription>
-          </CardHeader>
+          <CardHeader><h2 id="reading-notes">A closer look at {match.characterName}</h2></CardHeader>
           <CardContent>
             <p className="mb-5 leading-relaxed text-slate-600 dark:text-slate-400">
               {match.summary}
             </p>
             <p className="whitespace-pre-wrap leading-relaxed text-slate-700 dark:text-slate-300">
               {match.content}
-            </p>
+            </p><IdeaActions idea={{...shelfIdea(characterSlug,0),text:match.content,tone:"any"}}/>
           </CardContent>
         </Card>
 
@@ -181,7 +181,7 @@ export default async function FandomCharacterPage({ params }: PageProps) {
           <CardContent>
             <ul className="space-y-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
               {match.moreIdeas.map((item) => (
-                <li key={item}>{item}</li>
+                <li key={item}>{item}<IdeaActions idea={{...shelfIdea(characterSlug,0),text:item,tone:"any"}}/></li>
               ))}
             </ul>
           </CardContent>

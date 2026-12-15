@@ -15,14 +15,15 @@ interface InfoPageProps {
   intro: ReactNode;
   updated: string;
   sections: InfoSection[];
+  feature?: ReactNode;
 }
 
-export function InfoPage({ title, intro, updated, sections }: InfoPageProps) {
+export function InfoPage({ title, intro, updated, sections, feature }: InfoPageProps) {
   return (
     <>
       <Navigation />
       <main className="min-h-screen bg-slate-50 dark:bg-slate-950">
-        <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
+        <div className={feature ? "pricing-page" : "mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8"}>
           <header>
             <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50 sm:text-4xl">
               {title}
@@ -30,10 +31,10 @@ export function InfoPage({ title, intro, updated, sections }: InfoPageProps) {
             <p className="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-400">
               {intro}
             </p>
-            <p className="mt-3 text-sm text-slate-500 dark:text-slate-500">
-              Last updated: {updated}
-            </p>
+            {!feature && <p className="mt-3 text-sm text-slate-500">Last updated: {updated}</p>}
           </header>
+          {feature}
+          {feature && <p className="price-updated">Last updated: {updated}</p>}
 
           <div className="mt-12 space-y-10 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
             {sections.map((section) => (

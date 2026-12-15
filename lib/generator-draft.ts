@@ -8,13 +8,16 @@ export function readGeneratorDraft(search: string, saved: unknown, fixedMode?: G
   const params = new URLSearchParams(search);
   const draft = saved && typeof saved === "object" ? saved as Record<string, unknown> : {};
   // An explicit entry link starts a fresh draft; old names must not leak into a new fandom.
-  const explicit = ["character", "fandom", "mode", "secondCharacter", "relationshipKind", "tone", "scenario"].some(key => params.has(key));
+  const explicit = ["character", "fandom", "mode", "secondCharacter", "relationshipKind", "tone", "scenario", "canon", "context"].some(key => params.has(key));
   const field = (query: string, key: string, maximum = 80) => (params.get(query) ?? (!explicit && typeof draft[key] === "string" ? draft[key] as string : "")).slice(0, maximum);
   const modeValue = field("mode", "mode");
   const mode: GenerationMode = fixedMode ?? (["character", "relationship", "oc"].includes(modeValue) ? modeValue as GenerationMode : "character");
   const kind = field("relationshipKind", "relationshipKind");
   const tone = field("tone", "tone");
+  const canon=field("canon","canon");
+  const context=field("context","context",600);
   return {
+    ...(context ? {context} : {}), ...(canon==="canon"||canon==="au"?{canon}:{}),
     characterName: field("character", "characterName"), workName: field("fandom", "workName"),
     secondCharacter: field("secondCharacter", "secondCharacter"), mode,
     relationshipKind: mode === "relationship" && RELATIONSHIP_KINDS.includes(kind as GenerationOptions["relationshipKind"]) ? kind as GenerationOptions["relationshipKind"] : DEFAULT_GENERATION_OPTIONS.relationshipKind,

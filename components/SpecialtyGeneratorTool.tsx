@@ -1,4 +1,6 @@
 "use client";
+import { useLanguageDraft } from "./useLanguageDraft";
+import { IdeaActions } from "./IdeaActions";
 import { measure } from "@/lib/measurement";
 import { transferGeneratorDraft } from "@/lib/generator-draft";
 
@@ -30,9 +32,7 @@ function renderPrompt(template: string, first: string, second: string, fandom: s
 }
 
 export function SpecialtyGeneratorTool({ config }: { config: SpecialtyGeneratorConfig }) {
-  const [first, setFirst] = useState("");
-  const [second, setSecond] = useState("");
-  const [fandom, setFandom] = useState("");
+  const { first,setFirst,second,setSecond,fandom,setFandom } = useLanguageDraft({mode:config.castMode === 2 ? "relationship" : "character"});
   const [category, setCategory] = useState<string>("all");
   const [items, setItems] = useState<SpecialtyPromptItem[]>(() => config.prompts.slice(0, 3));
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -217,6 +217,7 @@ export function SpecialtyGeneratorTool({ config }: { config: SpecialtyGeneratorC
                   Save PNG Card
                 </Button>
               </div>
+              <IdeaActions compact idea={{name:firstDisplay,second:config.castMode===2?secondDisplay:undefined,fandom:fandomDisplay,text}}/>
             </article>
           );
         })}

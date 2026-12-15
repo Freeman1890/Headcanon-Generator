@@ -1,4 +1,5 @@
 "use client";
+import { useLanguageDraft } from "./useLanguageDraft";
 import { measure } from "@/lib/measurement";
 import { transferGeneratorDraft } from "@/lib/generator-draft";
 
@@ -40,10 +41,7 @@ export function LocaleGeneratorTool({
   promptsByMode,
   fixedPrompts,
 }: LocaleGeneratorToolProps) {
-  const [mode, setMode] = useState<LocaleGeneratorMode>(initialMode);
-  const [first, setFirst] = useState("");
-  const [second, setSecond] = useState("");
-  const [fandom, setFandom] = useState("");
+  const { first,setFirst,second,setSecond,fandom,setFandom,mode,setMode } = useLanguageDraft({mode:initialMode});
   const [avoid, setAvoid] = useState<string[]>([]);
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
 
@@ -55,23 +53,15 @@ export function LocaleGeneratorTool({
     b: second.trim() || DEFAULT_NAMES[targetMode].b,
   });
 
-  const [ideas, setIdeas] = useState<[string, string]>(() => {
-    const pool = getPool(initialMode);
-    const names = DEFAULT_NAMES[initialMode];
-    const firstTemplate = pool[0] ?? "{a}";
-    const secondTemplate = pool[1] ?? firstTemplate;
-    return [
-      formatLocalizedPrompt(firstTemplate, names.a, names.b),
-      formatLocalizedPrompt(secondTemplate, names.a, names.b),
-    ];
-  });
+  const templates = avoid.length ? avoid : getPool(mode).slice(0, 2);
+  const exampleNames = getNames(mode);
+  const ideas = templates.map(line => formatLocalizedPrompt(line, exampleNames.a, exampleNames.b));
 
   const handleModeChange = (nextMode: LocaleGeneratorMode) => {
     setMode(nextMode);
     const pool = getPool(nextMode);
     const names = getNames(nextMode);
     const next = rollLocalizedIdeas(pool, names.a, names.b);
-    setIdeas(next.ideas);
     measure("free_generate_success");
     setAvoid(next.picked);
     setCopiedIndex(null);
@@ -82,7 +72,6 @@ export function LocaleGeneratorTool({
     const pool = getPool(mode);
     const names = getNames(mode);
     const next = rollLocalizedIdeas(pool, names.a, names.b, avoid);
-    setIdeas(next.ideas);
     measure("free_generate_success");
     setAvoid(next.picked);
     setCopiedIndex(null);
@@ -108,7 +97,7 @@ export function LocaleGeneratorTool({
   });
 
   return (
-    <section id="generator" className="scroll-mt-20 border-b border-slate-200 bg-slate-50/70 py-12 dark:border-slate-800 dark:bg-slate-900/40">
+    <section id="generator" className="locale-generator scroll-mt-20 border-b border-slate-200 bg-slate-50/70 py-12 dark:border-slate-800 dark:bg-slate-900/40">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mb-6">
           <p className="text-xs font-semibold uppercase tracking-wide text-indigo-600 dark:text-indigo-400">
@@ -122,6 +111,11 @@ export function LocaleGeneratorTool({
           </p>
         </div>
 
+        <div className="locale-excerpt">
+          <span className="sample-label">{ui.ideaPrefix} · {ui.modeLabels[mode]}</span>
+          <p>{ideas[0]}</p>
+          <Link href="/pricing">{({ es: "5 ideas en inglés · 1 crédito · 100 créditos por US$9,90", pt: "5 ideias em inglês · 1 crédito · 100 créditos por US$ 9,90", id: "5 ide dalam bahasa Inggris · 1 kredit · 100 kredit seharga US$9,90" } as Record<string, string>)[ui.langTag.split("-")[0]]}</Link>
+        </div>
         {allowModeSwitch && (
           <div className="mb-4 flex flex-wrap gap-2" role="tablist" aria-label={heading}>
             {(["character", "relationship", "oc"] as const).map((item) => (
@@ -195,7 +189,7 @@ export function LocaleGeneratorTool({
               {ui.rollButton}
             </Button>
             <Button asChild variant="secondary" className="h-auto min-h-11 max-w-full whitespace-normal text-center">
-              <Link href="/#generator" onClick={() => transferGeneratorDraft(aiParams)} rel="nofollow" prefetch={false}>
+              <Link href="/#generator" onClick={() => { if (!allowModeSwitch) transferGeneratorDraft(aiParams); }} rel="nofollow" prefetch={false}>
                 <Sparkles className="h-4 w-4" />
                 {ui.aiUpsellButton}
               </Link>
@@ -263,7 +257,7 @@ export function LocaleGeneratorTool({
             </div>
             <div className="mt-4 pt-3">
               <Button asChild variant="primary" size="sm" className="h-auto min-h-10 w-full whitespace-normal py-2 text-center">
-                <Link href="/#generator" onClick={() => transferGeneratorDraft(aiParams)} rel="nofollow" prefetch={false}>
+                <Link href="/#generator" onClick={() => { if (!allowModeSwitch) transferGeneratorDraft(aiParams); }} rel="nofollow" prefetch={false}>
                   {ui.lockedCta}
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>

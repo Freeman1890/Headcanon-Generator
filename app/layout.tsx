@@ -5,11 +5,14 @@ import { CLARITY_BOOTSTRAP } from "@/lib/clarity";
 import { SITE_URL } from "@/lib/site";
 import { SiteDocument } from "@/components/SiteDocument";
 import "./globals.css";
+import "./reading.css";
+import "./design.css";
 
 const loginReview = process.env.NODE_ENV === "development" && process.env.LOGIN_REVIEW === "1";
 const randomReview = process.env.NODE_ENV === "development" && process.env.RANDOM_HEADCANON_REVIEW === "1";
 const longTailReview = process.env.NODE_ENV === "development" && process.env.GSC_LONG_TAIL_REVIEW === "1";
-const reviewName = longTailReview ? "长尾内容优化意向版3" : randomReview ? "随机 Headcanon 意向版2" : loginReview ? "登录意向版1" : process.env.DEEP_CONTENT_REVIEW === "1" ? "深度内容预览1" : process.env.GEO_REVIEW === "2" ? "内容质量优化预览2" : process.env.GEO_REVIEW === "1" ? "内容质量优化预览1" : process.env.CONTENT_REVIEW === "1" ? "关键词内页预览2" : process.env.KEYWORD_REVIEW === "1" ? "关键词内页预览1" : process.env.PAID_REVIEW === "1" ? "付费接入预览1" : null;
+const readingReview = process.env.READING_REVIEW === "1";
+const reviewName = readingReview ? "全站设计意向版4" : longTailReview ? "长尾内容优化意向版3" : randomReview ? "随机 Headcanon 意向版2" : loginReview ? "登录意向版1" : process.env.DEEP_CONTENT_REVIEW === "1" ? "深度内容预览1" : process.env.GEO_REVIEW === "2" ? "内容质量优化预览2" : process.env.GEO_REVIEW === "1" ? "内容质量优化预览1" : process.env.CONTENT_REVIEW === "1" ? "关键词内页预览2" : process.env.KEYWORD_REVIEW === "1" ? "关键词内页预览1" : process.env.PAID_REVIEW === "1" ? "付费接入预览1" : null;
 
 const DEFAULT_OG_IMAGE = {
   url: `${SITE_URL}/web-app-manifest-512x512.png`,
@@ -64,6 +67,7 @@ export default function RootLayout({
   return (
     <SiteDocument>
       <head>
+        <link rel="preload" href="/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         {!reviewName && (
           <script
             id="headcanon-clarity-bootstrap"
@@ -71,12 +75,12 @@ export default function RootLayout({
           />
         )}
       </head>
-      <body className="antialiased" data-clarity-mask="true">
-        {reviewName && <div lang="zh-CN" className="border-b border-indigo-200 bg-indigo-50 px-4 py-2 text-center text-sm text-indigo-800">
-          {reviewName} · 本地预览{loginReview && <> · <a className="underline" href="/api/review-inbox" target="_blank" rel="noreferrer">测试收件箱</a></>}
+      <body data-reading-review={readingReview?"true":undefined} className="antialiased" data-clarity-mask="true">
+        {reviewName && <div lang="zh-CN" className="review-strip border-b border-indigo-200 bg-indigo-50 px-4 py-2 text-center text-sm text-indigo-800">
+          {reviewName} · 本地预览{readingReview && " · 免费工具可用，登录、支付和在线 AI 已关闭"}{loginReview && <> · <a className="underline" href="/api/review-inbox" target="_blank" rel="noreferrer">测试收件箱</a></>}
         </div>}
         <AccountProvider>{children}</AccountProvider>
-        {!loginReview && !randomReview && !longTailReview && <Analytics />}
+        {!readingReview && !loginReview && !randomReview && !longTailReview && <Analytics />}
       </body>
     </SiteDocument>
   );

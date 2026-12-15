@@ -128,6 +128,7 @@
     { "path": "/about", "indexable": true },
     { "path": "/contact", "indexable": true },
     { "path": "/pricing", "indexable": true },
+    { "path": "/my-headcanons", "indexable": false },
     { "path": "/privacy", "indexable": true },
     { "path": "/terms", "indexable": true }
   ],

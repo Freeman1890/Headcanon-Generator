@@ -1,5 +1,6 @@
 "use client";
 
+import { IdeaActions } from "./IdeaActions";
 import { Copy, Download, Lock, Share2, Shuffle, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
@@ -28,6 +29,7 @@ const POPULAR_TAGS = [
 ];
 
 interface HeadcanonResult {
+  input?: InstantPreviewResult["input"];
   id: string;
   characterName: string;
   workName?: string;
@@ -100,20 +102,21 @@ export function ShowcaseSection({
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mb-12 text-center">
           <h2 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
-            Results
+            {result ? "Your custom results" : instantPreview ? "Your free ideas" : "More examples"}
           </h2>
           <p className="mt-2 text-slate-600 dark:text-slate-400">
-            Your headcanons, ready to share
+            {result ? "5 English ideas · 1 credit used · DeepSeek V4.1 Flash" : instantPreview ? "Two free templates · No credits used" : "Prewritten headcanons to explore"}
           </p>
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="showcase-results">
           {displayResults.length > 0 ? (
             <>
               {displayResults.map((item) => (
                 <ShowcaseCard
                   key={item.id}
                   item={item}
+                  preview={result?undefined:instantPreview}
                   isFeatured={!!result || !!instantPreview}
                   isInstant={!!instantPreview && !result}
                   onCopyText={handleCopyText}
@@ -126,10 +129,10 @@ export function ShowcaseSection({
                   <CardHeader>
                     <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-indigo-700 dark:text-indigo-300">
                       <Lock className="h-3.5 w-3.5" />
-                      3 More Custom AI Ideas
+                      DeepSeek V4.1 Flash · 1 credit
                     </div>
                     <CardTitle className="mt-1 text-lg">
-                      Unlock Canon-Aware AI Batch
+                      Build on your idea
                     </CardTitle>
                     <CardDescription>
                       Free instant rolls use writing templates. AI mode writes 5 tailored headcanons using your exact character, fandom, and scene.
@@ -148,7 +151,7 @@ export function ShowcaseSection({
                     {onUnlockAi && (
                       <Button variant="primary" size="sm" className="h-auto min-h-10 w-full whitespace-normal py-2" onClick={onUnlockAi}>
                         <Sparkles className="h-4 w-4" />
-                        Generate 5 Custom AI Ideas · 1 credit
+                        Edit your AI request · 1 credit
                       </Button>
                     )}
                     {onRollAgain && (
@@ -162,7 +165,7 @@ export function ShowcaseSection({
               )}
             </>
           ) : (
-            <div className="col-span-full rounded-xl border-2 border-dashed border-slate-200 py-16 text-center dark:border-slate-700">
+            <div className="rounded-xl border-2 border-dashed border-slate-200 py-16 text-center dark:border-slate-700">
               <p className="text-slate-500 dark:text-slate-400">
                 Enter a character name and click Generate to see results
               </p>
@@ -170,6 +173,7 @@ export function ShowcaseSection({
           )}
         </div>
 
+        {result && <div className="studio-links"><a href="#generator">Edit your inputs · New batch costs 1 credit</a></div>}
         <div className="mt-16">
           <h3 className="mb-4 text-center text-sm font-medium text-slate-600 dark:text-slate-400">
             Popular fandoms you might like
@@ -198,18 +202,19 @@ export function ShowcaseSection({
 function ShowcaseCard({
   item,
   isFeatured,
-  isInstant,
+  isInstant,preview,
   onCopyText,
   onShareUrl,
   copied,
 }: {
   item: HeadcanonResult;
   isFeatured: boolean;
-  isInstant?: boolean;
+  isInstant?: boolean; preview?: InstantPreviewResult|null;
   onCopyText: (id: string, text: string) => void;
   onShareUrl: (id: string, url: string) => void;
   copied: boolean;
 }) {
+  const input=preview?.input??item.input;
   const staticExampleUrl = item.shareUrl?.startsWith("/fandom/")
     ? item.shareUrl
     : undefined;
@@ -231,8 +236,8 @@ function ShowcaseCard({
     <Card
       className={
         isFeatured
-          ? "border-2 border-indigo-200 shadow-lg dark:border-indigo-800"
-          : ""
+          ? "flex flex-col border-2 border-indigo-200 shadow-lg dark:border-indigo-800"
+          : "flex flex-col"
       }
     >
       <CardHeader>
@@ -249,7 +254,7 @@ function ShowcaseCard({
           {staticExampleUrl
             ? "Sample headcanon"
             : isInstant
-              ? "Free instant headcanon"
+              ? "Free · "+preview?.source
               : "AI-generated headcanon"}
         </CardDescription>
       </CardHeader>
@@ -258,7 +263,7 @@ function ShowcaseCard({
           {item.content}
         </p>
       </CardContent>
-      <CardFooter className="flex flex-wrap gap-2">
+      <CardFooter className="mt-auto flex flex-wrap gap-2">
         <Button
           variant="secondary"
           size="sm"
@@ -291,6 +296,7 @@ function ShowcaseCard({
             Share
           </Button>
         )}
+        <IdeaActions compact idea={{name:input?.characterName||item.characterName,fandom:item.workName,second:input?.secondCharacter,mode:input?.mode,dynamic:input?.relationshipKind,tone:input?.tone,canon:input?.canon,context:input?.context,text:item.content}}/>
       </CardFooter>
     </Card>
   );

@@ -91,6 +91,7 @@ export function AccountMenu({ loginLabel = "Sign in", logoutLabel = "Sign out", 
     try { await commerceRequest("/api/auth/logout", { method: "POST", headers: { "x-csrf-token": account?.csrfToken || "" } }); await refresh(); }
     catch { setError("Sign-out could not finish. Please try again."); }
   };
+  if (account?.review) return <button type="button" className="review-login" title="Local review · sign-in disabled" disabled>{loginLabel}</button>;
   return <div className="relative flex shrink-0 items-center gap-2">
     {account?.user ? <>
       <span className="inline-flex items-center gap-1 text-sm tabular-nums" title={`${account.balance} credits available`}><Coins className="h-4 w-4 text-indigo-600" />{account.balance}</span>
@@ -100,4 +101,27 @@ export function AccountMenu({ loginLabel = "Sign in", logoutLabel = "Sign out", 
     </> : <button type="button" onClick={openLogin} className="inline-flex min-h-11 items-center gap-2 rounded-md px-2 text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800"><LogIn className="h-4 w-4" /><span>{loginLabel}</span></button>}
     {error && <p role="alert" className="absolute right-0 top-full z-50 mt-2 w-64 rounded-md border border-red-200 bg-white p-3 text-sm text-red-700 shadow dark:bg-slate-950">{error}</p>}
   </div>;
+}
+
+export function PackButton() {
+  const context = useContext(AccountContext);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const state = context?.account;
+  const paused = state && !state.review && !state.capabilities.payments;
+  return <>
+    <button type="button" className="design-button" disabled={busy || !state?.capabilities.payments}
+      onClick={async () => {
+        if (!context || busy) return;
+        setBusy(true);
+        setError("");
+        try { await context.buy(); }
+        catch (cause) { setError(cause instanceof Error ? cause.message : "Checkout unavailable."); }
+        finally { setBusy(false); }
+      }}>
+      {busy ? "Opening…" : "Buy 100 credits · $9.90"}
+    </button>
+    {paused && <p role="status">Credit purchases are temporarily paused.</p>}
+    {error && <p role="alert">{error}</p>}
+  </>;
 }

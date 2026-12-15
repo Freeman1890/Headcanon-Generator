@@ -2,34 +2,40 @@
 import { measure } from "@/lib/measurement";
 
 import Link from "next/link";
-import { ArrowRight, Bookmark, Check, Shuffle, Trash2 } from "lucide-react";
-import { useEffect, useState, type FormEvent } from "react";
+import {ArrowRight,Shuffle} from 'lucide-react';
+import {useState,useEffect,type FormEvent} from 'react';
+import {IdeaActions,useBook} from './IdeaActions';
 import { Input } from "@/components/ui/input";
 import { WritingActions } from "@/components/WritingActions";
-import { CAST_SIZES, NAME_LIMIT, SAVED_KEY, SAVED_LIMIT, drawHeadcanon, headcanonKey, readSavedHeadcanons, savedHeadcanonText, type CastSize, type HeadcanonDraw, type RandomHeadcanon } from "@/lib/random-headcanon";
-
-const outlineButton = "inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-md border border-slate-200 px-3 text-sm font-medium hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-indigo-600 disabled:opacity-50 dark:border-slate-700 dark:hover:bg-slate-800";
+import { CAST_SIZES, NAME_LIMIT, drawHeadcanon, type CastSize, type HeadcanonDraw } from '@/lib/random-headcanon';
 
 export function RandomHeadcanonTool() {
   const [castSize, setCastSize] = useState<CastSize>(1);
   const [names, setNames] = useState(["", "", "", ""]);
-  const [result, setResult] = useState<HeadcanonDraw | null>(null);
-  const [saved, setSaved] = useState<RandomHeadcanon[]>([]);
-  const [storage, setStorage] = useState<"loading" | "ready" | "unavailable">("loading");
-  const [message, setMessage] = useState("");
-
+  const [ready,setReady] = useState(false);
+  const storageKey = "headcanon-tool-draft:random-headcanon-generator";
   useEffect(() => {
-    const load = () => {
+    const timer = window.setTimeout(() => {
       try {
-        setSaved(readSavedHeadcanons(window.localStorage.getItem(SAVED_KEY)));
-        setStorage("ready");
-      } catch { setStorage("unavailable"); }
-    };
-    const timer = window.setTimeout(load, 0);
-    const sync = (event: StorageEvent) => { if (event.key === SAVED_KEY || event.key === null) load(); };
-    window.addEventListener("storage", sync);
-    return () => { window.clearTimeout(timer); window.removeEventListener("storage", sync); };
-  }, []);
+        const draft = JSON.parse(sessionStorage.getItem(storageKey) || "{}");
+        const cast = [draft.characterName,draft.secondCharacter,draft.third,draft.fourth];
+        setNames(cast.map(value => typeof value === "string" ? value.slice(0,NAME_LIMIT) : ""));
+        if (CAST_SIZES.includes(draft.size)) setCastSize(draft.size);
+        setReady(true);
+      } catch { /* Keep the randomizer usable without storage. */ }
+    },0);
+    return () => clearTimeout(timer);
+  },[]);
+  useEffect(() => {
+    if (!ready) return;
+    try {
+      const draft = JSON.parse(sessionStorage.getItem(storageKey) || "{}");
+      sessionStorage.setItem(storageKey,JSON.stringify({...draft,characterName:names[0],secondCharacter:names[1],third:names[2],fourth:names[3],size:castSize}));
+    } catch { /* Keep current names in memory. */ }
+  },[names,castSize,ready]);
+  const [result, setResult] = useState<HeadcanonDraw | null>(null);
+  const saved=useBook()?.filter(n=>n.folder==='Random')||[];
+  const [message,setMessage]=useState('');
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -44,25 +50,6 @@ export function RandomHeadcanonTool() {
     setResult(null);
     setMessage("");
   }
-
-  function persist(change: (current: RandomHeadcanon[]) => RandomHeadcanon[], feedback: string) {
-    try {
-      const current = readSavedHeadcanons(window.localStorage.getItem(SAVED_KEY));
-      const next = change(current);
-      if (current === next) {
-        setSaved(current);
-        return;
-      }
-      window.localStorage.setItem(SAVED_KEY, JSON.stringify(next));
-      setSaved(next);
-      setMessage(feedback);
-    } catch {
-      setMessage("Could not update your saved ideas. You can still copy or export the text.");
-    }
-  }
-
-  const keys = new Set(saved.map(headcanonKey));
-  const alreadySaved = result !== null && keys.has(headcanonKey(result));
 
   return <>
     <section className="relative bg-slate-50 dark:bg-slate-950">
@@ -103,19 +90,11 @@ export function RandomHeadcanonTool() {
             <p className="mt-2 leading-relaxed [overflow-wrap:anywhere]">{result.text}</p>
             <div className="mt-4 flex flex-wrap items-start gap-2">
               <WritingActions text={result.text} showLabels />
-              <button type="button" title={alreadySaved ? "Saved on this device" : "Save on this device"} disabled={alreadySaved || storage !== "ready"} onClick={() => persist(current => {
-                const entry = { names: result.names, text: result.text };
-                if (current.some(item => headcanonKey(item) === headcanonKey(entry))) return current;
-                if (current.length >= SAVED_LIMIT) {
-                  setMessage("Your list is full. Export it or remove an idea before saving another.");
-                  return current;
-                }
-                return [entry, ...current];
-              }, "Saved on this device.")} className={outlineButton}>{alreadySaved ? <Check aria-hidden className="h-4 w-4 text-emerald-600" /> : <Bookmark aria-hidden className="h-4 w-4" />}{alreadySaved ? "Saved" : "Save"}</button>
+              <IdeaActions idea={{name:result.names[0],second:result.names[1],cast:result.names.length>2?result.names:undefined,text:result.text,folder:'Random'}}/>
             </div>
           </section>}
         </div>
-        <p role="status" className={message || storage === "unavailable" ? "mx-auto mt-3 max-w-[45rem] text-sm text-slate-600 dark:text-slate-400" : "sr-only"}>{message || (storage === "unavailable" ? "Saving is unavailable in this browser. You can still copy your ideas." : "")}</p>
+        <p role="status" className={message ? "mx-auto mt-3 max-w-[45rem] text-sm text-slate-600 dark:text-slate-400" : "sr-only"}>{message}</p>
 
         <div className="mx-auto mt-6 max-w-[45rem] border-t border-slate-300 pt-3 text-center dark:border-slate-800">
           <Link href="/#generator" className="inline-flex min-h-11 items-center justify-center gap-2 text-sm font-medium text-indigo-700 hover:underline focus-visible:outline-2 focus-visible:outline-indigo-600 dark:text-indigo-300">
@@ -125,24 +104,6 @@ export function RandomHeadcanonTool() {
       </div>
     </section>
 
-    {saved.length > 0 && <section aria-labelledby="saved-headcanons-heading" className="border-t border-slate-200 dark:border-slate-800">
-      <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
-        <header className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 id="saved-headcanons-heading" className="text-2xl font-semibold">Saved headcanons</h2>
-          <p className="text-sm text-slate-600 dark:text-slate-400">Saved on this device</p>
-        </header>
-        <ul className="mt-4 divide-y divide-slate-200 dark:divide-slate-800">
-          {saved.map(entry => <li key={headcanonKey(entry)} className="py-4">
-            <h3 className="font-semibold [overflow-wrap:anywhere]">{entry.names.join(", ")}</h3>
-            <p className="mt-1 leading-relaxed [overflow-wrap:anywhere]">{entry.text}</p>
-            <div className="mt-3 flex flex-wrap items-start gap-2">
-              <WritingActions text={entry.text} showLabels />
-              <button type="button" title="Remove saved idea" onClick={() => persist(current => current.filter(item => headcanonKey(item) !== headcanonKey(entry)), "Removed from saved ideas.")} className={outlineButton}><Trash2 aria-hidden className="h-4 w-4" />Remove</button>
-            </div>
-          </li>)}
-        </ul>
-        <div className="border-t border-slate-200 pt-4 dark:border-slate-800"><WritingActions text={savedHeadcanonText(saved)} filename="saved-headcanons.txt" download copyEnabled={false} showLabels /></div>
-      </div>
-    </section>}
+    {saved.length>0&&<p className="py-8 text-center"><Link href="/my-headcanons" className="text-indigo-600 underline">Saved headcanons ({saved.length}) · Open notebook</Link></p>}
   </>;
 }

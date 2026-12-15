@@ -205,7 +205,7 @@ export async function Footer() {
           <p className="text-xs text-slate-500 dark:text-slate-400">
             &copy; {new Date().getFullYear()} Headcanon Generator. For creative reference only.
           </p>
-          <div className="flex flex-wrap items-center gap-4 text-xs" aria-label="Languages">
+          <details className="footer-languages"><summary>Languages</summary><div>
             <Link href="/" className="text-slate-500 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400">
               English
             </Link>
@@ -218,7 +218,7 @@ export async function Footer() {
             <Link href="/id" className="text-slate-500 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400">
               Bahasa Indonesia
             </Link>
-          </div>
+          </div></details>
         </div>
       </div>
     </footer>

@@ -101,6 +101,12 @@ export function SeoSection() {
           <h2 className="text-2xl font-semibold">Writing tools and templates</h2>
           <ul className="mt-5 grid list-none gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
             <li className="min-w-0 border-b border-slate-200 py-4 dark:border-slate-800"><Link href={RANDOM_HEADCANON_PATH} className="inline-flex min-h-11 items-center gap-2 font-medium text-indigo-600 hover:underline dark:text-indigo-400">Random Headcanon Generator<ArrowRight className="h-4 w-4 shrink-0" /></Link><p className="mt-1 text-sm text-slate-500">Free, one to four characters</p></li>
+            <li className="min-w-0 border-b border-slate-200 py-4 dark:border-slate-800">
+              <Link href="/relationship-headcanon-generator" className="inline-flex min-h-11 items-center gap-2 font-medium text-indigo-600 hover:underline dark:text-indigo-400">
+                Relationship Headcanon Generator<ArrowRight className="h-4 w-4 shrink-0" />
+              </Link>
+              <p className="mt-1 text-sm text-slate-500">2 free ideas for friends, rivals or couples</p>
+            </li>
             {WRITING_TOOLS.map(tool => <li key={tool.id} className="min-w-0 border-b border-slate-200 py-4 dark:border-slate-800"><Link href={tool.path} className="inline-flex min-h-11 items-center gap-2 font-medium text-indigo-600 hover:underline dark:text-indigo-400">{tool.title}<ArrowRight className="h-4 w-4 shrink-0" /></Link><p className="mt-1 text-sm text-slate-500">{tool.free ? 'Free, no account needed' : '1 credit for 5 results'}</p></li>)}
             {SPECIALTY_GENERATORS.map(tool => <li key={tool.slug} className="min-w-0 border-b border-slate-200 py-4 dark:border-slate-800"><Link href={tool.path} className="inline-flex min-h-11 items-center gap-2 font-medium text-indigo-600 hover:underline dark:text-indigo-400">{tool.title}<ArrowRight className="h-4 w-4 shrink-0" /></Link><p className="mt-1 text-sm text-slate-500">Free, instant + PNG card</p></li>)}
           </ul>

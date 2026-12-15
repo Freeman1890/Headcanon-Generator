@@ -1,4 +1,7 @@
 "use client";
+import { useLanguageDraft } from "./useLanguageDraft";
+import { Tones } from "@/components/StorySettings";
+import { IdeaActions } from "./IdeaActions";
 import { measure } from "@/lib/measurement";
 import { transferGeneratorDraft } from "@/lib/generator-draft";
 
@@ -34,9 +37,7 @@ export function EmbeddedInstantGenerator({
   heading: string;
   subheading: string;
 }) {
-  const [first, setFirst] = useState(defaultFirst);
-  const [second, setSecond] = useState(defaultSecond);
-  const [fandom, setFandom] = useState(defaultFandom);
+  const { first,setFirst,second,setSecond,fandom,setFandom } = useLanguageDraft({first:defaultFirst,second:defaultSecond,fandom:defaultFandom,mode});
   const [dynamic, setDynamic] = useState<RelationshipKind>(defaultDynamic);
   const [tone, setTone] = useState<GenerationTone>(defaultTone);
   const [lastTemplates, setLastTemplates] = useState<string[]>([]);
@@ -100,7 +101,7 @@ export function EmbeddedInstantGenerator({
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wide text-indigo-600 dark:text-indigo-400">
-              Free instant generator · No login required
+              Free templates · No login required
             </p>
             <h2 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
               {heading}
@@ -173,8 +174,7 @@ export function EmbeddedInstantGenerator({
                 onChange={(e) => setTone(e.target.value as GenerationTone)}
                 className="min-h-11 w-full rounded-md border border-slate-300 bg-white px-3 text-sm dark:border-slate-700 dark:bg-slate-900"
               >
-                <option value="any">Any tone</option>
-                <option value="fluff">Fluff / warm everyday</option>
+                <Tones />
               </select>
             </label>
           )}
@@ -201,7 +201,7 @@ export function EmbeddedInstantGenerator({
             >
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wide text-indigo-600 dark:text-indigo-400">
-                  Free Idea #{index + 1} · {preview.characterName}
+                  Free #{index + 1} · {preview.source}
                 </p>
                 <p className="mt-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
                   {idea}
@@ -234,6 +234,7 @@ export function EmbeddedInstantGenerator({
                   Save PNG Card
                 </Button>
               </div>
+              <IdeaActions compact idea={{name:preview.input?.characterName||preview.characterName,second:preview.input?.secondCharacter,dynamic:preview.input?.relationshipKind,tone:preview.input?.tone,fandom:preview.workName,text:idea,mode}}/>
             </article>
           ))}
 
@@ -241,7 +242,7 @@ export function EmbeddedInstantGenerator({
             <div>
               <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-indigo-700 dark:text-indigo-300">
                 <Lock className="h-3.5 w-3.5" />
-                3 More Custom AI Ideas
+                DeepSeek V4.1 Flash · 1 credit
               </div>
               <ul className="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-400">
                 {preview.lockedHints.map((hint) => (
@@ -254,7 +255,7 @@ export function EmbeddedInstantGenerator({
             <div className="mt-4 pt-3">
               <Button asChild variant="primary" size="sm" className="h-auto min-h-10 w-full whitespace-normal py-2 text-center">
                 <Link href="/#generator" onClick={() => transferGeneratorDraft(aiParams)} rel="nofollow" prefetch={false}>
-                  Unlock 5 Custom AI Ideas
+                  Customize 5 AI ideas
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </Button>

@@ -20,13 +20,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = [
     {
       url: SITE_URL,
-      lastModified: SITE_SEO_REFRESH_DATE,
+      lastModified: "2026-12-15",
       changeFrequency: "weekly",
       priority: 1,
     },
     {
       url: `${SITE_URL}/fandoms`,
-      lastModified: SITE_SEO_REFRESH_DATE,
+      lastModified: "2026-12-15",
       changeFrequency: "weekly",
       priority: 0.9,
     },
@@ -62,13 +62,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const fandomPages: MetadataRoute.Sitemap = [
     ...STATIC_HEADCANON_EXAMPLES.map((item) => ({
       url: `${SITE_URL}${item.shareUrl}`,
-      lastModified: item.id === "gojo-jjk" ? GOJO_STUDY.updated : SITE_SEO_REFRESH_DATE,
+      lastModified: item.id === "gojo-jjk" ? GOJO_STUDY.updated : "2026-12-15",
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
     ...EXTENDED_CHARACTER_EXAMPLES.map((item) => ({
       url: `${SITE_URL}${item.shareUrl}`,
-      lastModified: SITE_SEO_REFRESH_DATE,
+      lastModified: "2026-12-15",
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
@@ -76,7 +76,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const fandomHubs: MetadataRoute.Sitemap = FANDOM_HUBS.map((hub) => ({
     url: `${SITE_URL}/fandom/${hub.slug}`,
-    lastModified: SITE_SEO_REFRESH_DATE,
+    lastModified: "2026-12-15",
     changeFrequency: "monthly" as const,
     priority: 0.8,
   }));

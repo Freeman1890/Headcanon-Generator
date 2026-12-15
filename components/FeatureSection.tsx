@@ -1,6 +1,6 @@
 import { PenLine, Sparkles, Lightbulb } from "lucide-react";
 import Link from "next/link";
-import { STATIC_HEADCANON_EXAMPLES } from "@/lib/static-examples";
+import { FEATURED_EXAMPLES } from "@/lib/home-examples";
 
 const STEPS = [
   {
@@ -87,15 +87,15 @@ export function FeatureSection() {
           </div>
         </div>
 
-        <div>
-          <h2 className="mb-12 text-center text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
+        <div id="featured-examples" className="scroll-mt-24">
+          <h2 className="mb-4 text-center text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
             Featured Examples
           </h2>
           <p className="mb-8 text-center text-slate-600 dark:text-slate-400">
-            These are saved writing examples. Their original model is unverified. New AI requests use DeepSeek V4.1 Flash.
+            Choose a character to read more ideas and scene prompts. These examples have no verified model attribution. New AI requests use DeepSeek V4.1 Flash.
           </p>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {STATIC_HEADCANON_EXAMPLES.map((ex) => (
+            {FEATURED_EXAMPLES.map((ex) => (
               <article
                 key={ex.id}
                 className="rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-950"

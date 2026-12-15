@@ -50,6 +50,7 @@ function load(relative) {
         }
         if (name === "next/navigation") {
           return {
+            useRouter: () => ({ push() {} }),
             notFound() {
               throw new Error("not found");
             },

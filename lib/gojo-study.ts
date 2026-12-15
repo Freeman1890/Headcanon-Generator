@@ -1,5 +1,5 @@
 export const GOJO_STUDY = {
-  updated: "2026-10-30",
+  updated: "2026-12-15",
   scope: "Adult Gojo as a teacher in the early TV anime, through season 1 episode 7. This article discusses the episode's training setup; it leaves later plot events aside. The linked official site also covers later arcs.",
   sources: [
     { label: "Official anime character profile: Satoru Gojo", href: "https://jujutsukaisen.jp/character/shibuyajihen.php", fact: "The profile identifies Gojo as a teacher at Tokyo Jujutsu High and connects his work to raising the next generation of strong allies." },

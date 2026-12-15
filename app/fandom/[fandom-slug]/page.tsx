@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { HubShelf } from "@/components/ReadingRoom";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -6,7 +7,7 @@ import { EmbeddedInstantGenerator } from "@/components/EmbeddedInstantGenerator"
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
 import { Navigation } from "@/components/Navigation";
-import { Button } from "@/components/ui/button";
+import { IdeaActions } from "@/components/IdeaActions";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { EXTENDED_CHARACTER_EXAMPLES } from "@/lib/fandom-characters";
 import { findFandomHub } from "@/lib/fandom-hubs";
@@ -92,7 +93,7 @@ export default async function FandomHubPage({ params }: PageProps) {
       <main className="min-h-screen bg-slate-50 dark:bg-slate-950">
         <JsonLd data={schemas} />
         <section className="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
-          <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+          <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
             <nav className="mb-6 text-sm text-slate-500" aria-label="Breadcrumb">
               <Link href="/" className="hover:text-indigo-600 hover:underline">
                 Home
@@ -110,25 +111,13 @@ export default async function FandomHubPage({ params }: PageProps) {
             <h1 className="mt-3 text-4xl font-bold tracking-tight text-slate-900 dark:text-slate-50 sm:text-5xl">
               {hub.title}
             </h1>
-            <div className="mt-6 max-w-3xl space-y-4 text-lg leading-relaxed text-slate-600 dark:text-slate-400">
-              {hub.intro.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            <div className="mt-4 max-w-3xl space-y-4 text-base leading-relaxed text-slate-600 dark:text-slate-400">
+              {hub.intro.slice(0,1).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             </div>
-            <Button asChild size="lg" variant="primary" className={hub.writingExamples ? "mt-8 h-auto min-h-11 max-w-full whitespace-normal py-3 text-center" : "mt-8"}>
-              <Link href={generatorHref} rel="nofollow" prefetch={false}>
-                Generate a {hub.name} headcanon
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </Button>
-            {hub.writingExamples && <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">Try the free instant generator below with zero login, or unlock 5 custom AI ideas for 1 credit ($9.90 for 100 credits).</p>}
           </div>
         </section>
 
-        <EmbeddedInstantGenerator
-          mode="character"
-          defaultFandom={hub.name}
-          heading={`Free ${hub.name} headcanon generator`}
-          subheading={`Enter any ${hub.name} character or OC to roll instant headcanons and download 4:5 PNG share cards with zero login.`}
-        />
+        <HubShelf slug={hub.slug}/>
 
         {hub.writingExamples && <section className="border-b border-slate-200 py-16 dark:border-slate-800">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -139,7 +128,7 @@ export default async function FandomHubPage({ params }: PageProps) {
                 const query = new URLSearchParams({ character: example.character, fandom: hub.name, scenario: example.scenario });
                 return <article key={example.character} className="flex min-w-0 flex-col rounded-lg border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
                   <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-50">{example.character}</h3>
-                  <p className="mt-4 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{example.body}</p>
+                  <p className="mt-4 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{example.body}</p><IdeaActions idea={{name:example.character,fandom:hub.name,text:example.body}}/>
                   <Link href={`/?${query}#generator`} rel="nofollow" prefetch={false} className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-indigo-600 hover:underline dark:text-indigo-400">Try {example.character}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" /></Link>
                 </article>;
               })}
@@ -180,6 +169,15 @@ export default async function FandomHubPage({ params }: PageProps) {
           </div>
         </section>}
 
+        <div className="hc-wrap pb-7">{hub.intro.slice(1).map(t=><p className="mb-3 leading-relaxed" key={t}>{t}</p>)}</div>
+        <div id="free-ideas" className="scroll-mt-20">
+        <EmbeddedInstantGenerator
+          mode="character"
+          defaultFandom={hub.name}
+          heading={`Free ${hub.name} headcanon generator`}
+          subheading={`Enter any ${hub.name} character or OC to roll instant headcanons and download 4:5 PNG share cards with zero login.`}
+        />
+        </div>
         <section className="border-b border-slate-200 py-16 dark:border-slate-800">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-50">

@@ -6,6 +6,7 @@ import { getLocaleAlternates } from "@/lib/locales";
 import { SITE_URL } from "@/lib/site";
 
 const HOME_TITLE =
+  process.env.READING_REVIEW === "1" ? "全站设计意向版4 | Headcanon Generator" :
   process.env.DEEP_CONTENT_REVIEW === "1"
     ? "深度内容预览1 | Headcanon Generator"
     : process.env.GEO_REVIEW === "2"

@@ -28,7 +28,7 @@ function load(relative) {
         return { Footer: () => null, Navigation: () => null };
       }
       if (name === "next/link") return { __esModule: true, default: ({ href, children, prefetch: _prefetch, ...props }) => { void _prefetch; return React.createElement("a", { ...props, href }, children); } };
-      if (name === "next/navigation") return { notFound() { throw new Error("not found"); } };
+      if (name === "next/navigation") return { useRouter: () => ({ push() {} }), notFound() { throw new Error("not found"); } };
       if (name.startsWith("@/") || name.startsWith(".")) {
         const base = name.startsWith("@/") ? path.join(root, name.slice(2)) : path.resolve(path.dirname(file), name);
         const target = [base, `${base}.ts`, `${base}.tsx`].find((candidate) => fs.existsSync(candidate) && fs.statSync(candidate).isFile());
@@ -393,6 +393,28 @@ test("every visible OC question category has two full batches and keeps export a
   assert.equal((html.match(/<li\b/g) ?? []).length, 5);
 });
 
+test("homepage has two distinct sets of six character links and eighteen writing tools", () => {
+  const { SHOWCASE_EXAMPLES, FEATURED_EXAMPLES } = load("lib/home-examples.ts");
+  const { ShowcaseSection } = load("components/ShowcaseSection.tsx");
+  const { FeatureSection } = load("components/FeatureSection.tsx");
+  const { SeoSection } = load("components/SeoSection.tsx");
+  const showcase = renderToStaticMarkup(React.createElement(ShowcaseSection, { staticExamples: SHOWCASE_EXAMPLES }));
+  const featured = renderToStaticMarkup(React.createElement(FeatureSection));
+  const all = [...SHOWCASE_EXAMPLES, ...FEATURED_EXAMPLES];
+  for (const [group, markup] of [[SHOWCASE_EXAMPLES, showcase], [FEATURED_EXAMPLES, featured]]) {
+    assert.equal(group.length, 6);
+    for (const example of group) assert.ok(markup.includes(`href="${example.shareUrl}"`));
+  }
+  assert.equal(new Set(all.map(item => item.shareUrl)).size, 12);
+  assert.equal(new Set(all.map(item => item.content)).size, 12);
+  const seo = renderToStaticMarkup(React.createElement(SeoSection));
+  const tools = seo.match(/<section id="writing-tools"[^>]*>(.*?)<\/section>/s)[1];
+  const paths = [...tools.matchAll(/href="([^"]+)"/g)].map(match => match[1]);
+  assert.equal(paths.length, 18);
+  assert.equal(new Set(paths).size, 18);
+  assert.ok(paths.includes("/relationship-headcanon-generator"));
+});
+
 test("generated results offer separate text copying and PNG export", () => {
   const { ShowcaseSection } = load("components/ShowcaseSection.tsx");
   const html = renderToStaticMarkup(React.createElement(ShowcaseSection, {
@@ -401,4 +423,51 @@ test("generated results offer separate text copying and PNG export", () => {
   assert.match(html, />Copy text<\/button>/);
   assert.doesNotMatch(html, /Copy as Image/);
   assert.match(html, /Save PNG Card/);
+});
+
+test("design preview keeps five prewritten examples per mode and charges only via the separate submit control", () => {
+  const { samples, writingSamples } = load("lib/preview-examples.ts");
+  const { ExamplePreview } = load("components/ExamplePreview.tsx");
+  const { HeroSection } = load("components/HeroSection.tsx");
+  for (const batch of [...Object.values(samples).map(group => group.ideas), ...Object.values(writingSamples)]) {
+    assert.equal(batch.length, 5);
+    assert.equal(new Set(batch).size, 5);
+  }
+  const example = React.createElement(ExamplePreview, { mode: "character" });
+  const html = renderToStaticMarkup(React.createElement(HeroSection, {
+    characterName: "", workName: "", secondCharacter: "", mode: "character", example, review: true,
+    options: { relationshipKind: "any", tone: "any", scenario: "" }, onInstantPreview() {},
+  }));
+  assert.match(html, /Free template/);
+  assert.match(html, /Custom AI example/);
+  assert.match(html, /See all 5 examples/);
+  assert.match(html, /type="submit"[^>]*disabled=""/);
+  assert.equal((html.match(/type="submit"/g) || []).length, 1);
+  assert.equal((html.match(/<li>/g) || []).length, 5);
+  assert.match(html, /Try 2 free ideas/);
+  assert.match(html, /5 custom ideas · 1 credit/);
+  assert.match(html, /DeepSeek V4.1 Flash/);
+  assert.match(html, /href="\/pricing"/);
+  const rivals = renderToStaticMarkup(React.createElement(ExamplePreview, { mode: "relationship", relationship: "rivals" }));
+  assert.match(rivals, /Rivals, no romance/);
+  const pending = renderToStaticMarkup(React.createElement(HeroSection, {
+    characterName: "Mira", workName: "", secondCharacter: "", mode: "character", pending: true,
+    options: { relationshipKind: "any", tone: "any", scenario: "" }, needsCredits: true, paymentsEnabled: true,
+  }));
+  assert.match(pending, /Check previous request/);
+  assert.doesNotMatch(pending, /Buy 100 credits/);
+});
+
+test("the character reading layout keeps every entry and all reading-to-writing actions", () => {
+  const { CharacterShelf } = load("components/ReadingRoom.tsx");
+  const { shelves, settings } = load("lib/reading-shelf.ts");
+  assert.equal(Object.keys(settings).length, 28);
+  assert.equal(Object.keys(shelves).length, 30);
+  for (const [id, shelf] of Object.entries(shelves)) {
+    const html = renderToStaticMarkup(React.createElement(CharacterShelf, { id }));
+    assert.equal((html.match(/class="hc-story"/g) || []).length, shelf.lines.length, id);
+    for (const action of ["Turn into a scene", "Add to worksheet", "Generate similar", "Design card"]) {
+      assert.ok(html.includes(action), id + " " + action);
+    }
+  }
 });

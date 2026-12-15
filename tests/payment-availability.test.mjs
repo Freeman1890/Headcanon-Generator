@@ -28,8 +28,14 @@ function load(file) {
       if (name === "@/components/SignInDialog") return { SignInDialog: () => null };
       if (name === "@/components/ui/button") return { Button: ({ children, variant, size, ...props }) => React.createElement("button", props, children) };
       if (name === "@/components/ui/input") return { Input: (props) => React.createElement("input", props) };
+      if (name === "@/components/StorySettings") return load("components/StorySettings.tsx");
+      if (name === "@/commerce/src/config/generation-options") return load("commerce/src/config/generation-options.ts");
+      if (name === "@/components/IdeaActions") return { IdeaActions: () => null };
       if (name === "@/components/WritingActions") return { WritingActions: () => null };
-      if (name === "next/link") return { __esModule: true, default: "a" };
+      if (name === "next/link") return { __esModule: true, default: ({ prefetch, ...props }) => {
+        void prefetch;
+        return React.createElement("a", props);
+      } };
       if (name === "@/lib/commerce") return { commerceRequest: async (url) => { requests.push(url); return account; } };
       return dependency(name);
     },

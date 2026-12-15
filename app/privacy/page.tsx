@@ -44,7 +44,7 @@ export default function PrivacyPage() {
         {
           title: "Free tools and browser worksheets",
           paragraphs: [
-            "The free worksheet keeps separate existing-character and OC notes in local storage in this browser. These notes are not synced to your account or sent to an AI provider. They remain until you clear the worksheet or site data. If browser storage is blocked, you can still use the sheet for the current visit and download a text copy.",
+            "The free worksheet keeps separate existing-character and OC notes in local storage in this browser. Writing or saving a worksheet does not send its contents to an AI provider or sync them to an account. If you move text into an AI tool, it is sent for processing only when you submit a generation request. Local copies remain until you clear the worksheet, remove its saved entry or clear site data. If browser storage is blocked, you can still use the sheet for the current visit and download a text copy.",
             "The OC question bank and trope randomizer select from curated content in your browser without an AI request. Copy and download controls export the text you choose. Optional analytics and ordinary hosting request data remain subject to the practices described below.",
             "The Random Headcanon Generator fills templates in your browser without sending the names or prompts you enter to our servers. When you save a random prompt, its text and names are kept in this browser only. They are not tied to your account. You can remove saved prompts, export a text copy, or clear them by deleting this site's browser data.",
           ],
@@ -111,6 +111,7 @@ export default function PrivacyPage() {
         {
           title: "Cookies and advertising",
           paragraphs: [
+            "My Headcanons stores saved ideas, character notes, collections and writing drafts in this browser. They are not synced to an account. Other users of this browser profile may see them. You can export or remove entries, or clear site data to erase local copies. Saving an idea does not publish it. If you submit a custom AI request, the included text and character rules are processed by our generation services.",
             "An essential session cookie keeps you signed in. Session storage remembers the names and setting you entered, including when you return from checkout, and an unfinished request so checking it does not create another charge. This data stays in the current browser session. Google Analytics and Microsoft Clarity only load after you choose Allow analytics and may then use analytics cookies. If you decline, neither service loads. Clear this site's browser data to choose again.",
             <span key="ads">
               If Google AdSense is added, Google may use cookies, web beacons, IP addresses, and similar identifiers to deliver ads, measure performance, and prevent fraud. Before ads are served where consent is required, the site will use the required Google consent message and identify the relevant ad partners. Google also explains its advertising cookies in its{" "}
