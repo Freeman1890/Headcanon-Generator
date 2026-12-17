@@ -69,6 +69,13 @@ export default function RootLayout({
     <SiteDocument>
       <head>
         <link rel="preload" href="/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        {process.env.NODE_ENV === "production" && !reviewName && (
+          <script
+            async
+            src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1667029295017290"
+            crossOrigin="anonymous"
+          />
+        )}
         {!reviewName && (
           <script
             id="headcanon-clarity-bootstrap"

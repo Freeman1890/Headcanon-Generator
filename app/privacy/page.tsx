@@ -26,7 +26,7 @@ export default function PrivacyPage() {
     <InfoPage
       title="Privacy policy"
       intro="This policy explains what Headcanon Generator handles when you visit the site or use the generator."
-      updated="December 13, 2026"
+      updated="December 18, 2026"
       sections={[
         {
           title: "What the site does",
@@ -114,7 +114,7 @@ export default function PrivacyPage() {
             "My Headcanons stores saved ideas, character notes, collections and writing drafts in this browser. They are not synced to an account. Other users of this browser profile may see them. You can export or remove entries, or clear site data to erase local copies. Saving an idea does not publish it. If you submit a custom AI request, the included text and character rules are processed by our generation services.",
             "An essential session cookie keeps you signed in. Session storage remembers the names and setting you entered, including when you return from checkout, and an unfinished request so checking it does not create another charge. This data stays in the current browser session. Google Analytics and Microsoft Clarity only load after you choose Allow analytics and may then use analytics cookies. If you decline, neither service loads. Clear this site's browser data to choose again.",
             <span key="ads">
-              If Google AdSense is added, Google may use cookies, web beacons, IP addresses, and similar identifiers to deliver ads, measure performance, and prevent fraud. Before ads are served where consent is required, the site will use the required Google consent message and identify the relevant ad partners. Google also explains its advertising cookies in its{" "}
+              The site loads the Google AdSense script to verify the site with Google. When your browser requests the script, Google receives connection information such as your IP address. This request is separate from your analytics choice. If the site starts showing ads, Google and its ad partners may place or read cookies or use web beacons, IP addresses, and similar identifiers to deliver ads, measure performance, and prevent fraud. Before serving ads where consent is required, we will ask for that consent and identify the relevant ad partners. See the{" "}
               <a
                 href="https://support.google.com/adsense/answer/7549925"
                 target="_blank"
