@@ -8,7 +8,7 @@ export function allowsMeasurement() {
   try {
     return window.location.hostname === "headcanongenerator.run"
       && !/^\/share(?:\/|$)/.test(window.location.pathname)
-      && window.localStorage.getItem("headcanon-analytics-consent-v2") === "accepted";
+      && window.localStorage.getItem("headcanon-analytics-consent-v3") === "accepted";
   } catch { return false; }
 }
 

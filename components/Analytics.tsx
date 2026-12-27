@@ -6,9 +6,10 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { CLARITY_ACTIVATE_EVENT } from "@/lib/clarity";
+import { PAGEVIEW_ACTIVATE_EVENT } from "@/lib/pageview";
 
-const LEGACY_CONSENT_KEY = "headcanon-analytics-consent";
-const CONSENT_KEY = "headcanon-analytics-consent-v2";
+const LEGACY_CONSENT_KEYS = ["headcanon-analytics-consent", "headcanon-analytics-consent-v2"];
+const CONSENT_KEY = "headcanon-analytics-consent-v3";
 
 export function Analytics() {
   const pathname = usePathname();
@@ -22,7 +23,7 @@ export function Analytics() {
       const saved = window.localStorage.getItem(CONSENT_KEY);
       if (saved === "accepted" || saved === "declined") {
         savedConsent = saved;
-      } else if (window.localStorage.getItem(LEGACY_CONSENT_KEY) === "declined") {
+      } else if (LEGACY_CONSENT_KEYS.some(key => window.localStorage.getItem(key) === "declined")) {
         savedConsent = "declined";
       }
     } catch {
@@ -37,6 +38,7 @@ export function Analytics() {
     if (consent === "accepted" && !isSharePage) {
       initializeMeasurement();
       window.dispatchEvent(new Event(CLARITY_ACTIVATE_EVENT));
+      window.dispatchEvent(new Event(PAGEVIEW_ACTIVATE_EVENT));
     }
   }, [consent, isSharePage]);
 
@@ -85,7 +87,7 @@ export function Analytics() {
           className="fixed bottom-3 left-3 right-3 z-50 rounded-xl border border-slate-200 bg-white/95 p-3 shadow-lg backdrop-blur dark:border-slate-700 dark:bg-slate-900/95 sm:left-auto sm:max-w-sm"
         >
           <p className="text-xs leading-relaxed text-slate-700 dark:text-slate-300">
-            Allow Google Analytics and Microsoft Clarity to measure visits, tool use,
+            Allow Google Analytics, Microsoft Clarity and Pageview to measure visits, tool use,
             sign-ins, purchases and scrolling. They stay off unless you agree. Read the{" "}
             <Link href="/privacy" className="text-indigo-600 underline dark:text-indigo-400">
               privacy policy

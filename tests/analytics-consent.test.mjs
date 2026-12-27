@@ -18,15 +18,18 @@ const compile = (path) => ts.transpileModule(fs.readFileSync(new URL(path, impor
 const clarityModule = { exports: {} };
 vm.runInNewContext(compile("../lib/clarity.ts"), { exports: clarityModule.exports });
 const { CLARITY_ACTIVATE_EVENT, CLARITY_BOOTSTRAP } = clarityModule.exports;
+const pageviewModule = { exports: {} };
+vm.runInNewContext(compile("../lib/pageview.ts"), { exports: pageviewModule.exports });
+const { PAGEVIEW_ACTIVATE_EVENT, PAGEVIEW_BOOTSTRAP } = pageviewModule.exports;
 const compiled = compile("../components/Analytics.tsx");
-const consentKey = "headcanon-analytics-consent-v2";
+const consentKey = "headcanon-analytics-consent-v3";
 
-function mount(saved = null, pathname = "/", storageBlocked = false, legacy = null) {
+function mount(saved = null, pathname = "/", storageBlocked = false, legacy = null, legacyKey = "headcanon-analytics-consent") {
   let state = null;
   const effects = [];
   const events = [];
   const storage = new Map(saved === null ? [] : [[consentKey, saved]]);
-  if (legacy !== null) storage.set("headcanon-analytics-consent", legacy);
+  if (legacy !== null) storage.set(legacyKey, legacy);
   const testModule = { exports: {} };
   vm.runInNewContext(compiled, {
     module: testModule,
@@ -44,6 +47,7 @@ function mount(saved = null, pathname = "/", storageBlocked = false, legacy = nu
       if (name === "next/script") return { __esModule: true, default: "analytics-script" };
       if (name === "next/link") return { __esModule: true, default: "a" };
       if (name === "@/lib/clarity") return clarityModule.exports;
+      if (name === "@/lib/pageview") return pageviewModule.exports;
       return loadDependency(name);
     },
     window: {
@@ -102,7 +106,7 @@ test("allowing analytics saves consent and initializes GA once and renders one l
   assert.equal(tags.length, 1);
   assert.equal(tags.filter((tag) => tag.props.src?.includes("G-L1SQ5EQQ4Q")).length, 1);
   app.activate();
-  assert.deepEqual(app.events, ["ga-init", CLARITY_ACTIVATE_EVENT]);
+  assert.deepEqual(app.events, ["ga-init", CLARITY_ACTIVATE_EVENT, PAGEVIEW_ACTIVATE_EVENT]);
 });
 
 test("declining analytics saves the choice and keeps scripts disabled", () => {
@@ -148,6 +152,44 @@ test("legacy GA-only consent does not enable Clarity and old declines are honore
     app.activate();
     assert.deepEqual(app.events, []);
   }
+});
+
+test("old choices never opt visitors into Pageview and declines stay effective", () => {
+  for (const legacy of ["accepted", "declined"]) {
+    const app = mount(null, "/", false, legacy, "headcanon-analytics-consent-v2");
+    assert.equal(dialogs(app.render()).length, legacy === "accepted" ? 1 : 0);
+    app.activate();
+    assert.deepEqual(app.events, []);
+  }
+});
+
+test("Pageview loads once in the production head after consent and skips private URLs", () => {
+  function tagsAfterConsent(location = {}, referrer = "") {
+    const window = new EventTarget();
+    window.location = { hostname: "headcanongenerator.run", pathname: "/", hash: "", search: "", ...location };
+    const tags = [];
+    const document = {
+      referrer,
+      head: { appendChild(tag) { tags.push(tag); } },
+      getElementById: id => tags.find(tag => tag.id === id),
+      createElement: tagName => ({ tagName, setAttribute(key, value) { this[key] = value; } }),
+    };
+    vm.runInNewContext(PAGEVIEW_BOOTSTRAP, { window, document });
+    assert.equal(tags.length, 0);
+    window.dispatchEvent(new Event(PAGEVIEW_ACTIVATE_EVENT));
+    window.dispatchEvent(new Event(PAGEVIEW_ACTIVATE_EVENT));
+    return tags;
+  }
+  const tags = tagsAfterConsent({ pathname: "/es" });
+  assert.equal(tags.length, 1);
+  assert.equal(tags[0].tagName, "script");
+  assert.equal(tags[0].src, "https://app.pageview.app/js/script.js");
+  assert.equal(tags[0]["data-domain"], "headcanongenerator.run");
+  assert.equal(tags[0].defer, true);
+  for (const entry of [{ pathname: "/share/name" }, { search: "?q=private" }, { hash: "#headcanon=test" }, { hostname: "preview.pages.dev" }]) {
+    assert.equal(tagsAfterConsent(entry).length, 0);
+  }
+  assert.equal(tagsAfterConsent({}, "https://headcanongenerator.run/?q=private").length, 0);
 });
 
 function mountClarity(location = {}) {

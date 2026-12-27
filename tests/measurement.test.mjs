@@ -13,7 +13,7 @@ function mount() {
   const window = {localStorage: storage, location, dataLayer:[]};
   const document = {referrer:'https://example.org/foo?email=PrivateName',documentElement:{lang:'es'}};
   vm.runInNewContext(src,{exports:api,location,window,document,localStorage:storage,sessionStorage:storage,URL});
-  return {api,location,commands:window.dataLayer, events:window.dataLayer,allow:v=>storage.setItem('headcanon-analytics-consent-v2',v)};
+  return {api,location,commands:window.dataLayer, events:window.dataLayer,allow:v=>storage.setItem('headcanon-analytics-consent-v3',v)};
 }
 const orderId='121301b7-b5aa-48fa-8fd6-8b87770a3869';
 const transactionId='d130896d-8a9b-40a3-8ea1-f7760ed2813b';

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Analytics } from "@/components/Analytics";
 import { AccountProvider } from "@/components/AccountProvider";
 import { CLARITY_BOOTSTRAP } from "@/lib/clarity";
+import { PAGEVIEW_BOOTSTRAP } from "@/lib/pageview";
 import { SITE_URL } from "@/lib/site";
 import { SiteDocument } from "@/components/SiteDocument";
 import "./globals.css";
@@ -69,6 +70,9 @@ export default function RootLayout({
     <SiteDocument>
       <head>
         <link rel="preload" href="/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        {process.env.NODE_ENV === "production" && !reviewName && (
+          <script id="headcanon-pageview-bootstrap" dangerouslySetInnerHTML={{ __html: PAGEVIEW_BOOTSTRAP }} />
+        )}
         {process.env.NODE_ENV === "production" && !reviewName && (
           <script
             async
