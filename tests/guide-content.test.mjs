@@ -221,7 +221,9 @@ test("Gojo study separates official sources, interpretation, and original fictio
   for (const label of ["Two source anchors", "A reading to build on", "Original fan-writing example", "season 1 episode 7"]) assert.ok(html.includes(label));
   assert.equal(GOJO_EXAMPLE.moreIdeas.length, 4);
   assert.equal(sitemap().find(item => item.url.endsWith(GOJO_EXAMPLE.shareUrl)).lastModified, GOJO_STUDY.updated);
-  assert.equal(sitemap().find(item => item.url.endsWith("/relationship-headcanon-generator")).lastModified, "2026-12-12");
+  const lastModified = (path) => sitemap().find(item => new URL(item.url).pathname === path).lastModified;
+  assert.equal(lastModified("/relationship-headcanon-generator"), "2026-12-28");
+  assert.equal(lastModified("/random-character-generator"), "2026-12-12");
   assert.ok(!/afraid of being alone|blindfold helps him control|loneliness themes/.test(html));
 });
 
