@@ -1,4 +1,5 @@
 import { DEEP_WRITING_GUIDES, type InputRecipe } from "./deep-guides";
+import { EDITORIAL_WRITING_GUIDES } from "./editorial-guides";
 
 export interface WritingGuide {
   slug: string;
@@ -7,6 +8,7 @@ export interface WritingGuide {
   intro: string;
   published: string;
   updated: string;
+  diagram?: { src: string; alt: string; caption: string };
   sections: {
     id?: string;
     title: string;
@@ -35,7 +37,12 @@ export const WRITING_GUIDES: WritingGuide[] = [
     intro:
       "A headcanon is a fan's idea about a character or fictional world that the original story doesn't confirm.",
     published: "2026-07-30",
-    updated: "2026-11-28",
+    updated: "2026-12-28",
+    diagram: {
+      src: "/images/canon-headcanon-fanon-diagram.svg",
+      alt: "Diagram comparing canon, headcanon, fanon, and canon divergence with brief examples.",
+      caption: "Where headcanon sits alongside canon, fanon, and canon divergence.",
+    },
     sections: [
       {
         title: "Headcanon in plain language",
@@ -78,6 +85,54 @@ export const WRITING_GUIDES: WritingGuide[] = [
           "If the idea touches a sensitive topic or contradicts a major canon event, add enough context for readers to understand the version you are discussing. A short note is usually better than a long defense.",
         ],
       },
+      {
+        id: "section-4",
+        title: "Four common types of headcanons with original examples",
+        paragraphs: [
+          "Writers usually return to four practical categories when building character notes. Seeing them side by side helps you pick a scale that fits your story instead of trying to invent an entire biography at once.",
+          "Notice that every strong example below hinges on an observable action or choice. That makes it immediately usable in fanfiction, roleplay, or character sheets.",
+        ],
+        table: {
+          caption: "Four practical headcanon categories with original invented examples",
+          columns: ["Category", "What it adds", "Invented example"],
+          rows: [
+            [
+              "Everyday habit",
+              "A small physical routine or personal preference",
+              "Mira checks the platform clock twice before boarding and always keeps a spare ticket stub as a bookmark.",
+            ],
+            [
+              "Backstory gap",
+              "A plausible reason behind an established trait",
+              "Rowan learned to cook simple soups quickly because his older sister worked night shifts at the harbor.",
+            ],
+            [
+              "Relationship dynamic",
+              "An unspoken routine shared between two characters",
+              "Whenever Rowan forgets his gloves in winter, Mira drops an extra pair beside his bag without mentioning it.",
+            ],
+            [
+              "Post-canon glimpse",
+              "A quiet life detail after the main plot concludes",
+              "Years after leaving the city, Mira still wakes at dawn out of habit and opens the shutters before anyone else.",
+            ],
+          ],
+        },
+      },
+      {
+        id: "section-5",
+        title: "From a one-line idea to a usable scene",
+        paragraphs: [
+          "A single sentence becomes a scene the moment another character interrupts the routine. If Mira leaves early to avoid goodbyes, let Rowan arrive at the platform five minutes ahead of schedule carrying two paper cups of tea.",
+          "Keeping the focus on one small interruption prevents over-explaining. You do not need a long monologue about why Mira dislikes farewells when a short exchange on a chilly platform shows it cleanly.",
+        ],
+        steps: [
+          "Pick one concrete habit or unspoken preference.",
+          "Choose a second character who notices it by accident.",
+          "Let the first character deflect, explain, or change the subject in voice.",
+          "Close the moment with a small shift in what the two characters understand about each other.",
+        ],
+      },
     ],
     faqs: [
       { q: "What does headcanon mean in anime?", a: "It means the same thing as in other fiction: a fan's own interpretation that the source does not establish. Imagining a character's private routine can be a headcanon; an event shown in an episode is part of the source record." },
@@ -91,6 +146,10 @@ export const WRITING_GUIDES: WritingGuide[] = [
       {
         q: "Does a popular headcanon become canon?",
         a: "No. Popularity can make an idea common in a fandom, but only the source or its authorized creators can establish official canon.",
+      },
+      {
+        q: "Can original characters (OCs) have headcanons too?",
+        a: "Yes. Writers and roleplayers often call loose, untested ideas about their own OCs headcanons before locking them into a final story draft or character sheet.",
       },
     ],
     relatedLinks: [
@@ -109,7 +168,12 @@ export const WRITING_GUIDES: WritingGuide[] = [
     intro:
       "Canon is what the original story establishes. A headcanon is an idea a fan adds.",
     published: "2026-07-30",
-    updated: "2026-11-28",
+    updated: "2026-12-28",
+    diagram: {
+      src: "/images/canon-headcanon-fanon-diagram.svg",
+      alt: "Visual comparison of canon, headcanon, fanon, and canon divergence.",
+      caption: "Use these four categories to distinguish official source facts from creative fan interpretation.",
+    },
     sections: [
       {
         title: "One character, three ways to read the story",
@@ -141,6 +205,32 @@ export const WRITING_GUIDES: WritingGuide[] = [
           "When you are unsure, describe what you observed instead of making a broad claim. That leaves room for another source without forcing the discussion into a winner and loser.",
         ],
       },
+      {
+        title: "Five common edge cases writers run into",
+        paragraphs: [
+          "Real fandom discussions rarely stay neat. Most confusion happens in the gray areas between strict text and later commentary.",
+          "Knowing how to label these edge cases keeps your author notes clear and helps readers understand what kind of story they are stepping into.",
+        ],
+        items: [
+          "Word of creator / interview comments: when an author answers a question outside the published text, note whether your draft follows the interview or sticks strictly to the book or episode.",
+          "Adaptation-specific canon: when an anime episode or film adds a scene missing from the original manga or novel, name the adaptation so readers know which continuity applies.",
+          "Popular fanon conventions: when a trait appears in hundreds of fanfics but never in the source, treat it as an optional shared trope rather than a fact readers must accept.",
+          "Canon divergence: when a story keeps the official cast and setting up to a specific chapter and then changes one outcome, state the exact turning point in your summary or opening note.",
+          "Canon-compliant headcanon: when an invented detail fills an off-screen weekend without altering any confirmed event, anchor it to one visible moment from the surrounding chapters.",
+        ],
+      },
+      {
+        title: "A quick checklist before tagging your fic or post",
+        paragraphs: [
+          "Before posting a character study, ship thread, or fanfiction chapter, run through four quick checks so your framing matches what readers will actually find inside.",
+        ],
+        items: [
+          "Did I keep official events intact, or did I change a confirmed plot point (canon divergence)?",
+          "Am I relying on a popular fanon personality joke that differs from the source work?",
+          "If the franchise has multiple adaptations, did I note which version my scene follows?",
+          "Did I separate verified facts from personal interpretation when discussing the character with other fans?",
+        ],
+      },
     ],
     faqs: [
       {
@@ -156,14 +246,25 @@ export const WRITING_GUIDES: WritingGuide[] = [
         q: "Can an author confirm a headcanon later?",
         a: "Yes. If an authorized source confirms the detail, it may become canon. The status depends on what the fandom treats as an official source.",
       },
+      {
+        q: "What is canon-compliant fanfiction?",
+        a: "Canon-compliant fanfiction adds headcanons, private scenes, or off-screen conversations that fit cleanly between established source events without contradicting the official timeline.",
+      },
+      {
+        q: "Where does an Alternate Universe (AU) fit?",
+        a: "An AU deliberately replaces the original setting, time period, or core rules of the story. It goes further than a single canon-compliant headcanon while keeping the characters' core personalities recognizable.",
+      },
     ],
     relatedLinks: [
       { href: "/guides/what-is-a-headcanon", label: "What is a headcanon?" },
       { href: "/guides/how-to-write-a-character-headcanon", label: "Write a character headcanon" },
+      { href: "/guides/how-to-avoid-ooc-in-fanfiction", label: "Keep headcanons in-character" },
+      { href: "/guides/au-worldbuilding-for-character-headcanons", label: "Alternate Universe (AU) guide" },
       { href: "/#generator", label: "Generate an idea" },
     ],
   },
   ...DEEP_WRITING_GUIDES,
+  ...EDITORIAL_WRITING_GUIDES,
 ];
 
 export function findWritingGuide(slug: string) {

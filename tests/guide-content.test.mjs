@@ -66,7 +66,7 @@ test("pricing explains the approved one-time pack and how to purchase", () => {
 });
 
 test("guide dates are explicit, valid, and stable across sitemap generation", () => {
-  assert.equal(WRITING_GUIDES.length, 6);
+  assert.equal(WRITING_GUIDES.length, 12);
   for (const guide of WRITING_GUIDES) {
     for (const value of [guide.published, guide.updated]) {
       assert.match(value, /^\d{4}-\d{2}-\d{2}$/);

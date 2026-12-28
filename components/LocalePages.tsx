@@ -334,6 +334,37 @@ export function LocaleToolPage({
           </div>
         </section>
 
+        {bundle.ui.sceneGuide && (
+          <section className="border-b border-slate-200 bg-slate-50/70 py-14 dark:border-slate-800 dark:bg-slate-900/40">
+            <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+              <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
+                {bundle.ui.sceneGuide.heading}
+              </h2>
+              <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                {bundle.ui.sceneGuide.intro}
+              </p>
+              <div className="mt-7 grid gap-6 md:grid-cols-2">
+                {bundle.ui.sceneGuide.steps.map((step) => (
+                  <article key={step.title} className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-950">
+                    <h3 className="font-semibold text-slate-900 dark:text-slate-50">{step.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                      {step.body}
+                    </p>
+                  </article>
+                ))}
+              </div>
+              <div className="mt-8 rounded-xl border border-indigo-200/70 bg-indigo-50/60 p-5 dark:border-indigo-900/60 dark:bg-indigo-950/30">
+                <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-50">
+                  {bundle.ui.sceneGuide.canonNoteTitle}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                  {bundle.ui.sceneGuide.canonNoteBody}
+                </p>
+              </div>
+            </div>
+          </section>
+        )}
+
         <section id="faq" className="scroll-mt-20 border-b border-slate-200 py-14 dark:border-slate-800">
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
             <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-50">

@@ -25,7 +25,7 @@ export default function AboutPage() {
     <InfoPage
       title="About Headcanon Generator"
       intro="Headcanon Generator is a writing tool for small character details, scene starters, and fanfiction notes."
-      updated="December 13, 2026"
+      updated="December 28, 2026"
       sections={[
         {
           title: "What you can do here",
@@ -39,7 +39,7 @@ export default function AboutPage() {
           title: "How the generators work",
           paragraphs: [
             "Free instant rolls fill writing templates in your browser. Change the names, choose a different mood or roll again to try another idea. A roll can repeat a pattern when the pool is small.",
-            "Paid AI generation sends your inputs to DeepSeek V4.1 Flash for a new batch of five ideas in English. A successful batch uses one credit. The saved examples are separate from live results, and their original model is unverified.",
+            "Paid AI generation sends your inputs to DeepSeek V4.1 Flash for a new batch of five ideas in English. A successful batch uses one credit. Saved examples shown on guide and fandom pages are curated, edited, and reviewed for clarity, tone, and writing usefulness before publication, and are maintained separately from live generator results.",
             "Treat a generated detail as a writing prompt. Check names and story facts against the original work before presenting them as canon. If you spot an error in an example, send the page address and the correction through Contact.",
           ],
         },
@@ -72,6 +72,12 @@ export default function AboutPage() {
           title: "Fandom names and ownership",
           paragraphs: [
             "Character names, series names, and other third-party marks belong to their respective owners. Headcanon Generator is an independent fan-writing tool and does not claim affiliation with those owners.",
+          ],
+        },
+        {
+          title: "Who maintains this site",
+          paragraphs: [
+            "Headcanon Generator is independently operated and maintained by Freeman (editor and developer) as a focused creative writing and character-development resource for fanfiction and original-fiction writers. Writing guides, browser worksheets, and curated character examples are reviewed and updated on an ongoing basis using reader corrections and editorial checks.",
           ],
         },
         {

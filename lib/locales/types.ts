@@ -50,6 +50,13 @@ export interface LocaleUiCopy {
   moreToolsTitle: string;
   englishVersionLabel: string;
   cardBadge: Record<LocaleGeneratorMode, string>;
+  sceneGuide?: {
+    heading: string;
+    intro: string;
+    steps: { title: string; body: string }[];
+    canonNoteTitle: string;
+    canonNoteBody: string;
+  };
 }
 
 export interface LocaleHomeConfig {

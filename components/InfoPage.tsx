@@ -16,9 +16,10 @@ interface InfoPageProps {
   updated: string;
   sections: InfoSection[];
   feature?: ReactNode;
+  afterSections?: ReactNode;
 }
 
-export function InfoPage({ title, intro, updated, sections, feature }: InfoPageProps) {
+export function InfoPage({ title, intro, updated, sections, feature, afterSections }: InfoPageProps) {
   return (
     <>
       <Navigation />
@@ -57,6 +58,8 @@ export function InfoPage({ title, intro, updated, sections, feature }: InfoPageP
               </section>
             ))}
           </div>
+
+          {afterSections}
 
           <p className="mt-12 text-sm text-slate-500 dark:text-slate-400">
             <Link href="/" className="text-indigo-600 hover:underline dark:text-indigo-400">

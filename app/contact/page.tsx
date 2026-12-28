@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ContactForm } from "@/components/ContactForm";
 import { InfoPage } from "@/components/InfoPage";
 import { SITE_URL } from "@/lib/site";
 
@@ -25,7 +26,8 @@ export default function ContactPage() {
     <InfoPage
       title="Contact"
       intro="Questions about credits, a payment, or something the tool generated? Get in touch below."
-      updated="October 29, 2026"
+      updated="December 28, 2026"
+      afterSections={<ContactForm />}
       sections={[
         {
           title: "Billing and private requests",
@@ -54,6 +56,12 @@ export default function ContactPage() {
           title: "Privacy and content requests",
           paragraphs: [
             "Send privacy or content removal requests by email. Include the relevant page URL and what you want reviewed. Do not put private prompts, payment information, or personal details in a public GitHub issue.",
+          ],
+        },
+        {
+          title: "Editorial corrections and response times",
+          paragraphs: [
+            "We review billing, privacy, and content removal emails within two business days. If you spot a canon inaccuracy in a fandom example, a broken writing link, or a prompt that feels out of tone, send the page address and suggested fix by email so our editor can review and update the page.",
           ],
         },
         {

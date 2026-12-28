@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Analytics } from "@/components/Analytics";
 import { AccountProvider } from "@/components/AccountProvider";
+import { AdSenseScript } from "@/components/AdSenseScript";
 import { CLARITY_BOOTSTRAP } from "@/lib/clarity";
 import { PAGEVIEW_BOOTSTRAP } from "@/lib/pageview";
 import { SITE_URL } from "@/lib/site";
@@ -74,11 +75,7 @@ export default function RootLayout({
           <script id="headcanon-pageview-bootstrap" dangerouslySetInnerHTML={{ __html: PAGEVIEW_BOOTSTRAP }} />
         )}
         {process.env.NODE_ENV === "production" && !reviewName && (
-          <script
-            async
-            src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1667029295017290"
-            crossOrigin="anonymous"
-          />
+          <AdSenseScript />
         )}
         {!reviewName && (
           <script

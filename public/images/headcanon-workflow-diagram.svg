@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" role="img" aria-labelledby="title desc">
+  <title id="title">Headcanon Writing Workflow Diagram</title>
+  <desc id="desc">Four-step diagram showing how to turn an observed canon or OC detail into a usable fanfiction scene: 1 Anchor in source, 2 Add a private habit, 3 Interrupt the routine, 4 Write a concrete reaction.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#eef2ff" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4f46e5" />
+      <stop offset="100%" stop-color="#7c3aed" />
+    </linearGradient>
+  </defs>
+  <rect width="960" height="340" rx="20" fill="url(#bg)" stroke="#cbd5e1" stroke-width="2" />
+  <text x="48" y="54" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#0f172a">From Prompt to Scene: 4-Step Headcanon Workflow</text>
+  <text x="48" y="80" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#475569">Turn a one-line character habit into a scene with real friction and voice.</text>
+
+  <!-- Step 1 -->
+  <rect x="44" y="112" width="196" height="176" rx="14" fill="#ffffff" stroke="#c7d2fe" stroke-width="2" />
+  <rect x="60" y="128" width="32" height="32" rx="8" fill="url(#accent)" />
+  <text x="76" y="149" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#ffffff">1</text>
+  <text x="60" y="184" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#0f172a">Anchor in Source</text>
+  <text x="60" y="208" font-family="system-ui, sans-serif" font-size="13" fill="#475569">Pick one established</text>
+  <text x="60" y="226" font-family="system-ui, sans-serif" font-size="13" fill="#475569">canon detail or OC fact</text>
+  <text x="60" y="244" font-family="system-ui, sans-serif" font-size="13" fill="#475569">that grounds the voice.</text>
+  <text x="60" y="272" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#4f46e5">e.g. Always arrives early</text>
+
+  <path d="M248 200 L268 200" stroke="#6366f1" stroke-width="3" stroke-linecap="round" />
+  <polygon points="266,193 278,200 266,207" fill="#6366f1" />
+
+  <!-- Step 2 -->
+  <rect x="282" y="112" width="196" height="176" rx="14" fill="#ffffff" stroke="#c7d2fe" stroke-width="2" />
+  <rect x="298" y="128" width="32" height="32" rx="8" fill="url(#accent)" />
+  <text x="314" y="149" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#ffffff">2</text>
+  <text x="298" y="184" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#0f172a">Add a Small Habit</text>
+  <text x="298" y="208" font-family="system-ui, sans-serif" font-size="13" fill="#475569">Invent one private</text>
+  <text x="298" y="226" font-family="system-ui, sans-serif" font-size="13" fill="#475569">action, object, or</text>
+  <text x="298" y="244" font-family="system-ui, sans-serif" font-size="13" fill="#475569">unspoken routine.</text>
+  <text x="298" y="272" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#4f46e5">e.g. Repairs a loose hinge</text>
+
+  <path d="M486 200 L506 200" stroke="#6366f1" stroke-width="3" stroke-linecap="round" />
+  <polygon points="504,193 516,200 504,207" fill="#6366f1" />
+
+  <!-- Step 3 -->
+  <rect x="520" y="112" width="196" height="176" rx="14" fill="#ffffff" stroke="#c7d2fe" stroke-width="2" />
+  <rect x="536" y="128" width="32" height="32" rx="8" fill="url(#accent)" />
+  <text x="552" y="149" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#ffffff">3</text>
+  <text x="536" y="184" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#0f172a">Add a Witness</text>
+  <text x="536" y="208" font-family="system-ui, sans-serif" font-size="13" fill="#475569">Interrupt the habit with</text>
+  <text x="536" y="226" font-family="system-ui, sans-serif" font-size="13" fill="#475569">another character or</text>
+  <text x="536" y="244" font-family="system-ui, sans-serif" font-size="13" fill="#475569">competing priority.</text>
+  <text x="536" y="272" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#4f46e5">e.g. Teammate walks in</text>
+
+  <path d="M724 200 L744 200" stroke="#6366f1" stroke-width="3" stroke-linecap="round" />
+  <polygon points="742,193 754,200 742,207" fill="#6366f1" />
+
+  <!-- Step 4 -->
+  <rect x="758" y="112" width="158" height="176" rx="14" fill="#312e81" />
+  <rect x="774" y="128" width="32" height="32" rx="8" fill="#818cf8" />
+  <text x="790" y="149" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#ffffff">4</text>
+  <text x="774" y="184" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#ffffff">Play the Beat</text>
+  <text x="774" y="208" font-family="system-ui, sans-serif" font-size="13" fill="#e0e7ff">Let dialogue and</text>
+  <text x="774" y="226" font-family="system-ui, sans-serif" font-size="13" fill="#e0e7ff">small choices</text>
+  <text x="774" y="244" font-family="system-ui, sans-serif" font-size="13" fill="#e0e7ff">reveal motive.</text>
+  <text x="774" y="272" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#c7d2fe">Scene ready</text>
+</svg>

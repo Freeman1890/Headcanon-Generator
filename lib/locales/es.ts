@@ -52,6 +52,32 @@ export const ES_BUNDLE: LocaleBundle = {
       relationship: "SHIP HEADCANON",
       oc: "OC HEADCANON",
     },
+    sceneGuide: {
+      heading: "Cómo convertir un headcanon en una escena completa",
+      intro:
+        "Una buena frase inicial es solo el punto de partida. Sigue estos cuatro pasos prácticos para transformar cualquier resultado del generador en diálogo natural, notas de roleplay o el borrador de un capítulo.",
+      steps: [
+        {
+          title: "1. Ancla el detalle en un objeto real",
+          body: "Sustituye los adjetivos vagos por algo visible: una chaqueta prestada, una taza rota, una nota en la cocina o un reloj atrasado. Los objetos permiten mostrar emociones sin explicarlo todo.",
+        },
+        {
+          title: "2. Introduce una interrupción o un testigo",
+          body: "Un hábito privado se vuelve interesante en cuanto alguien lo descubre por accidente o cambia la rutina. Haz que el segundo personaje pregunte por el detalle o reaccione de forma inesperada.",
+        },
+        {
+          title: "3. Mantén la voz fiel al personaje",
+          body: "Evita que un personaje reservado haga una confesión larga de golpe. Déjalo cambiar de tema, buscar una excusa práctica o responder con un gesto pequeño coherente con su personalidad.",
+        },
+        {
+          title: "4. Cierra en un pequeño cambio",
+          body: "No hace falta resolver toda la relación en una sola escena. Termina justo cuando algo cambia un grado: una mirada distinta, un favor aceptado o una pregunta que queda abierta.",
+        },
+      ],
+      canonNoteTitle: "Límite entre canon, headcanon y AU",
+      canonNoteBody:
+        "Recuerda que un headcanon es una interpretación creativa del fandom y no un hecho oficial de la obra original. Si tu escena contradice un evento confirmado del canon o cambia de universo, indícalo al inicio para que tus lectores sepan qué versión de los personajes están leyendo.",
+    },
   },
   home: {
     metaTitle: "Generador de Headcanons Gratis en Español (Personajes, Ships y OCs)",

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" role="img" aria-labelledby="title desc">
+  <title id="title">Canon, Headcanon, Fanon, and Canon Divergence Comparison Diagram</title>
+  <desc id="desc">Visual comparison of four fandom writing terms from official source facts (Canon) to personal interpretation (Headcanon), shared community interpretation (Fanon), and deliberate timeline changes (Canon Divergence).</desc>
+  <rect width="960" height="320" rx="20" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" />
+  <text x="44" y="50" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="21" font-weight="700" fill="#0f172a">How Canon, Headcanon, Fanon, and Canon Divergence Relate</text>
+  <text x="44" y="75" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#475569">Clear labels help readers know whether a detail comes from the source work or creative interpretation.</text>
+
+  <!-- Card 1: Canon -->
+  <rect x="44" y="102" width="206" height="184" rx="14" fill="#ffffff" stroke="#0ea5e9" stroke-width="2" />
+  <rect x="44" y="102" width="206" height="36" rx="14" fill="#e0f2fe" />
+  <text x="60" y="125" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#0369a1">1. CANON</text>
+  <text x="60" y="160" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Established by source</text>
+  <text x="60" y="184" font-family="system-ui, sans-serif" font-size="12.5" fill="#475569">Directly shown in the</text>
+  <text x="60" y="202" font-family="system-ui, sans-serif" font-size="12.5" fill="#475569">book, show, game, or</text>
+  <text x="60" y="220" font-family="system-ui, sans-serif" font-size="12.5" fill="#475569">official release.</text>
+  <text x="60" y="256" font-family="system-ui, sans-serif" font-size="12" fill="#0369a1">Mira takes the early train.</text>
+
+  <!-- Card 2: Headcanon -->
+  <rect x="266" y="102" width="206" height="184" rx="14" fill="#ffffff" stroke="#6366f1" stroke-width="2" />
+  <rect x="266" y="102" width="206" height="36" rx="14" fill="#e0e7ff" />
+  <text x="282" y="125" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#4338ca">2. HEADCANON</text>
+  <text x="282" y="160" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">One fan's reading</text>
+  <text x="282" y="184" font-family="system-ui, sans-serif" font-size="12.5" fill="#475569">Fills a gap the original</text>
+  <text x="282" y="202" font-family="system-ui, sans-serif" font-size="12.5" fill="#475569">story leaves open without</text>
+  <text x="282" y="220" font-family="system-ui, sans-serif" font-size="12.5" fill="#475569">claiming official proof.</text>
+  <text x="282" y="256" font-family="system-ui, sans-serif" font-size="12" fill="#4338ca">She leaves to skip goodbyes.</text>
+
+  <!-- Card 3: Fanon -->
+  <rect x="488" y="102" width="206" height="184" rx="14" fill="#ffffff" stroke="#a855f7" stroke-width="2" />
+  <rect x="488" y="102" width="206" height="36" rx="14" fill="#f3e8ff" />
+  <text x="504" y="125" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#7e22ce">3. FANON</text>
+  <text x="504" y="160" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Popular shared trope</text>
+  <text x="504" y="184" font-family="system-ui, sans-serif" font-size="12.5" fill="#475569">Repeated across many</text>
+  <text x="504" y="202" font-family="system-ui, sans-serif" font-size="12.5" fill="#475569">fanfics and posts, yet</text>
+  <text x="504" y="220" font-family="system-ui, sans-serif" font-size="12.5" fill="#475569">still unofficial.</text>
+  <text x="504" y="256" font-family="system-ui, sans-serif" font-size="12" fill="#7e22ce">Fans say she chases sunrise.</text>
+
+  <!-- Card 4: Canon Divergence -->
+  <rect x="710" y="102" width="206" height="184" rx="14" fill="#ffffff" stroke="#ec4899" stroke-width="2" />
+  <rect x="710" y="102" width="206" height="36" rx="14" fill="#fce7f3" />
+  <text x="726" y="125" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#be185d">4. DIVERGENCE / AU</text>
+  <text x="726" y="160" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Intentional change</text>
+  <text x="726" y="184" font-family="system-ui, sans-serif" font-size="12.5" fill="#475569">Alters a confirmed plot</text>
+  <text x="726" y="202" font-family="system-ui, sans-serif" font-size="12.5" fill="#475569">event or setting to test</text>
+  <text x="726" y="220" font-family="system-ui, sans-serif" font-size="12.5" fill="#475569">new consequences.</text>
+  <text x="726" y="256" font-family="system-ui, sans-serif" font-size="12" fill="#be185d">She misses the train on purpose.</text>
+</svg>

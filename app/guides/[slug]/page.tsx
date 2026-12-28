@@ -109,6 +109,22 @@ export default async function GuidePage({ params }: PageProps) {
             <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">On this page</h2>
             <ol className="mt-3 space-y-1 text-sm">{guide.sections.map((section, i) => <li key={section.title}><a className="inline-flex min-h-9 items-center text-indigo-600 hover:underline dark:text-indigo-400" href={`#${section.id ?? `section-${i + 1}`}`}>{section.title}</a></li>)}</ol>
           </nav>
+          {guide.diagram && (
+            <figure className="mt-8 overflow-hidden rounded-2xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={guide.diagram.src}
+                alt={guide.diagram.alt}
+                width={960}
+                height={340}
+                loading="lazy"
+                className="h-auto w-full rounded-xl"
+              />
+              <figcaption className="mt-2.5 px-1 text-xs text-slate-500 dark:text-slate-400">
+                {guide.diagram.caption}
+              </figcaption>
+            </figure>
+          )}
           <div className="mt-12 space-y-12">
             {guide.sections.map((section, i) => (
               <section key={section.title} id={section.id ?? `section-${i + 1}`} className="scroll-mt-24">

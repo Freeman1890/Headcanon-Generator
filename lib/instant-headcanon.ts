@@ -112,8 +112,63 @@ const RELATIONSHIP_ANY_POOL = [
   ...RELATIONSHIP_RIVALS_POOL.slice(0, 4),
 ];
 
-function fillTemplate(template: string, first: string, second: string, scenario?: string) {
-  let result = template.replaceAll('{1}', first).replaceAll('{2}', second);
+const CUSTOM_WORLD_CHARACTER_POOL = [
+  'Within the rules of {w}, {1} keeps a private routine that looks ordinary to outsiders but quietly protects the people around them.',
+  '{1} has memorized every unspoken shortcut and unwritten rule in {w}, yet pretends to be surprised whenever a newcomer points one out.',
+  'Whenever tensions rise in {w}, {1} buys five extra minutes of calm by fixing a small practical problem nobody else noticed.',
+  '{1} keeps one small souvenir from their earliest days in {w} tucked out of sight, checking on it only when a hard choice is coming.',
+  'People in {w} assume {1} never loses focus, unaware that {1} rehearses ordinary conversations twice before walking into a quiet room.',
+  '{1} leaves practical supplies in places others forget to check across {w}, insisting it is pure habit rather than worry.',
+];
+
+const CUSTOM_WORLD_RELATIONSHIP_POOL = [
+  'In {w}, {1} and {2} rely on a shared signal that takes half a second to exchange and has already saved them from three awkward situations.',
+  '{1} keeps track of the small routines {2} drops whenever pressure builds in {w}, stepping in quietly before anyone else notices.',
+  'After a long day in {w}, {1} and {2} unwind by trading dry commentary about the people they had to stay polite to.',
+  '{1} claims {2} makes terrible plans for surviving {w}, yet always shows up early with the exact spare item {2} forgot to pack.',
+  'Whenever {w} gets loud or unpredictable, {1} automatically matches pace with {2} so neither of them gets separated in the crowd.',
+  '{1} leaves brief practical notes for {2} around their usual corner of {w}, always slipping in one unexpectedly personal remark at the end.',
+];
+
+const CUSTOM_WORLD_OC_POOL = [
+  'Growing up in {w} taught {1} one practical survival habit that still surprises friends even when the danger is long over.',
+  '{1} tells strangers a short, tidy version of how they ended up in {w}, reserving the messier honest story for people who earn their trust.',
+  'In {w}, {1} judges whether a room is safe by noticing the exits first and whether anyone leaves a light burning after midnight.',
+  '{1} keeps an old notebook filled with rough sketches, favors owed, and quiet places to rest across {w}.',
+  'Everyone in {w} sees {1} as composed under crisis, so nobody expects how flustered {1} gets over a simple sincere compliment.',
+  '{1} learned a niche craft out of necessity in {w} and still downplays it whenever someone asks how they got so good at it.',
+];
+
+const TONE_CHARACTER_POOLS: Partial<Record<GenerationTone, readonly string[]>> = {
+  funny: [
+    '{1} insists they have a strict budget and zero impulse control issues, yet owns four nearly identical mugs bought for "emergency guests."',
+    '{1} tries to look mysterious during quiet pauses, only to ruin the mood immediately by forgetting what they walked into the room to grab.',
+    '{1} maintains a completely serious rivalry with a local stray cat or vending machine and refuses to admit they are currently losing.',
+    '{1} gives confident directions to places they have visited once, then smoothly pretends the scenic detour was the plan all along.',
+  ],
+  chaotic: [
+    '{1} solves a minor inconvenience in the most unnecessarily dramatic way available, leaving three witnesses trying to reconstruct what just happened.',
+    '{1} starts an innocent five-minute errand and somehow returns with a stray souvenir, two conflicting stories, and zero of the original item.',
+    '{1} treats every gentle warning as a personal challenge, then acts deeply offended when everyone else already prepared a backup plan.',
+    '{1} sends a single vague message at midnight and turns off notifications, sparking an entire group-chat investigation before breakfast.',
+  ],
+  angst: [
+    '{1} still sets out an extra cup or saves an empty chair out of muscle memory before catching themselves and putting it quietly away.',
+    '{1} measures every calm afternoon against the day everything changed, waiting for the moment they will have to pack light again.',
+    '{1} apologizes for small inconveniences with practiced speed because they learned early that staying useful was safer than asking for help.',
+    '{1} keeps old promises long after the person who asked for them stopped keeping track, unsure who they would be if they finally let go.',
+  ],
+  comfort: [
+    '{1} notices when someone is running on empty and offers a simple low-pressure task instead of forcing a heavy conversation.',
+    '{1} keeps a spare blanket, tea bag, or quiet playlist ready for bad evenings and never makes anyone explain why they needed it.',
+    '{1} sits beside a stressed friend in companionable silence until their breathing slows, treating ordinary presence as the whole point.',
+    '{1} remembers the small reassurance someone gave them years ago and passes the exact same calm phrasing along when a friend spirals.',
+  ],
+};
+
+function fillTemplate(template: string, first: string, second: string, scenario?: string, work?: string) {
+  const values: Record<string, string> = { "1": first, "2": second, w: work || 'their world' };
+  let result = template.replace(/\{([12w])\}/g, (_, key: string) => values[key]);
   if (scenario) {
     const cleanScene = scenario.trim().replace(/[.!?]+$/, '');
     if (cleanScene) {
@@ -143,24 +198,49 @@ export function generateInstantPreview(
   const work = input.workName?.trim() || undefined;
   const scene = input.scenario?.trim() || undefined;
 
-  let pool: readonly string[];
-  if (input.mode === 'relationship') {
-    if (input.relationshipKind === 'romance') pool = RELATIONSHIP_ROMANCE_POOL;
-    else if (input.relationshipKind === 'friendship') pool = RELATIONSHIP_FRIENDSHIP_POOL;
-    else if (input.relationshipKind === 'rivals') pool = RELATIONSHIP_RIVALS_POOL;
-    else pool = RELATIONSHIP_ANY_POOL;
-  } else if (input.mode === 'oc') {
-    pool = input.tone === 'fluff' ? [...FLUFF_CHARACTER_POOL, ...OC_POOL] : OC_POOL;
-  } else {
-    pool = input.tone === 'fluff' ? FLUFF_CHARACTER_POOL : CHARACTER_POOL;
-  }
-
   const { id, world } = identify(first, second, work || '', input.mode, input.relationshipKind);
   const shortName = id ? shelves[id].name : '';
   const worldName = world ? settings[world].name : work;
   const pair = input.mode === 'relationship';
   const both = pair ? first + ' & ' + second : first;
   const tone = input.tone || 'any';
+
+  let pool: readonly string[];
+  const hasCustomWork = Boolean(work && !id && !world);
+  if (input.mode === 'relationship') {
+    if (hasCustomWork) {
+      const baseRel =
+        input.relationshipKind === 'romance'
+          ? RELATIONSHIP_ROMANCE_POOL
+          : input.relationshipKind === 'friendship'
+            ? RELATIONSHIP_FRIENDSHIP_POOL
+            : input.relationshipKind === 'rivals'
+              ? RELATIONSHIP_RIVALS_POOL
+              : RELATIONSHIP_ANY_POOL;
+      pool = [...CUSTOM_WORLD_RELATIONSHIP_POOL, ...baseRel.slice(0, 4)];
+    } else if (input.relationshipKind === 'romance') pool = RELATIONSHIP_ROMANCE_POOL;
+    else if (input.relationshipKind === 'friendship') pool = RELATIONSHIP_FRIENDSHIP_POOL;
+    else if (input.relationshipKind === 'rivals') pool = RELATIONSHIP_RIVALS_POOL;
+    else pool = RELATIONSHIP_ANY_POOL;
+  } else if (input.mode === 'oc') {
+    const toneExtras = TONE_CHARACTER_POOLS[tone] ?? [];
+    if (hasCustomWork) {
+      pool = [...CUSTOM_WORLD_OC_POOL, ...toneExtras];
+    } else {
+      pool = input.tone === 'fluff' ? [...FLUFF_CHARACTER_POOL, ...OC_POOL] : [...toneExtras, ...OC_POOL];
+    }
+  } else {
+    const toneExtras = TONE_CHARACTER_POOLS[tone] ?? [];
+    if (hasCustomWork) {
+      pool = [...CUSTOM_WORLD_CHARACTER_POOL, ...toneExtras];
+    } else if (input.tone === 'fluff') {
+      pool = FLUFF_CHARACTER_POOL;
+    } else if (toneExtras.length > 0) {
+      pool = [...toneExtras, ...CHARACTER_POOL.slice(0, 6)];
+    } else {
+      pool = CHARACTER_POOL;
+    }
+  }
   const focus: Record<GenerationTone, number[]> = {
     any: [],
     funny: [0, 1],
@@ -242,11 +322,14 @@ export function generateInstantPreview(
         )
       : lines;
   }
+  if (hasCustomWork) {
+    pool = pool.map((tpl) => tpl.includes('{w}') ? tpl : 'In {w}, ' + tpl);
+  }
   // A continued idea is a reference, never a result or a repeated scene prefix.
   const reference = input.similar ? [scene, input.context].filter(Boolean).join(' ') : '';
   const eligible = pool.filter((tpl) => {
     if (!reference) return true;
-    const sample = id ? tpl : useWorld && !pair ? first + ' ' + tpl : fillTemplate(tpl, first, second);
+    const sample = id ? tpl : useWorld && !pair ? first + ' ' + tpl : fillTemplate(tpl, first, second, undefined, worldName);
     return !reference.includes(sample);
   });
   const available = eligible.length >= 2 ? eligible : pool;
@@ -271,9 +354,10 @@ export function generateInstantPreview(
         ? ' ' + style
         : '';
     const hook = prompt ? 'Scene hook (' + prompt.replace(/[.!?]+$/, '') + '): ' : '';
-    if (id) return hook + (pair ? both + ' · ' + worldName + ' — ' : '') + tpl + suffix;
-    if (useWorld) return hook + (pair ? fillTemplate(tpl, first, second) : first + ' ' + tpl + '.') + suffix;
-    return fillTemplate(tpl, first, second, prompt) + suffix;
+    const auPrefix = !prompt && input.canon === 'au' ? 'AU angle: ' : '';
+    if (id) return hook + auPrefix + (pair ? both + ' · ' + worldName + ' — ' : '') + tpl + suffix;
+    if (useWorld) return hook + auPrefix + (pair ? fillTemplate(tpl, first, second, undefined, worldName) : first + ' ' + tpl + '.') + suffix;
+    return auPrefix + fillTemplate(tpl, first, second, prompt, worldName) + suffix;
   });
   const displayName =
     knownPair && !pair ? shortName : input.mode === 'relationship' ? `${first} & ${second}` : first;
@@ -291,7 +375,13 @@ export function generateInstantPreview(
       characterName: displayName,
       workName: worldName,
       input: { ...names, workName: worldName },
-      source: id ? shortName + ' collection' : useWorld ? worldName + ' collection' : 'General templates',
+      source: id
+        ? shortName + ' collection'
+        : useWorld
+          ? worldName + ' collection'
+          : hasCustomWork
+            ? worldName + ' custom templates'
+            : 'General templates',
       unlocked,
       lockedHints,
     },

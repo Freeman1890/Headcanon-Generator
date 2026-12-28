@@ -26,7 +26,7 @@ export default function PrivacyPage() {
     <InfoPage
       title="Privacy policy"
       intro="This policy explains what Headcanon Generator handles when you visit the site or use the generator."
-      updated="December 27, 2026"
+      updated="December 28, 2026"
       sections={[
         {
           title: "What the site does",
@@ -130,6 +130,47 @@ export default function PrivacyPage() {
               </a>
               .
             </span>,
+          ],
+        },
+        {
+          title: "Personalized advertising and opt-out choices",
+          paragraphs: [
+            <span key="iba">
+              When Google AdSense serves ads on this site, Google and third-party vendors may use cookies or similar identifiers to show ads based on your prior visits to this site or other websites. You can manage or opt out of personalized advertising at any time through{" "}
+              <a
+                href="https://adssettings.google.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-indigo-600 underline dark:text-indigo-400"
+              >
+                Google Ads Settings
+              </a>
+              , or opt out of third-party vendor cookies for personalized advertising at{" "}
+              <a
+                href="https://www.aboutads.info/choices/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-indigo-600 underline dark:text-indigo-400"
+              >
+                www.aboutads.info/choices
+              </a>
+              . To learn how Google uses information from sites that use its services, read{" "}
+              <a
+                href="https://policies.google.com/technologies/partner-sites"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-indigo-600 underline dark:text-indigo-400"
+              >
+                How Google uses information from sites or apps that use our services
+              </a>
+              .
+            </span>,
+          ],
+        },
+        {
+          title: "Children's privacy",
+          paragraphs: [
+            "Headcanon Generator is a general-audience creative writing resource intended for teen and adult writers (13 years of age and older, or the minimum digital consent age in your jurisdiction). We do not direct this site to children under 13 and do not knowingly collect personal information from children. If you believe a child has submitted personal information through this site, contact us and we will remove it promptly.",
           ],
         },
         {

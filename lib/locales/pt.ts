@@ -52,6 +52,32 @@ export const PT_BUNDLE: LocaleBundle = {
       relationship: "SHIP HEADCANON",
       oc: "OC HEADCANON",
     },
+    sceneGuide: {
+      heading: "Como transformar um headcanon em uma cena completa",
+      intro:
+        "Uma frase gerada é o ponto de partida, não o texto final. Use este roteiro prático em quatro passos para transformar qualquer ideia em diálogo natural, ficha de RPG ou abertura de capítulo de fanfic.",
+      steps: [
+        {
+          title: "1. Prenda o hábito a um objeto concreto",
+          body: "Troque descrições genéricas por algo que o leitor consiga ver: um casaco emprestado, uma caneca lascada, uma anotação na geladeira ou um bilhete antigo guardado no bolso.",
+        },
+        {
+          title: "2. Coloque uma testemunha ou interrupção",
+          body: "Um costume silencioso ganha tensão assim que outro personagem percebe o gesto sem querer ou quebra a rotina habitual. A reação inesperada é o que faz a cena andar.",
+        },
+        {
+          title: "3. Preserve a voz original do personagem",
+          body: "Se o personagem costuma ser fechado ou orgulhoso, evite discursos emocionais imediatos. Mostre o cuidado por meio de uma desculpa prática, ironia leve ou um gesto discreto.",
+        },
+        {
+          title: "4. Encerre em uma mudança sutil",
+          body: "Você não precisa resolver toda a história em um único trecho. Termine a cena logo depois de um pequeno avanço na confiança, um favor aceito ou uma pergunta que fica no ar.",
+        },
+      ],
+      canonNoteTitle: "Diferença entre cânone, headcanon e AU",
+      canonNoteBody:
+        "Um headcanon é uma interpretação pessoal de fã, não um fato oficial da obra original. Se você mudar acontecimentos confirmados do cânone ou levar o elenco para um universo alternativo (AU), vale avisar no início para alinhar as expectativas de quem lê.",
+    },
   },
   home: {
     metaTitle: "Gerador de Headcanons Grátis em Português (Personagens, Ships e OCs)",

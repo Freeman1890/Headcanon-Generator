@@ -52,6 +52,32 @@ export const ID_BUNDLE: LocaleBundle = {
       relationship: "SHIP HEADCANON",
       oc: "OC HEADCANON",
     },
+    sceneGuide: {
+      heading: "Cara mengubah satu kalimat headcanon menjadi adegan utuh",
+      intro:
+        "Hasil generator adalah pemantik ide awal. Gunakan empat langkah praktis berikut untuk mengembangkan satu kebiasaan kecil menjadi dialog natural, catatan roleplay, atau adegan AU dan fanfic yang hidup.",
+      steps: [
+        {
+          title: "1. Kaitkan dengan benda atau kebiasaan nyata",
+          body: "Ganti label sifat yang terlalu umum dengan detail visual seperti jaket pinjaman, cangkir retak, catatan kecil di meja, atau kebiasaan mengecek jam dua kali sebelum berangkat.",
+        },
+        {
+          title: "2. Tambahkan saksi atau gangguan kecil",
+          body: "Kebiasaan rahasia langsung berubah menjadi adegan begitu karakter lain memergokinya secara tidak sengaja atau rutinitas harian mereka terganggu di tengah jalan.",
+        },
+        {
+          title: "3. Jaga karakter tetap in-character (tidak OOC)",
+          body: "Hindari membuat karakter pendiam langsung curhat panjang lebar. Biarkan mereka mengelak dengan alasan praktis, bercanda tipis, atau menunjukkan perhatian lewat tindakan kecil.",
+        },
+        {
+          title: "4. Akhiri pada pergeseran kecil",
+          body: "Satu adegan pendek tidak harus menyelesaikan seluruh konflik. Cukup akhiri tepat saat dinamika keduanya bergeser sedikit, misalnya saling bertukar senyum tipis atau menerima bantuan tanpa protes.",
+        },
+      ],
+      canonNoteTitle: "Batas antara canon, headcanon, dan AU",
+      canonNoteBody:
+        "Headcanon adalah interpretasi kreatif dari penggemar dan bukan fakta resmi dari karya asli. Jika ceritamu mengubah peristiwa penting dalam canon atau memakai latar Alternate Universe (AU), beri catatan singkat di awal agar pembaca langsung memahami versimu.",
+    },
   },
   home: {
     metaTitle: "Generator Headcanon Gratis Bahasa Indonesia (Karakter, Ship & OC)",

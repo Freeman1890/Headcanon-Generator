@@ -15,12 +15,13 @@ import {
 } from "@/lib/locales";
 
 const SITE_SEO_REFRESH_DATE = "2026-12-12";
+const EDITORIAL_UPDATE_DATE = "2026-12-28";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = [
     {
       url: SITE_URL,
-      lastModified: "2026-12-15",
+      lastModified: EDITORIAL_UPDATE_DATE,
       changeFrequency: "weekly",
       priority: 1,
     },
@@ -40,7 +41,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/terms",
   ].map((path) => ({
     url: `${SITE_URL}${path}`,
-    ...(["/about", "/privacy", "/pricing"].includes(path) ? { lastModified: "2026-12-13" } : {}),
+    lastModified: ["/about", "/privacy", "/contact"].includes(path)
+      ? EDITORIAL_UPDATE_DATE
+      : path === "/pricing" ? "2026-12-13" : undefined,
     changeFrequency: "yearly" as const,
     priority: 0.3,
   }));
@@ -54,7 +57,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/oc-headcanon-generator",
   ].map((path) => ({
     url: `${SITE_URL}${path}`,
-    lastModified: SITE_SEO_REFRESH_DATE,
+    lastModified: path === "/relationship-headcanon-generator" ? EDITORIAL_UPDATE_DATE : SITE_SEO_REFRESH_DATE,
     changeFrequency: "monthly" as const,
     priority: 0.8,
   }));
@@ -112,7 +115,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     ...LOCALIZED_TOOL_SLUGS.map((slug) => ({
       url: `${SITE_URL}${getLocalePath(locale, slug)}`,
-      lastModified: SITE_SEO_REFRESH_DATE,
+      lastModified: EDITORIAL_UPDATE_DATE,
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),

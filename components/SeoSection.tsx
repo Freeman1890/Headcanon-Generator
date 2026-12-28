@@ -124,6 +124,20 @@ export function SeoSection() {
                 <figcaption className="mt-2 text-xs"><cite className="not-italic"><a href="https://www.merriam-webster.com/wordplay/words-were-watching-headcanon-fanon" className="text-indigo-600 underline dark:text-indigo-400">Merriam-Webster: Words We&apos;re Watching, &ldquo;Headcanon&rdquo;</a></cite></figcaption>
               </figure>
               <p className="mt-4">For example, a character might keep spare gloves for a friend but deny doing it on purpose. That is an invented writing prompt. For the distinction between personal ideas and shared fan interpretations, read <Link href="/guides/headcanon-vs-canon" prefetch={false} className="text-indigo-600 underline dark:text-indigo-400">headcanon, canon, fanon, and AU compared</Link>.</p>
+              <figure className="my-6 overflow-hidden rounded-2xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/headcanon-workflow-diagram.svg"
+                  alt="Four-step Headcanon Generator writing workflow from anchoring a source detail to writing a concrete scene reaction"
+                  width={960}
+                  height={340}
+                  loading="lazy"
+                  className="m-0 h-auto w-full rounded-xl"
+                />
+                <figcaption className="mt-2 px-1 text-xs text-slate-500 dark:text-slate-400">
+                  How writers turn a one-line headcanon prompt into a grounded fanfiction or roleplay scene.
+                </figcaption>
+              </figure>
             </section>
 
             <section className="mb-8" aria-labelledby="headcanon-mode-title">
