@@ -32,7 +32,7 @@ export default function ContactPage() {
         {
           title: "Billing and private requests",
           paragraphs: [
-            <span key="billing">Email <a href="mailto:ljt463015573+headcanon@gmail.com" className="text-indigo-600 underline dark:text-indigo-400">ljt463015573+headcanon@gmail.com</a> from your sign-in address. For a payment issue, include the order reference and approximate purchase date. Never send your password, sign-in code, or full card details.</span>,
+            <span key="billing">Email <a href="mailto:support@headcanongenerator.run" className="text-indigo-600 underline dark:text-indigo-400">support@headcanongenerator.run</a> from your sign-in address. For a payment issue, include the order reference and approximate purchase date. Never send your password, sign-in code, or full card details.</span>,
           ],
         },
         {

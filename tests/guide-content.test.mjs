@@ -60,7 +60,7 @@ test("pricing explains the approved one-time pack and how to purchase", () => {
   assert.equal(page.metadata.alternates.canonical, "https://headcanongenerator.run/pricing");
   assert.ok(sitemap().some(item => item.url === page.metadata.alternates.canonical));
   for (const route of ["pricing", "contact", "terms"]) {
-    assert.ok(renderToStaticMarkup(React.createElement(load(`app/${route}/page.tsx`).default)).includes("ljt463015573+headcanon@gmail.com"));
+    assert.ok(renderToStaticMarkup(React.createElement(load(`app/${route}/page.tsx`).default)).includes("support@headcanongenerator.run"));
   }
   assert.ok(!renderToStaticMarkup(React.createElement(load("app/privacy/page.tsx").default)).includes("Google Gemini"));
 });

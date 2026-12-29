@@ -3,6 +3,7 @@ import type { AcceptanceRunConfig } from './acceptance-access';
 
 export interface AccountExecution {
   accountId: string;
+  loginMail?: { send(message: { from: { name: string; email: string }; to: string; subject: string; html: string; replyTo: string }): Promise<{ messageId: string }> };
   scheduleJobs: () => Promise<void>;
   capabilities?: { email: boolean; generation: boolean; payments: boolean; google?: boolean };
   acceptance?: AcceptanceRunConfig | null;

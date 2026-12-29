@@ -2,6 +2,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "headcanon-commerce",
   "main": "dist/worker.mjs",
+  "send_email": [{ "name": "LOGIN_MAIL", "allowed_sender_addresses": ["login@headcanongenerator.run"] }],
   "compatibility_date": "2026-09-21",
   "compatibility_flags": ["nodejs_compat"],
   "workers_dev": false,

@@ -56,7 +56,7 @@ export class AccountState extends DurableObject<Env> {
     return response;
   }
   private run<T>(accountId: string, callback: () => T): T {
-    return withCloudDatabase(this.ctx.storage, () => withAccountExecution({ accountId,
+    return withCloudDatabase(this.ctx.storage, () => withAccountExecution({ accountId, loginMail: this.env.LOGIN_MAIL,
       scheduleJobs: () => this.scheduleSoon(), capabilities: {
         email: this.env.AUTH_ENABLED === 'true', generation: this.env.GENERATION_ENABLED === 'true', payments: this.env.PAYMENTS_ENABLED === 'true', google: googleAuthConfigured(),
       } }, callback));

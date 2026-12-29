@@ -110,7 +110,7 @@ export default function PricingPage() {
         {
           title: "Payment help and refunds",
           paragraphs: [
-            "For a missing credit pack, duplicate charge, or refund request, email ljt463015573+headcanon@gmail.com with your account email and order reference. Do not send card details. We check the payment record and credit usage before resolving the request. Confirmed refunds remove the associated unused credits. Your applicable consumer rights are not excluded.",
+            "For a missing credit pack, duplicate charge, or refund request, email support@headcanongenerator.run with your account email and order reference. Do not send card details. We check the payment record and credit usage before resolving the request. Confirmed refunds remove the associated unused credits. Your applicable consumer rights are not excluded.",
             <span key="policies">
               Read the{" "}
               <Link href="/terms" className="text-indigo-600 underline dark:text-indigo-400">

@@ -241,6 +241,15 @@ export function limitEmailRequests(email: string) {
 
 export async function sendSignInEmail(email: string, subject: string, html: string) {
   if (!emailConfigured()) throw new HttpError(503, 'Email sign-in is temporarily unavailable.');
+  const mailer = currentExecution()?.loginMail;
+  if (mailer) {
+    try {
+      const result = await mailer.send({ from: { name: 'Headcanon Generator', email: 'login@headcanongenerator.run' },
+        to: email, subject, html, replyTo: 'support@headcanongenerator.run' });
+      if (result.messageId) return;
+    } catch { /* Do not expose recipient or provider details. */ }
+    throw new HttpError(503, 'We could not send your sign-in email. Please try again later.');
+  }
   try {
     const response = await fetch('https://api.resend.com/emails', {
       method: 'POST', signal: AbortSignal.timeout(15_000), redirect: 'manual',
@@ -253,7 +262,7 @@ export async function sendSignInEmail(email: string, subject: string, html: stri
 }
 
 export function emailConfigured() {
-  return appMode() === 'live' && Boolean(process.env.RESEND_API_KEY && process.env.EMAIL_FROM);
+  return appMode() === 'live' && Boolean(currentExecution()?.loginMail || (process.env.RESEND_API_KEY && process.env.EMAIL_FROM));
 }
 
 async function requestEmailCode(request: Request) {

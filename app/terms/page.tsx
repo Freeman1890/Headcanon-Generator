@@ -32,7 +32,7 @@ export default function TermsPage() {
           paragraphs: [
             "A one-time US$9.90 purchase provides 100 credits. Applicable taxes, if any, are shown at checkout. There is no subscription or automatic renewal. Purchased credits do not expire and cannot be transferred or redeemed for cash.",
             "One credit pays for one successful batch of five results from the selected AI tool: headcanon ideas, scene premises, fictional dialogue snippets, or compact plot outlines. Failed or interrupted requests do not consume a credit. Checking or copying a completed result does not consume another credit. Requesting a new batch does. The browser worksheet, curated OC questions, and trope randomizer are free and do not use credits.",
-            "For a payment problem, duplicate purchase, or refund request, contact ljt463015573+headcanon@gmail.com with your order reference and account email. Do not send card details. Requests are reviewed against the payment record and credit usage; applicable consumer rights are not excluded. A confirmed refund removes the associated unused credits.",
+            "For a payment problem, duplicate purchase, or refund request, contact support@headcanongenerator.run with your order reference and account email. Do not send card details. Requests are reviewed against the payment record and credit usage; applicable consumer rights are not excluded. A confirmed refund removes the associated unused credits.",
           ],
         },
         {
@@ -67,7 +67,7 @@ export default function TermsPage() {
           title: "Content checks and reports",
           paragraphs: [
             "We check generation requests with Waffo Prompt Sift before sending them to the AI provider, and check generated text before displaying it. A request may be blocked or held for further review. If a check cannot complete, we do not release the result and return any reserved credit. Screening reduces risk but cannot guarantee that every result is appropriate or accurate.",
-            "To report unsafe or infringing content, email ljt463015573+headcanon@gmail.com with the relevant page or request reference and a short explanation. Do not include sensitive personal information. We review reports, restrict misuse where warranted, and consider appeals sent to the same address.",
+            "To report unsafe or infringing content, email support@headcanongenerator.run with the relevant page or request reference and a short explanation. Do not include sensitive personal information. We review reports, restrict misuse where warranted, and consider appeals sent to the same address.",
           ],
         },
         {

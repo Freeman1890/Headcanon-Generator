@@ -31,7 +31,7 @@ function expectedOrigin(): string | null {
 export function googleAuthConfigured() {
   return process.env.APP_MODE === 'live' && process.env.AUTH_ENABLED === 'true'
     && process.env.GOOGLE_AUTH_ENABLED === 'true' && Boolean(expectedOrigin()
-    && process.env.RESEND_API_KEY?.trim() && process.env.EMAIL_FROM?.trim()
+    && process.env.EMAIL_FROM?.trim()
     && process.env.GOOGLE_CLIENT_ID?.trim() && process.env.GOOGLE_CLIENT_SECRET?.trim()
     && process.env.SESSION_SECRET?.trim() && process.env.ACCOUNT_ROUTING_SECRET?.trim());
 }
