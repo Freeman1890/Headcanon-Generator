@@ -191,7 +191,7 @@ export function SignInDialog({ mode, setMode, account, onSignedIn }: {
     onCancel={event => { event.preventDefault(); if (!busy) dismiss(); }}
     className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-sm overflow-y-auto rounded-lg border border-slate-200 bg-white p-6 text-slate-900 shadow-xl backdrop:bg-black/40 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100">
     <div className="mb-2 flex items-center justify-between gap-2">
-      <h2 id="signin-title" className="text-xl font-semibold">{connect ? "Connect Google" : "Sign in"}</h2>
+      <div id="signin-title" className="text-xl font-semibold">{connect ? "Connect Google" : "Sign in"}</div>
       <button type="button" aria-label="Close sign-in" title="Close" onClick={dismiss} disabled={busy !== null}
         className="flex size-11 shrink-0 items-center justify-center rounded-md hover:bg-slate-100 dark:hover:bg-slate-800"><X className="size-5" /></button>
     </div>

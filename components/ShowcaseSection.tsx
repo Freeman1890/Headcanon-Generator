@@ -1,7 +1,7 @@
 "use client";
 
 import { IdeaActions } from "./IdeaActions";
-import { Copy, Download, Lock, Share2, Shuffle, Sparkles } from "lucide-react";
+import { Check, Copy, Download, Lock, Share2, Shuffle, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import {
@@ -14,6 +14,24 @@ import {
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { downloadHeadcanonCardPng, type InstantPreviewResult } from "@/lib/instant-headcanon";
+
+const NEXT_TOOLS = {
+  character: [
+    ["/relationship-headcanon-generator", "Explore a relationship"],
+    ["/multiple-character-headcanon-generator", "Add a group"],
+    ["/oc-headcanon-generator", "Create an OC"],
+  ],
+  relationship: [
+    ["/ship-dynamics-generator", "Explore ship dynamics"],
+    ["/fluff-headcanon-generator", "Try fluff"],
+    ["/angst-headcanon-generator", "Add angst"],
+  ],
+  oc: [
+    ["/oc-backstory-generator", "Build a backstory"],
+    ["/oc-questions-generator", "Interview your OC"],
+    ["/headcanon-template", "Start a worksheet"],
+  ],
+} as const;
 
 const POPULAR_TAGS = [
   "Genshin Impact",
@@ -39,6 +57,7 @@ interface HeadcanonResult {
 }
 
 interface ShowcaseSectionProps {
+  recommendTools?: boolean;
   result?: HeadcanonResult | null;
   instantPreview?: InstantPreviewResult | null;
   staticExamples?: HeadcanonResult[];
@@ -48,6 +67,7 @@ interface ShowcaseSectionProps {
 }
 
 export function ShowcaseSection({
+  recommendTools = false,
   result,
   instantPreview,
   staticExamples = [],
@@ -56,6 +76,7 @@ export function ShowcaseSection({
   onUnlockAi,
 }: ShowcaseSectionProps) {
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const resultMode = (result ?? instantPreview)?.input?.mode ?? "character";
 
   const displayResults = result
     ? (result.headcanons || [result.content]).map((content, index) => ({ ...result, id: `${result.id}-${index}`, content, shareUrl: `/share/${encodeURIComponent(result.characterName)}#${new URLSearchParams({ headcanon: content, ...(result.workName ? { work: result.workName } : {}) })}` }))
@@ -79,22 +100,24 @@ export function ShowcaseSection({
     }
   };
 
-  const handleShareUrl = (id: string, shareUrl: string) => {
+  const handleShareUrl = async (id: string, shareUrl: string) => {
     const fullUrl =
       typeof window !== "undefined"
         ? `${window.location.origin}${shareUrl}`
         : shareUrl;
     if (typeof navigator !== "undefined" && navigator.share) {
-      navigator.share({
-        title: "Headcanon Generator",
-        url: fullUrl,
-        text: "Check out my headcanon!",
-      });
-    } else {
-      navigator.clipboard.writeText(fullUrl);
-      setCopiedId(id);
-      setTimeout(() => setCopiedId(null), 2000);
+      try {
+        await navigator.share({
+          title: "Headcanon Generator",
+          url: fullUrl,
+          text: "Check out my headcanon!",
+        });
+        return;
+      } catch (error) {
+        if (error instanceof DOMException && error.name === "AbortError") return;
+      }
     }
+    await handleCopyText(id, fullUrl);
   };
 
   return (
@@ -102,7 +125,7 @@ export function ShowcaseSection({
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mb-12 text-center">
           <h2 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
-            {result ? "Your custom results" : instantPreview ? "Your free ideas" : "More examples"}
+            {result ? "Your custom results" : instantPreview ? "Your free ideas" : "Character Headcanon Examples"}
           </h2>
           <p className="mt-2 text-slate-600 dark:text-slate-400">
             {result ? "5 English ideas · 1 credit used · DeepSeek V4.1 Flash" : instantPreview ? "Two free templates · No credits used" : "Prewritten headcanons to explore"}
@@ -173,6 +196,16 @@ export function ShowcaseSection({
           )}
         </div>
 
+        {recommendTools && (result || instantPreview) && (
+          <nav aria-label="Try next" className="mt-6 flex flex-wrap items-center justify-center gap-x-5 text-sm">
+            <strong className="w-full text-center sm:w-auto">Try next</strong>
+            {NEXT_TOOLS[resultMode].map(([href, label]) => (
+              <Link key={href} href={href} prefetch={false} className="inline-flex min-h-11 items-center font-medium text-indigo-600 underline underline-offset-4 dark:text-indigo-400">
+                {label}
+              </Link>
+            ))}
+          </nav>
+        )}
         {result && <div className="studio-links"><a href="#generator">Edit your inputs · New batch costs 1 credit</a></div>}
         <div className="mt-16">
           <h3 className="mb-4 text-center text-sm font-medium text-slate-600 dark:text-slate-400">
@@ -250,13 +283,11 @@ function ShowcaseCard({
             titleContent
           )}
         </CardTitle>
-        <CardDescription>
-          {staticExampleUrl
-            ? "Sample headcanon"
-            : isInstant
-              ? "Free · "+preview?.source
-              : "AI-generated headcanon"}
-        </CardDescription>
+        {isFeatured && (
+          <CardDescription>
+            {isInstant ? "Free · " + preview?.source : "AI-generated headcanon"}
+          </CardDescription>
+        )}
       </CardHeader>
       <CardContent>
         <p className="whitespace-pre-wrap text-sm leading-relaxed text-slate-700 dark:text-slate-300">
@@ -267,14 +298,20 @@ function ShowcaseCard({
         <Button
           variant="secondary"
           size="sm"
+          className={!isFeatured ? "sample-action" : undefined}
+          aria-label={copied ? "Copied" : "Copy text"}
+          title={copied ? "Copied" : "Copy text"}
           onClick={() => onCopyText(item.id, item.content)}
         >
-          <Copy className="h-4 w-4" />
-          {copied ? "Copied" : "Copy text"}
+          {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+          {isFeatured && (copied ? "Copied" : "Copy text")}
         </Button>
         <Button
           variant="secondary"
           size="sm"
+          className={!isFeatured ? "sample-action" : undefined}
+          aria-label="Save PNG Card"
+          title="Save PNG Card"
           onClick={() =>
             downloadHeadcanonCardPng({
               characterName: item.characterName,
@@ -284,19 +321,22 @@ function ShowcaseCard({
           }
         >
           <Download className="h-4 w-4" />
-          Save PNG Card
+          {isFeatured && "Save PNG Card"}
         </Button>
         {item.shareUrl && (
           <Button
             variant="secondary"
             size="sm"
+            className={!isFeatured ? "sample-action" : undefined}
+            aria-label="Share"
+            title="Share"
             onClick={() => onShareUrl(item.id, item.shareUrl!)}
           >
             <Share2 className="h-4 w-4" />
-            Share
+            {isFeatured && "Share"}
           </Button>
         )}
-        <IdeaActions compact idea={{name:input?.characterName||item.characterName,fandom:item.workName,second:input?.secondCharacter,mode:input?.mode,dynamic:input?.relationshipKind,tone:input?.tone,canon:input?.canon,context:input?.context,text:item.content}}/>
+        <IdeaActions compact sample={!isFeatured} idea={{name:input?.characterName||item.characterName,fandom:item.workName,second:input?.secondCharacter,mode:input?.mode,dynamic:input?.relationshipKind,tone:input?.tone,canon:input?.canon,context:input?.context,text:item.content}}/>
       </CardFooter>
     </Card>
   );

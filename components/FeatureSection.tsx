@@ -10,8 +10,8 @@ const STEPS = [
   },
   {
     icon: Sparkles,
-    title: "Generate Five Ideas",
-    description: "Sign in and use one purchased credit for five short headcanons. A 100-credit pack costs $9.90, with no subscription.",
+    title: "Choose a Format",
+    description: "Try two free templates or sign in for five custom AI ideas per credit.",
   },
   {
     icon: Lightbulb,
@@ -87,12 +87,9 @@ export function FeatureSection() {
           </div>
         </div>
 
-        <div id="featured-examples" className="scroll-mt-24">
-          <h2 className="mb-4 text-center text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
-            Featured Examples
-          </h2>
+        <nav id="featured-examples" aria-label="Character prompts by fandom" className="scroll-mt-24">
           <p className="mb-8 text-center text-slate-600 dark:text-slate-400">
-            Choose a character to read more ideas and scene prompts. These examples have no verified model attribution. New AI requests use DeepSeek V4.1 Flash.
+            Choose a character for scene prompts. Sample models are unverified. New AI requests use DeepSeek V4.1 Flash.
           </p>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {FEATURED_EXAMPLES.map((ex) => (
@@ -119,7 +116,7 @@ export function FeatureSection() {
               </article>
             ))}
           </div>
-        </div>
+        </nav>
       </div>
     </section>
   );

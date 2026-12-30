@@ -47,28 +47,37 @@ export const FAQ_ITEMS = [
   },
 ];
 
-const LONG_FORM_CONTENT = [
-  {
-    title: "What makes a useful headcanon",
-    body: [
-      "A useful headcanon is small enough to fit into a scene. It does not need to explain a character's whole life. A habit, a fear, a private preference, or a repeated reaction is usually enough.",
-      "The best ones feel like they could have been missed in canon. They add a little pressure to a character without forcing them into a new personality.",
-    ],
-  },
-  {
-    title: "Using the generator for fanfiction",
-    body: [
-      "Turn a generated idea into a scene by choosing an object, a witness, and a change. If a character keeps something private, decide what it is, who notices it, and what happens next.",
-      "You can also use a headcanon as a quiet scene between larger plot moments. Those small scenes often make action or romance feel less generic.",
-    ],
-  },
-  {
-    title: "How to make the result sound like you",
-    body: [
-      "Rewrite any sentence that sounds too clean. Add one concrete object, one awkward reaction, or one line of dialogue. That is usually enough to make the idea feel less machine written.",
-      "If a result feels too dramatic, make it more ordinary. Characters are often easier to write when the detail is simple: bad handwriting, a snack they hide, a song they pretend not to like.",
-    ],
-  },
+const SPECIALTY_USES: Record<string, string> = {
+  "ship-headcanon-generator": "Catch the first signs of a crush.",
+  "couple-headcanon-generator": "Give a couple a Sunday ritual.",
+  "otp-prompt-generator": "Put your favorite pairing in a bind.",
+  "ship-dynamics-generator": "Decide who apologizes first and why.",
+  "fluff-headcanon-generator": "Write a small act of kindness.",
+  "angst-headcanon-generator": "Explore what goes unsaid after a fight.",
+  "au-prompt-generator": "Recast familiar characters in another world.",
+  "texting-headcanon-generator": "Find each character's texting style.",
+  "oc-backstory-generator": "Trace a habit to a childhood memory.",
+  "dnd-headcanon-generator": "Give a party member a campfire secret.",
+};
+
+const WRITING_USES = {
+  template: "Free worksheet for character notes.",
+  questions: "Free interview prompts for your OC.",
+  scenario: "5 scene starters for 1 credit.",
+  dialogue: "1 credit buys 5 comic exchanges.",
+  trope: "Roll a free plot twist.",
+  plot: "Outline 5 stories with 1 credit.",
+};
+
+const HOME_TOOLS = [
+  { path: RANDOM_HEADCANON_PATH, title: "Random Headcanon Generator", hint: "Free, one to four characters" },
+  { path: "/relationship-headcanon-generator", title: "Relationship Headcanon Generator", hint: "2 free ideas for friends, rivals or couples" },
+  { path: "/oc-headcanon-generator", title: "OC Headcanon Generator", hint: "Give your original character a private habit." },
+  { path: "/multiple-character-headcanon-generator", title: "Multiple Character Headcanon Generator", hint: "Explore how a group reacts together." },
+  ...WRITING_TOOLS.map(tool => ({ ...tool, hint: WRITING_USES[tool.id] })),
+  ...SPECIALTY_GENERATORS.map(tool => ({
+    ...tool, hint: SPECIALTY_USES[tool.slug] ?? tool.intro,
+  })),
 ];
 
 export function SeoSection() {
@@ -100,22 +109,21 @@ export function SeoSection() {
         <section id="writing-tools" className="mb-16 scroll-mt-24 border-y border-slate-200 py-10 dark:border-slate-800">
           <h2 className="text-2xl font-semibold">Writing tools and templates</h2>
           <ul className="mt-5 grid list-none gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
-            <li className="min-w-0 border-b border-slate-200 py-4 dark:border-slate-800"><Link href={RANDOM_HEADCANON_PATH} className="inline-flex min-h-11 items-center gap-2 font-medium text-indigo-600 hover:underline dark:text-indigo-400">Random Headcanon Generator<ArrowRight className="h-4 w-4 shrink-0" /></Link><p className="mt-1 text-sm text-slate-500">Free, one to four characters</p></li>
-            <li className="min-w-0 border-b border-slate-200 py-4 dark:border-slate-800">
-              <Link href="/relationship-headcanon-generator" className="inline-flex min-h-11 items-center gap-2 font-medium text-indigo-600 hover:underline dark:text-indigo-400">
-                Relationship Headcanon Generator<ArrowRight className="h-4 w-4 shrink-0" />
-              </Link>
-              <p className="mt-1 text-sm text-slate-500">2 free ideas for friends, rivals or couples</p>
-            </li>
-            {WRITING_TOOLS.map(tool => <li key={tool.id} className="min-w-0 border-b border-slate-200 py-4 dark:border-slate-800"><Link href={tool.path} className="inline-flex min-h-11 items-center gap-2 font-medium text-indigo-600 hover:underline dark:text-indigo-400">{tool.title}<ArrowRight className="h-4 w-4 shrink-0" /></Link><p className="mt-1 text-sm text-slate-500">{tool.free ? 'Free, no account needed' : '1 credit for 5 results'}</p></li>)}
-            {SPECIALTY_GENERATORS.map(tool => <li key={tool.slug} className="min-w-0 border-b border-slate-200 py-4 dark:border-slate-800"><Link href={tool.path} className="inline-flex min-h-11 items-center gap-2 font-medium text-indigo-600 hover:underline dark:text-indigo-400">{tool.title}<ArrowRight className="h-4 w-4 shrink-0" /></Link><p className="mt-1 text-sm text-slate-500">Free, instant + PNG card</p></li>)}
+            {HOME_TOOLS.map(tool => (
+              <li key={tool.path} className="min-w-0 border-b border-slate-200 py-4 dark:border-slate-800">
+                <Link href={tool.path} className="inline-flex min-h-11 items-center gap-2 font-medium text-indigo-600 hover:underline dark:text-indigo-400">
+                  {tool.title}<ArrowRight className="h-4 w-4 shrink-0" />
+                </Link>
+                <p className="mt-1 text-sm text-slate-500">{tool.hint}</p>
+              </li>
+            ))}
           </ul>
         </section>
 
         <article id="headcanon-basics" aria-labelledby="headcanon-basics-title" className="prose prose-slate dark:prose-invert mx-auto mb-12 max-w-3xl scroll-mt-24">
           <div className="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
             <section className="mb-8">
-              <h2 id="headcanon-basics-title" className="mb-4 text-2xl font-semibold text-slate-900 dark:text-slate-50">What is a headcanon?</h2>
+              <h2 id="headcanon-basics-title" className="mb-4 text-2xl font-semibold text-slate-900 dark:text-slate-50">Headcanon vs. canon: an example</h2>
               <p className="mb-4">A headcanon is a fan&apos;s personal idea about a character or story that the original work has not established. This generator suggests small invented details for your writing, not facts about official canon.</p>
               <figure className="m-0 border-l-2 border-indigo-300 pl-4 dark:border-indigo-700">
                 <blockquote cite="https://www.merriam-webster.com/wordplay/words-were-watching-headcanon-fanon" className="m-0 font-normal not-italic">
@@ -123,7 +131,7 @@ export function SeoSection() {
                 </blockquote>
                 <figcaption className="mt-2 text-xs"><cite className="not-italic"><a href="https://www.merriam-webster.com/wordplay/words-were-watching-headcanon-fanon" className="text-indigo-600 underline dark:text-indigo-400">Merriam-Webster: Words We&apos;re Watching, &ldquo;Headcanon&rdquo;</a></cite></figcaption>
               </figure>
-              <p className="mt-4">For example, a character might keep spare gloves for a friend but deny doing it on purpose. That is an invented writing prompt. For the distinction between personal ideas and shared fan interpretations, read <Link href="/guides/headcanon-vs-canon" prefetch={false} className="text-indigo-600 underline dark:text-indigo-400">headcanon, canon, fanon, and AU compared</Link>.</p>
+              <p className="mt-4">Suppose a character always carries spare gloves. Imagining they secretly bring them for a friend is a headcanon. See <Link href="/guides/headcanon-vs-canon" prefetch={false} className="text-indigo-600 underline dark:text-indigo-400">headcanon, canon, fanon, and AU compared</Link>.</p>
               <figure className="my-6 overflow-hidden rounded-2xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -142,7 +150,6 @@ export function SeoSection() {
 
             <section className="mb-8" aria-labelledby="headcanon-mode-title">
               <h2 id="headcanon-mode-title" className="mb-4 text-xl font-semibold text-slate-900 dark:text-slate-50">Which headcanon mode should I choose?</h2>
-              <p className="mb-4">Choose Character for one existing character, Relationship for a pair, or Original character for someone you created. Use the mode that matches who you want to write about.</p>
               <table className="m-0 w-full table-fixed border-collapse text-left text-sm [overflow-wrap:anywhere]">
                 <caption className="mb-3 text-left text-sm text-slate-600 dark:text-slate-400">Three generation modes and when to use them</caption>
                 <thead><tr className="border-b border-slate-300 dark:border-slate-700"><th scope="col" className="w-[29%] p-2 align-top">Mode</th><th scope="col" className="w-[36%] p-2 align-top">Use it for</th><th scope="col" className="w-[35%] p-2 align-top">What to enter</th></tr></thead>
@@ -162,21 +169,13 @@ export function SeoSection() {
                 <li><strong>500 ideas:</strong> 100 batches multiplied by 5 ideas per batch, not a promise of 500 publish-ready passages.</li>
                 <li><strong>No expiry:</strong> use the credits when you need them. Failed generations do not consume a credit.</li>
               </ul>
-              <p className="mt-4">You can read the public examples without buying credits. To generate, <a href="#generator" className="text-indigo-600 underline dark:text-indigo-400">return to the generator</a>, sign in, and buy the pack if you need credits. Check each result against the source material and rewrite it before using it.</p>
+              <p className="mt-4">For two free template ideas, <a href="#generator" className="text-indigo-600 underline dark:text-indigo-400">return to the generator</a>. Only custom AI batches require sign-in and credits.</p>
             </section>
 
-            {LONG_FORM_CONTENT.map((section) => (
-              <section key={section.title} className="mb-8">
-                <h2 className="mb-4 text-xl font-semibold text-slate-900 dark:text-slate-50">
-                  {section.title}
-                </h2>
-                {section.body.map((para) => (
-                  <p key={para} className="mb-4">
-                    {para}
-                  </p>
-                ))}
-              </section>
-            ))}
+            <section className="mb-8">
+              <h2 className="mb-4 text-xl font-semibold text-slate-900 dark:text-slate-50">Turn a headcanon into a scene</h2>
+              <p>Pick a habit that fits the character. Give someone a reason to notice it. When the friend finds the spare gloves, does the owner blush or snap, &ldquo;You forgot yours again&rdquo;? Rewrite the reply in their voice.</p>
+            </section>
           </div>
         </article>
 
@@ -252,27 +251,6 @@ export function SeoSection() {
               className="inline-flex items-center gap-2 text-indigo-600 hover:underline dark:text-indigo-400"
             >
               Writing Prompt Generator
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link
-              href="/multiple-character-headcanon-generator"
-              className="inline-flex items-center gap-2 text-indigo-600 hover:underline dark:text-indigo-400"
-            >
-              Multiple Character Headcanon Generator
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link
-              href="/relationship-headcanon-generator"
-              className="inline-flex items-center gap-2 text-indigo-600 hover:underline dark:text-indigo-400"
-            >
-              Relationship Headcanon Generator
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link
-              href="/oc-headcanon-generator"
-              className="inline-flex items-center gap-2 text-indigo-600 hover:underline dark:text-indigo-400"
-            >
-              OC Headcanon Generator
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>

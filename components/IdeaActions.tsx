@@ -21,10 +21,12 @@ export function useBook() {
 export function IdeaActions({
   idea,
   compact = false,
+  sample = false,
   hideSave = false,
 }: {
   idea: Idea;
   compact?: boolean;
+  sample?: boolean;
   hideSave?: boolean;
 }) {
   const router = useRouter();
@@ -47,11 +49,11 @@ export function IdeaActions({
   };
   const title = titleOf(idea);
   const [showing, setShowing] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const art = useRef<HTMLCanvasElement>(null);
-  const showCard = () => {
-    setShowing(true);
-    dialog.current?.showModal();
-  };
+  useEffect(() => {
+    if (showing && !dialog.current?.open) dialog.current?.showModal();
+  }, [showing]);
   useEffect(() => {
     if (showing && art.current)
       downloadHeadcanonCardPng({
@@ -77,9 +79,15 @@ export function IdeaActions({
             Save
           </button>
         ))}
-      <button type="button" onClick={() => action(() => openIdea(idea, "scene"))}>
+      <button
+        type="button"
+        aria-label="Turn into a scene"
+        title="Turn into a scene"
+        className={sample ? "min-w-11 justify-center" : undefined}
+        onClick={() => action(() => openIdea(idea, "scene"))}
+      >
         <PenLine />
-        Turn into a scene
+        {!sample && "Turn into a scene"}
       </button>
       {!compact && (
         <button
@@ -100,6 +108,7 @@ export function IdeaActions({
         </button>
       )}
       <details
+        onToggle={sample ? event => setMenuOpen(event.currentTarget.open) : undefined}
         onBlur={(event) => {
           if (!event.currentTarget.contains(event.relatedTarget as Node | null))
             event.currentTarget.open = false;
@@ -112,7 +121,7 @@ export function IdeaActions({
         }}
       >
         <summary>More</summary>
-        <div className="flex flex-wrap gap-x-2">
+        {(!sample || menuOpen) && <div className="flex flex-wrap gap-x-2">
           <button type="button" onClick={() => action(() => openIdea(idea, "sheet"))}>
             <NotebookPen />
             Add to worksheet
@@ -121,7 +130,7 @@ export function IdeaActions({
             <Sparkles />
             Generate similar
           </button>
-          <button type="button" onClick={showCard}>
+          <button type="button" onClick={() => setShowing(true)}>
             <ImageDown />
             Design card
           </button>
@@ -143,14 +152,14 @@ export function IdeaActions({
             My Headcanons
             <ArrowUpRight />
           </Link>
-        </div>
+        </div>}
       </details>
       {!!message && (
         <p role="status" className="basis-full text-xs">
           {message}
         </p>
       )}
-      <dialog
+      {showing && <dialog
         onClose={() => setShowing(false)}
         className="hc-dialog"
         ref={dialog}
@@ -162,7 +171,7 @@ export function IdeaActions({
             <X />
           </button>
         </div>
-        {showing && <canvas role="img" aria-label={title + " · " + idea.text} ref={art} />}
+        <canvas role="img" aria-label={title + " · " + idea.text} ref={art} />
         <div className="flex flex-wrap gap-1">
           {(["midnight", "berry", "forest"] as const).map((t) => (
             <button
@@ -192,7 +201,7 @@ export function IdeaActions({
           <ImageDown />
           Save PNG · 4:5
         </button>
-      </dialog>
+      </dialog>}
     </div>
   );
 }

@@ -22,6 +22,8 @@ const HOME_TITLE =
               : "Headcanon Generator: Character, Ship & OC Ideas + Free Tools";
 
 const HOME_DESCRIPTION =
+  "Use this free headcanon generator for instant character, ship, and OC templates, or get custom AI ideas with pay-as-you-go credits. No subscription.";
+const APP_DESCRIPTION =
   "Generate character, ship, and OC headcanons for fanfiction and roleplay. Use free instant generators or custom AI five-idea batches with no subscription.";
 
 export const metadata = {
@@ -64,7 +66,7 @@ export default function Home() {
       applicationCategory: "EntertainmentApplication",
       featureList: ["Free template-based instant ideas", "Five custom ideas per credit with DeepSeek V4.1 Flash"],
       operatingSystem: "Web",
-      description: HOME_DESCRIPTION,
+      description: APP_DESCRIPTION,
       offers: [
         {
           "@type": "Offer",

@@ -6,10 +6,12 @@ import type { GenerationMode, RelationshipKind } from "@/commerce/src/config/gen
 import { samples, writingSamples } from "@/lib/preview-examples";
 
 export function ExamplePreview({
+  home = false,
   mode,
   relationship,
   writing,
 }: {
+  home?: boolean;
   mode?: GenerationMode;
   relationship?: RelationshipKind;
   writing?: keyof typeof writingSamples;
@@ -49,16 +51,22 @@ export function ExamplePreview({
     };
   }, []);
   const dialog = useRef<HTMLDialogElement>(null);
+  const [expanded, setExpanded] = useState(false);
+  const PreviewTitle = home ? "div" : "h2";
+  const openExamples = () => {
+    setExpanded(true);
+    dialog.current?.showModal();
+  };
   const selected = ideas[index];
   const highlight = "After a failed exam,";
   return (
     <div className="example-preview" ref={preview}>
       <div className="example-head">
-        <h2>
+        <PreviewTitle className="example-title">
           {writing
             ? "Sample " + (writing === "scenario" ? "scene" : writing) + " · " + (index + 1) + " of 5"
             : "Example results"}
-        </h2>
+        </PreviewTitle>
         <button type="button" onClick={() => setIndex((index + 1) % ideas.length)}>
           <RefreshCw size={19} /> Next example
         </button>
@@ -91,11 +99,11 @@ export function ExamplePreview({
             selected
           )}
         </p>
-        <button type="button" className="see-all" onClick={() => dialog.current?.showModal()}>
+        <button type="button" className="see-all" onClick={openExamples}>
           See all 5 examples <ArrowRight size={18} />
         </button>
         {floating && (
-          <button type="button" className="expand-example" onClick={() => dialog.current?.showModal()}>
+          <button type="button" className="expand-example" onClick={openExamples}>
             <span>Example · {selected}</span>
             <ChevronDown size={17} /> Expand preview
           </button>
@@ -124,13 +132,14 @@ export function ExamplePreview({
         className="examples-dialog"
         ref={dialog}
         aria-label="Five free examples"
+        onClose={() => setExpanded(false)}
         onClick={(event) => {
           if (event.target === event.currentTarget) dialog.current?.close();
         }}
       >
-        <div>
+        {(!home || expanded) && <div>
           <div className="example-head">
-            <h2>5 illustrative examples</h2>
+            <PreviewTitle className="example-title">5 illustrative examples</PreviewTitle>
             <button aria-label="Close examples" type="button" onClick={() => dialog.current?.close()}>
               <X />
             </button>
@@ -147,7 +156,7 @@ export function ExamplePreview({
           <p className="sample-rule">
             These examples are prewritten. Your custom batch uses your own inputs.
           </p>
-        </div>
+        </div>}
       </dialog>
     </div>
   );

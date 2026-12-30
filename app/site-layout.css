@@ -24,7 +24,7 @@ body.headcanon-site :is(.home-studio, main:has(.generator-grid)) .type-tabs butt
 body.headcanon-site :is(.home-studio, main:has(.generator-grid)) .type-tabs svg {
   width: 19px;
 }
-body.headcanon-site :is(.home-studio, main:has(.generator-grid)) .example-head h2 {
+body.headcanon-site :is(.home-studio, main:has(.generator-grid)) .example-head :is(h2, .example-title) {
   font-size: var(--heading);
   font-weight: 800;
 }
@@ -229,7 +229,7 @@ body.headcanon-site :is(.home-studio, main:has(.generator-grid)) .design-button 
   }
 }
 @media (max-width: 365px) {
-  body.headcanon-site :is(.home-studio, main:has(.generator-grid)) .example-head h2 {
+  body.headcanon-site :is(.home-studio, main:has(.generator-grid)) .example-head :is(h2, .example-title) {
     font-size: 17px;
   }
   body.headcanon-site :is(.home-studio, main:has(.generator-grid)) .example-head svg {
@@ -506,9 +506,6 @@ body.headcanon-site #features ol p {
   grid-column: 1/-1;
   margin: 15px 0 0;
 }
-body.headcanon-site #features #featured-examples h2 {
-  margin-bottom: 8px;
-}
 body.headcanon-site #featured-examples > p {
   font-size: var(--detail);
   max-width: 720px;
@@ -731,7 +728,7 @@ body.headcanon-site .examples-dialog .batch-list li {
   font-size: var(--copy);
   line-height: 1.6;
 }
-body.headcanon-site .examples-dialog .example-head h2 {
+body.headcanon-site .examples-dialog .example-head :is(h2, .example-title) {
   font-size: 22px;
 }
 body.headcanon-site .hc-dialog :is(p, label, button, summary) {
@@ -1258,7 +1255,7 @@ body.headcanon-site .writing-studio .sample-copy {
   }
 }
 @media (max-width: 365px) {
-  body.headcanon-site #showcase .showcase-results > div > div:last-child > button svg {
+  body.headcanon-site #showcase .showcase-results > div > div:last-child > button:not(.sample-action) svg {
     display: none;
   }
   body.headcanon-site #showcase .showcase-results > div > div:last-child > button {

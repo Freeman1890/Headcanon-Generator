@@ -299,7 +299,7 @@ const renderHomeArticle = () => {
 
 test("homepage overview has a visible direct definition and attributed source quotation", () => {
   const article = renderHomeArticle();
-  assert.match(article, /<h2[^>]*>What is a headcanon\?<\/h2><p[^>]*>A headcanon is/);
+  assert.match(article, /<h2[^>]*>Headcanon vs\. canon: an example<\/h2><p[^>]*>A headcanon is/);
   const source = "https://www.merriam-webster.com/wordplay/words-were-watching-headcanon-fanon";
   assert.ok(article.includes(`<blockquote cite="${source}"`));
   assert.ok(article.includes(`<a href="${source}"`));
@@ -395,7 +395,7 @@ test("every visible OC question category has two full batches and keeps export a
   assert.equal((html.match(/<li\b/g) ?? []).length, 5);
 });
 
-test("homepage has two distinct sets of six character links and eighteen writing tools", () => {
+test("homepage has two distinct sets of six character links and twenty writing tools", () => {
   const { SHOWCASE_EXAMPLES, FEATURED_EXAMPLES } = load("lib/home-examples.ts");
   const { ShowcaseSection } = load("components/ShowcaseSection.tsx");
   const { FeatureSection } = load("components/FeatureSection.tsx");
@@ -412,9 +412,38 @@ test("homepage has two distinct sets of six character links and eighteen writing
   const seo = renderToStaticMarkup(React.createElement(SeoSection));
   const tools = seo.match(/<section id="writing-tools"[^>]*>(.*?)<\/section>/s)[1];
   const paths = [...tools.matchAll(/href="([^"]+)"/g)].map(match => match[1]);
-  assert.equal(paths.length, 18);
-  assert.equal(new Set(paths).size, 18);
+  assert.equal(paths.length, 20);
+  assert.equal(new Set(paths).size, 20);
+  assert.ok(paths.includes("/oc-headcanon-generator"));
+  assert.ok(paths.includes("/multiple-character-headcanon-generator"));
+  assert.doesNotMatch(tools, /Free, instant \+ PNG card/);
+  const hints = [...tools.matchAll(/<p[^>]*>([^<]+)<\/p>/g)].map(match => match[1]);
+  assert.equal(new Set(hints).size, paths.length);
+  assert.doesNotMatch(showcase, /Add to worksheet|Generate similar|Design card|midnight|Try next/);
+  assert.match(showcase, /aria-label="Copy text"/);
+  assert.match(showcase, /aria-label="Save PNG Card"/);
+  assert.match(showcase, /aria-label="Turn into a scene"/);
   assert.ok(paths.includes("/relationship-headcanon-generator"));
+});
+
+test("home recommendations follow the generated mode and link to existing routes", () => {
+  const { ShowcaseSection } = load("components/ShowcaseSection.tsx");
+  const routes = new Set(sitemap().map(item => new URL(item.url).pathname));
+  for (const [mode, target] of Object.entries({
+    character: "/multiple-character-headcanon-generator",
+    relationship: "/ship-dynamics-generator",
+    oc: "/oc-backstory-generator",
+  })) {
+    const html = renderToStaticMarkup(React.createElement(ShowcaseSection, {
+      recommendTools: true,
+      instantPreview: { id: "test", characterName: "Kai", unlocked: ["Test"], lockedHints: [], input: { mode } },
+    }));
+    const nav = html.match(/<nav aria-label="Try next"[^>]*>(.*?)<\/nav>/s)[1];
+    const links = [...nav.matchAll(/href="([^"]+)"/g)].map(m => m[1]);
+    assert.equal(new Set(links).size, 3);
+    assert.ok(links.includes(target));
+    assert.ok(links.every(link => routes.has(link)));
+  }
 });
 
 test("generated results offer separate text copying and PNG export", () => {
@@ -435,7 +464,7 @@ test("design preview keeps five prewritten examples per mode and charges only vi
     assert.equal(batch.length, 5);
     assert.equal(new Set(batch).size, 5);
   }
-  const example = React.createElement(ExamplePreview, { mode: "character" });
+  const example = React.createElement(ExamplePreview, { mode: "character", home: true });
   const html = renderToStaticMarkup(React.createElement(HeroSection, {
     characterName: "", workName: "", secondCharacter: "", mode: "character", example, review: true,
     options: { relationshipKind: "any", tone: "any", scenario: "" }, onInstantPreview() {},
@@ -445,7 +474,7 @@ test("design preview keeps five prewritten examples per mode and charges only vi
   assert.match(html, /See all 5 examples/);
   assert.match(html, /type="submit"[^>]*disabled=""/);
   assert.equal((html.match(/type="submit"/g) || []).length, 1);
-  assert.equal((html.match(/<li>/g) || []).length, 5);
+  assert.doesNotMatch(html, /<h2[^>]*>Example results|5 illustrative examples|<ol class="batch-list"/);
   assert.match(html, /Try 2 free ideas/);
   assert.match(html, /5 custom ideas · 1 credit/);
   assert.match(html, /DeepSeek V4.1 Flash/);

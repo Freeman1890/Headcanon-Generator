@@ -305,6 +305,7 @@ export function GeneratePage({ relationshipPage = false }: { relationshipPage?: 
     <Form
       example={
         <ExamplePreview
+          home={!relationshipPage}
           key={mode + options.relationshipKind}
           mode={mode}
           relationship={options.relationshipKind}
@@ -389,6 +390,7 @@ export function GeneratePage({ relationshipPage = false }: { relationshipPage?: 
         result={result}
         instantPreview={instantPreview}
         staticExamples={SHOWCASE_EXAMPLES}
+        recommendTools
         onFandomSelect={setWorkName}
         onRollAgain={handleInstantPreview}
         onUnlockAi={requestAiBatch}
